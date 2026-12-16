@@ -522,7 +522,7 @@ const tv = (() => {
     const dia = t => new Date(t * 1000).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' })
     const t = temaAtual(), ps = t === 'ps5', xb = t === 'xbox'
     abre({ titulo: ps ? 'Troféus' : 'Conquistas', ls: [
-      { t: 'Seu progresso', cls: ps ? 'tr tr-resumo' : '', d: ps ? `${Math.round(c.feitas / c.total * 100)}% · ${['platina', 'ouro', 'prata', 'bronze'].map(gr => `${c.lista.filter(a => a.grau === gr && feita(a)).length} ${gr}`).join(', ')}` : `${c.pontos} de ${c.pontos_total} G`, v: () => `${c.feitas} de ${c.total}`, sobre: () => `${plural(c.andamento, 'conquista em andamento.', 'conquistas em andamento.')}\nO larp grava o progresso. VODKA e Clancy ainda não.`, medida: c.feitas / c.total * 100 },
+      { t: 'Seu progresso', cls: ps ? 'tr tr-resumo' : '', d: ps ? `${Math.round(c.feitas / c.total * 100)}% · ${['platina', 'ouro', 'prata', 'bronze'].map(gr => `${c.lista.filter(a => a.grau === gr && feita(a)).length} ${gr}`).join(', ')}` : `${c.pontos} de ${c.pontos_total} G`, v: () => `${c.feitas} de ${c.total}`, sobre: () => `${plural(c.andamento, 'conquista em andamento.', 'conquistas em andamento.')}\nO larp, o VODKA e o Clancy gravam o progresso.`, medida: c.feitas / c.total * 100 },
       ...ls.map(a => ({ t: a.nome, d: a.desc, cls: ps ? `tr tr-${a.grau}${feita(a) ? ' feita' : ''}` : xb ? `xc${feita(a) ? ' feita' : ''}` : '', v: () => feita(a) ? (ps ? 'Conquistado' : xb ? `${a.pontos}G` : 'Feita') : a.pct ? `${a.pct}%` : xb ? `${a.pontos}G` : '', sobre: () => `${a.pontos} G${feita(a) && a.quando ? `, feita em ${dia(a.quando)}` : ''}`, medida: a.pct })),
     ] })
   }

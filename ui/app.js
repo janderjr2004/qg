@@ -211,7 +211,7 @@ function telaConquistas(g) {
   const c = conq[g.id], feita = a => a.pct >= 100
   const ls = [...c.lista].sort((a, b) => feita(b) - feita(a) || (feita(a) ? (b.quando ?? 0) - (a.quando ?? 0) : b.pct - a.pct) || a.id - b.id)
   return h('div', {},
-    h('p', { class: 'nota' }, `${c.feitas} de ${c.total} feitas, ${c.pontos} de ${c.pontos_total} G. ${c.andamento} em andamento. O progresso vem do larp; VODKA e Clancy ainda não gravam.`),
+    h('p', { class: 'nota' }, `${c.feitas} de ${c.total} feitas, ${c.pontos} de ${c.pontos_total} G. ${c.andamento} em andamento. O progresso vem do larp, do VODKA e do Clancy (o maior de cada conquista).`),
     h('table', { class: 'conquistas' },
       h('thead', {}, h('tr', {}, h('th', {}, 'Conquista'), h('th', {}, 'Progresso'), h('th', { class: 'n' }, 'G'))),
       h('tbody', {}, ls.map(a => h('tr', { class: feita(a) ? 'feita' : '' },

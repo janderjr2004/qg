@@ -1,7 +1,7 @@
 # Graph Report - Central  (2026-12-16)
 
 ## Corpus Check
-- 45 files · ~86,613 words
+- 45 files · ~86,617 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 8 file(s) not represented in the graph (top: (none) 3, .ttf 3, .ico 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `ff45a900`
+- Built from commit: `c7d2ed3e`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -102,19 +102,19 @@
 7. `constructor()` - 35 edges
 8. `_useSession()` - 33 edges
 9. `desenhar()` - 29 edges
-10. `Build` - 25 edges
+10. `_debug()` - 25 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `saved_choices_win_and_a_game_gone_from_its_store_is_left_out()` --calls--> `g()`  [INFERRED]
-  src/lojas.rs → src/atualiza.rs
+- `dir()` --references--> `App`  [EXTRACTED]
+  src/conquistas.rs → src/main.rs
 - `fechar_app()` --references--> `Res`  [EXTRACTED]
   src/extras.rs → src/main.rs
 - `desligar_em()` --references--> `Res`  [EXTRACTED]
   src/pc.rs → src/main.rs
-- `dir()` --references--> `App`  [EXTRACTED]
-  src/conquistas.rs → src/main.rs
 - `save()` --calls--> `write_whole()`  [INFERRED]
   src/sessoes.rs → src/main.rs
+- `saved_choices_win_and_a_game_gone_from_its_store_is_left_out()` --calls--> `g()`  [INFERRED]
+  src/lojas.rs → src/atualiza.rs
 
 ## Import Cycles
 - None detected.
@@ -382,16 +382,16 @@ Nodes (4): Ft(), Mt(), Nt(), Pt()
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `at()` connect `pausa.js` to `constructor`, `supabase.js`?**
-  _High betweenness centrality (0.032) - this node is a cross-community bridge._
+  _High betweenness centrality (0.033) - this node is a cross-community bridge._
 - **What connects `central`, `Map` to the rest of the system?**
   _2 weakly-connected nodes found - possible missing edges._
 - **Should `main.rs` be split into smaller, more focused modules?**
   _Cohesion score 0.10188261351052048 - nodes in this community are weakly interconnected._
 - **Why does `Res` connect `Res` to `main.rs`, `extras.rs`, `atualiza.rs`, `sessoes.rs`, `AppHandle`, `pc.rs`, `replay`, `voltar_jogo`, `config.rs`, `drive_app`, `keep`, `visual.rs`, `lojas.rs`, `front_program`, `Response`?**
-  _High betweenness centrality (0.023) - this node is a cross-community bridge._
+  _High betweenness centrality (0.018) - this node is a cross-community bridge._
 - **Should `extras.rs` be split into smaller, more focused modules?**
   _Cohesion score 0.02937625754527163 - nodes in this community are weakly interconnected._
+- **Why does `App` connect `Res` to `main.rs`, `extras.rs`, `atualiza.rs`, `sessoes.rs`, `AppHandle`, `cleanable`, `conquistas.rs`, `visual.rs`, `lojas.rs`?**
+  _High betweenness centrality (0.017) - this node is a cross-community bridge._
 - **Should `app.js` be split into smaller, more focused modules?**
   _Cohesion score 0.09933435739887353 - nodes in this community are weakly interconnected._
-- **Should `central.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.06886338393187708 - nodes in this community are weakly interconnected._
