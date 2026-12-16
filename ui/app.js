@@ -103,11 +103,12 @@ function desenhar() {
   if (modoAtual === 'console') return desenharConsole()
   if (modoAtual === 'escolha') return desenharEscolha()
   $('#lado').replaceChildren(
+    h('button', { class: 'ir-biblioteca', 'aria-current': vista === 'biblioteca' && 'page', onclick: () => irBiblioteca() }, iconeLado('M4 4h6v7H4ZM14 4h6v4h-6ZM14 12h6v8h-6ZM4 15h6v5H4Z'), 'Biblioteca'),
     buscaCampo,
-    ...naFila().map(g => h('button', { 'aria-current': g.id === jogoId && 'page', 'data-nome': g.name.toLowerCase(), hidden: !g.name.toLowerCase().includes(buscaJogo), onclick: () => trocarJogo(g.id) }, (g.favorito ? '★ ' : '') + g.name)),
+    ...naFila().map(g => h('button', { class: 'com-mini', 'aria-current': vista === 'jogo' && g.id === jogoId && 'page', 'data-nome': g.name.toLowerCase(), hidden: !g.name.toLowerCase().includes(buscaJogo), onclick: () => trocarJogo(g.id) }, miniatura(g), h('span', {}, (g.favorito ? '★ ' : '') + g.name))),
     // Owned on a store, not installed: folded under its own heading.
     ...(paraBaixar().length ? [h('button', { class: 'grupo-baixar', 'aria-expanded': String(verBaixar), onclick: () => { verBaixar = !verBaixar; desenhar() } }, `${verBaixar ? '▾' : '▸'} Para baixar (${paraBaixar().length})`),
-      ...(verBaixar ? paraBaixar().map(g => h('button', { class: 'nao-instalado', 'aria-current': g.id === jogoId && 'page', 'data-nome': g.name.toLowerCase(), hidden: !g.name.toLowerCase().includes(buscaJogo), onclick: () => trocarJogo(g.id) }, g.name)) : [])] : []),
+      ...(verBaixar ? paraBaixar().map(g => h('button', { class: 'nao-instalado com-mini', 'aria-current': vista === 'jogo' && g.id === jogoId && 'page', 'data-nome': g.name.toLowerCase(), hidden: !g.name.toLowerCase().includes(buscaJogo), onclick: () => trocarJogo(g.id) }, miniatura(g), h('span', {}, g.name))) : [])] : []),
     h('button', { class: 'fim', onclick: () => formJogo() }, 'Adicionar jogo'),
     h('button', { onclick: () => formBuild() }, 'Adicionar build'),
     h('button', { onclick: async () => { if (await descartavel()) mudarModo('console') } }, 'Modo videogame'),
@@ -118,6 +119,7 @@ function desenhar() {
       onlineAgora().length ? h('small', { class: 'on' }, ` ${onlineAgora().length} online`) : '', amigos.recebidos.length ? h('i', { class: 'selo' }, amigos.recebidos.length) : ''),
     typeof chatJanela === 'function' && eu && h('button', { class: 'amigos-pc', onclick: () => chatJanela() }, 'Mensagens', chat.naoLidas ? h('i', { class: 'selo' }, chat.naoLidas) : ''),
     typeof contaJanela === 'function' && h('button', { class: 'conta-pc', onclick: () => contaJanela() }, eu ? [avatar(eu.perfil, 'avatar mini'), eu.perfil?.nome ?? 'Sua conta'] : 'Entrar na conta')].filter(Boolean))
+  if (vista === 'biblioteca') return telaBiblioteca()
   const g = jogo()
   if (!g) {
     $('#tela').replaceChildren(h('h1', {}, 'Nenhum jogo ainda'),
@@ -126,15 +128,17 @@ function desenhar() {
     return
   }
   if (g.baixar) {
-    const foto = arte[g.id]?.banner ?? arte[g.id]?.fotos[0]
-    $('#tela').replaceChildren(
-      ...foto ? [h('img', { class: 'faixa', 'data-corte-ok': '', src: foto, alt: '', onerror: e => e.target.remove() })] : [],
-      h('h1', {}, g.name),
-      h('p', { class: 'horas' }, `Na sua conta ${g.origem}, não instalado.${tempoDe(g) > 59 ? ` ${tempo(tempoDe(g))} jogados.` : ''}`),
-      h('div', { class: 'partida' },
-        h('button', { class: 'jogar', onclick: tentar(() => baixar(g)) }, `Baixar na ${g.origem}`),
+    $('#tela').replaceChildren(h('div', { class: 'pagina', style: corDoJogo(g) },
+      heroi(g),
+      h('div', { class: 'acoes' },
+        h('button', { class: 'jogar grande', onclick: tentar(() => baixar(g)) }, iconeBotao('M12 4v11M7 10l5 5 5-5M5 20h14'), `Baixar na ${g.origem}`),
         typeof visualJanela === 'function' ? h('button', { class: 'ligacao', onclick: () => visualJanela(g) }, 'Visual automático') : ''),
-      h('p', { class: 'nota' }, `A ${g.origem} abre para instalar. Quando terminar, ${g.name} vai para a sua fileira sozinho.`))
+      h('div', { class: 'cartoes-pc' },
+        cartaoPC('Na sua conta', g.origem, 'Ainda não instalado'),
+        tempoDe(g) > 59 ? cartaoPC('Tempo jogado', tempo(tempoDe(g)), 'Contado pela loja') : ''),
+      fotosDoJogo(g),
+      h('p', { class: 'nota' }, `A ${g.origem} abre para instalar. Quando terminar, ${g.name} vai para a sua biblioteca sozinho.`)))
+    rolarTopo()
     return
   }
   const aqui = rodando && rodando.jogo === g.id
@@ -142,21 +146,114 @@ function desenhar() {
   if (conq[g.id]) nomes.conquistas = 'Conquistas'
   else if (aba === 'conquistas') aba = 'builds'
   if (!g.build && aba === 'opcoes') aba = 'builds'
-  const foto = arte[g.id]?.banner ?? arte[g.id]?.fotos[0]
-  $('#tela').replaceChildren(
-    ...foto ? [h('img', { class: 'faixa', 'data-corte-ok': '', src: foto, alt: '', onerror: e => e.target.remove() })] : [],
-    h('h1', {}, g.name),
-    h('p', { class: 'horas' }, linhaTempo(g)),
-    h('div', { class: 'partida' },
-      h('button', { class: 'jogar', id: 'jogar', disabled: !!rodando, onclick: () => jogar() },
+  const c = conq[g.id], u = ultimaDe(g)
+  $('#tela').replaceChildren(h('div', { class: 'pagina', style: corDoJogo(g) },
+    heroi(g),
+    h('div', { class: 'acoes' },
+      h('button', { class: 'jogar grande', id: 'jogar', disabled: !!rodando, onclick: () => jogar() }, iconeBotao('M8 5v14l11-7Z'),
         aqui ? textoRodando() : rodando ? 'Outro jogo está aberto' : g.build ? `Jogar no ${nomeBuild(g.build)}` : 'Jogar'),
       h('button', { class: 'ligacao', onclick: () => formJogo(g) }, 'Editar jogo'),
       typeof visualJanela === 'function' && !g.id.startsWith('app-') ? h('button', { class: 'ligacao', onclick: () => visualJanela(g) }, 'Visual automático') : '',
       h('button', { class: 'ligacao', onclick: tentar(async () => { await chamar('salvar_jogo', { jogo: { ...g, favorito: !g.favorito } }); await carregar(); desenhar() }) }, g.favorito ? '★ Favorito' : '☆ Favoritar')),
+    h('div', { class: 'cartoes-pc' },
+      cartaoPC('Tempo jogado', tempoDe(g) > 59 ? tempo(tempoDe(g)) : '–', u ? `Última vez: ${quando(u).toLowerCase()}` : 'Você ainda não jogou'),
+      c ? cartaoPC('Conquistas', `${c.feitas}/${c.total}`, `${c.pontos} de ${c.pontos_total} G`, c.feitas / Math.max(1, c.total)) : '',
+      g.build ? cartaoPC('Abre com', nomeBuild(g.build), versoes[g.build] ? `Compilação ${versoes[g.build]}` : 'Emulador') : cartaoPC('Abre com', g.origem || 'O próprio jogo', g.abrir ? 'Pela loja' : 'Direto')),
+    fotosDoJogo(g),
     ...g.abrir ? [h('p', { class: 'nota' }, g.origem === 'Steam' ? 'As horas deste jogo vêm da Steam.' : `Este jogo abre pela loja ${g.origem}.`)] : [
       h('div', { class: 'abas', role: 'tablist' }, Object.entries(nomes).filter(([k]) => g.build || k !== 'opcoes').map(([k, t]) =>
         h('button', { role: 'tab', 'aria-selected': String(aba === k), onclick: () => trocarAba(k) }, t))),
-      h('section', { id: 'conteudo' }, aba === 'builds' ? telaBuilds(g) : aba === 'historico' ? telaHistorico(g) : aba === 'conquistas' ? telaConquistas(g) : telaOpcoes(g))])
+      h('section', { id: 'conteudo' }, aba === 'builds' ? telaBuilds(g) : aba === 'historico' ? telaHistorico(g) : aba === 'conquistas' ? telaConquistas(g) : telaOpcoes(g))]))
+  rolarTopo()
+}
+
+// ---- The PC look's library: pictures first ----
+let vista = 'biblioteca', verTodosBaixar = false, paginaAntes = null
+const SVG_NS = 'http://www.w3.org/2000/svg'
+function tracoSvg(d, cls) { const s = document.createElementNS(SVG_NS, 'svg'), p = document.createElementNS(SVG_NS, 'path'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); if (cls) s.setAttribute('class', cls); p.setAttribute('d', d); s.append(p); return s }
+const iconeLado = d => tracoSvg(d, 'ic-lado'), iconeBotao = d => tracoSvg(d, 'ic-botao')
+// The game's own colour (cor.txt: accent, text over it, dark ground), for its page and its cover's glow.
+function corDoJogo(g) {
+  const c = (arte[g.id]?.cor ?? '').split(' ')
+  return c.length === 3 ? `--jc:${c[0]};--jt:${c[1]};--jf:${c[2]}` : ''
+}
+const capaDe = g => arte[g.id]?.capa ?? arte[g.id]?.cartao ?? arte[g.id]?.banner ?? null
+function miniatura(g) {
+  const src = arte[g.id]?.capa ?? arte[g.id]?.cartao ?? arte[g.id]?.logo
+  return src ? h('img', { class: 'mini', src, alt: '', loading: 'lazy', onerror: e => e.target.replaceWith(h('i', { class: 'mini sem' }, g.name.slice(0, 1))) }) : h('i', { class: 'mini sem' }, g.name.slice(0, 1))
+}
+function rolarTopo() { if (paginaAntes !== `${vista}:${jogoId}`) { $('#tela').scrollTop = 0; paginaAntes = `${vista}:${jogoId}` } }
+function irBiblioteca() { if (vista === 'biblioteca') return; vista = 'biblioteca'; desenhar() }
+// The top of a game's page: its banner, slowly moving, its logo (or its name) over it.
+function heroi(g) {
+  const a = arte[g.id] ?? {}, foto = a.banner ?? a.fotos?.[0]
+  return h('header', { class: 'heroi' },
+    foto ? h('img', { class: 'heroi-foto', 'data-corte-ok': '', src: foto, alt: '', onerror: e => e.target.remove() }) : '',
+    h('div', { class: 'heroi-sombra' }),
+    h('div', { class: 'heroi-nome' },
+      a.logo ? h('img', { class: 'heroi-logo', src: a.logo, alt: g.name, onerror: e => e.target.replaceWith(h('h1', {}, g.name)) }) : h('h1', {}, g.name),
+      h('p', { class: 'horas' }, g.baixar ? `Na sua conta ${g.origem}` : linhaTempo(g))))
+}
+function cartaoPC(titulo, valor, sub, parte) {
+  return h('div', { class: 'cartao-pc' }, h('small', {}, titulo), h('b', {}, valor), h('span', {}, sub),
+    parte != null ? h('div', { class: 'barra' }, h('i', { style: `width:${Math.round(parte * 100)}%` })) : '')
+}
+// The game's photos, in a strip; one opens over the page, big.
+function fotosDoJogo(g) {
+  const fs = (arte[g.id]?.fotos ?? []).filter(f => f !== arte[g.id]?.banner).slice(0, 10)
+  if (!fs.length) return ''
+  return h('section', { class: 'fotos-pc' }, h('h2', {}, 'Fotos'),
+    h('div', { class: 'tira' }, fs.map((f, i) => h('button', { type: 'button', onclick: () => verFoto(fs, i) }, h('img', { src: f, alt: `Foto ${i + 1}`, loading: 'lazy', onerror: e => e.target.parentElement.remove() })))))
+}
+function verFoto(fs, i) {
+  const img = h('img', { src: fs[i], alt: '' })
+  const d = h('div', { class: 'luz', role: 'dialog', 'aria-label': 'Foto', tabindex: '-1' }, img,
+    h('button', { class: 'luz-ant', type: 'button', 'aria-label': 'Anterior', onclick: e => { e.stopPropagation(); i = (i - 1 + fs.length) % fs.length; img.src = fs[i] } }, '‹'),
+    h('button', { class: 'luz-prox', type: 'button', 'aria-label': 'Próxima', onclick: e => { e.stopPropagation(); i = (i + 1) % fs.length; img.src = fs[i] } }, '›'))
+  const fecha = () => { d.remove(); removeEventListener('keydown', tecla) }
+  const tecla = e => { if (e.key === 'Escape') fecha(); if (e.key === 'ArrowRight') d.querySelector('.luz-prox').click(); if (e.key === 'ArrowLeft') d.querySelector('.luz-ant').click() }
+  d.onclick = fecha
+  addEventListener('keydown', tecla)
+  document.body.append(d); d.focus()
+}
+// A cover in the grid: the picture, its name over a shade, the game's colour as its glow.
+function capaCard(g, i) {
+  const src = capaDe(g), u = ultimaDe(g), agora = rodando && rodando.jogo === g.id
+  return h('button', { class: 'capa-card' + (g.baixar ? ' baixar' : '') + (src ? '' : ' sem-capa'), style: `${corDoJogo(g)};--i:${Math.min(i, 24)}`, title: g.name, onclick: () => trocarJogo(g.id) },
+    src ? h('img', { src, alt: '', loading: 'lazy', onerror: e => { e.target.remove(); e.currentTarget?.classList.add('sem-capa') } }) : '',
+    h('span', { class: 'capa-nome' }, h('b', {}, g.name), h('small', {}, g.baixar ? `Baixar na ${g.origem}` : agora ? 'Jogando agora' : u ? quando(u) : 'Não jogado')),
+    g.favorito ? h('i', { class: 'selo-fav', 'aria-label': 'Favorito' }, '★') : '',
+    g.baixar ? h('i', { class: 'selo-baixar', 'aria-hidden': 'true' }, tracoSvg('M12 4v11M7 10l5 5 5-5M5 20h14')) : '')
+}
+// A wide card to pick up a game again: banner, logo, hours, and play right there.
+function cartaoContinuar(g, i) {
+  const a = arte[g.id] ?? {}, foto = a.banner ?? a.cartao ?? a.fotos?.[0]
+  return h('div', { class: 'continuar-card', style: `${corDoJogo(g)};--i:${i}` },
+    foto ? h('img', { class: 'cc-foto', src: foto, alt: '', onerror: e => e.target.remove() }) : '',
+    h('div', { class: 'cc-sombra' }),
+    h('button', { class: 'cc-abrir', type: 'button', onclick: () => trocarJogo(g.id), 'aria-label': `Abrir ${g.name}` }),
+    h('div', { class: 'cc-texto' },
+      a.logo ? h('img', { class: 'cc-logo', src: a.logo, alt: g.name }) : h('b', { class: 'cc-nome' }, g.name),
+      h('small', {}, [tempoDe(g) > 59 ? `${tempo(tempoDe(g))} jogados` : '', ultimaDe(g) ? quando(ultimaDe(g)) : ''].filter(Boolean).join(' · '))),
+    h('button', { class: 'jogar cc-jogar', type: 'button', disabled: !!rodando, onclick: async () => { jogoId = g.id; await jogar() } }, iconeBotao('M8 5v14l11-7Z'), rodando && rodando.jogo === g.id ? 'Jogando' : 'Jogar'))
+}
+function telaBiblioteca() {
+  const fila = naFila(), recentes = fila.filter(g => ultimaDe(g) > 0).sort((a, b) => ultimaDe(b) - ultimaDe(a)).slice(0, 3)
+  const horas = fila.reduce((n, g) => n + tempoDe(g), 0), pb = paraBaixar()
+  const mostrar = verTodosBaixar ? pb : pb.slice(0, 12)
+  $('#tela').replaceChildren(h('div', { class: 'bib' },
+    h('header', { class: 'bib-topo' },
+      h('div', {}, h('h1', {}, 'Biblioteca'), h('p', { class: 'horas' }, `${plural(fila.length, 'jogo instalado', 'jogos instalados')}${horas > 59 ? ` · ${tempo(horas)} jogadas` : ''}${pb.length ? ` · ${pb.length} para baixar` : ''}`)),
+      h('div', { class: 'bib-acoes' },
+        h('button', { class: 'jogar', type: 'button', onclick: () => formJogo() }, iconeBotao('M12 5v14M5 12h14'), 'Adicionar jogo'),
+        typeof completarTodos === 'function' ? h('button', { class: 'ligacao', type: 'button', onclick: () => completarTodos() }, 'Completar visuais') : '')),
+    recentes.length ? h('section', { class: 'bib-secao' }, h('h2', {}, 'Continuar jogando'), h('div', { class: 'continuar' }, recentes.map(cartaoContinuar))) : '',
+    h('section', { class: 'bib-secao' }, h('h2', {}, 'Seus jogos', h('small', {}, String(fila.length))),
+      fila.length ? h('div', { class: 'grade' }, fila.map(capaCard)) : h('p', { class: 'nota' }, 'Nenhum jogo ainda. Use "Adicionar jogo", ou "Procurar jogos" no modo videogame.')),
+    pb.length ? h('section', { class: 'bib-secao' }, h('h2', {}, 'Para baixar', h('small', {}, String(pb.length))),
+      h('div', { class: 'grade' }, mostrar.map(capaCard)),
+      pb.length > 12 ? h('button', { class: 'ligacao mais-baixar', type: 'button', onclick: () => { verTodosBaixar = !verTodosBaixar; desenhar() } }, verTodosBaixar ? 'Mostrar menos' : `Mostrar todos os ${pb.length}`) : '') : ''))
+  rolarTopo()
 }
 
 const textoRodando = () => `${rodando.build ? `Jogando no ${nomeBuild(rodando.build)}` : 'Jogando'}, ${tempo(Date.now() / 1000 - rodando.inicio)}`
@@ -168,8 +265,9 @@ async function descartavel() {
   return ok
 }
 async function trocarJogo(id) {
-  if (id === jogoId || !await descartavel()) return
+  if ((id === jogoId && vista === 'jogo') || !await descartavel()) return
   jogoId = id
+  vista = 'jogo'
   if (aba === 'opcoes') await abrirOpcoes()
   desenhar()
 }

@@ -18,7 +18,7 @@ function pintaBarra() {
     h('span', { class: 'qg', 'data-tauri-drag-region': '' }, marca, 'QG'),
     h('nav', {},
       atalho('Início', () => modoAtual !== 'escolha' && mudarModo('escolha'), modoAtual === 'escolha'),
-      atalho('Biblioteca', () => mudarModo('pc'), modoAtual === 'pc'),
+      atalho('Biblioteca', () => { vista = 'biblioteca'; if (modoAtual === 'pc') desenhar(); else mudarModo('pc') }, modoAtual === 'pc'),
       atalho('Videogame', () => mudarModo('console')),
       p && atalho('Amigos', () => amigosJanela(amigos.recebidos.length ? 'pedidos' : 'amigos'), false, amigos.recebidos.length),
       p && atalho('Mensagens', () => chatJanela(), false, chat.naoLidas)),
