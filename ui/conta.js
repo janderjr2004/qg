@@ -60,7 +60,7 @@ carregar = async (...a) => { const r = await _carregarSemConta(...a); sincroniza
 async function contaIniciar() {
   if (!sb) return
   sb.auth.onAuthStateChange((ev, s) => {
-    if (ev === 'SIGNED_OUT') { eu = null; contaMudou() }
+    if (ev === 'SIGNED_OUT') { eu = null; contaMudou(); chamar('voltar_entrar').catch(() => {}) }
   })
   try {
     const { data } = await sb.auth.getSession()
@@ -92,7 +92,8 @@ const contaCriar = async (email, senha, nome) => {
   sincronizar(true)
   return 'ok'
 }
-let contaSair = async () => { await sb.auth.signOut(); eu = null; contaMudou() }
+// Out of the account: QG needs one, so it goes back to the sign-in window.
+let contaSair = async () => { await sb.auth.signOut(); eu = null; contaMudou(); chamar('voltar_entrar').catch(() => {}) }
 
 // ---- The account window, in the PC look ----
 function senhaCampo(nome) {
@@ -192,7 +193,7 @@ function contaPerfilJanela(msg = '') {
     const { error } = await sb.rpc('apagar_minha_conta')
     if (error) throw error
     await sb.auth.signOut({ scope: 'local' }); eu = null
-    contaMudou(); avisar('Sua conta foi apagada.')
+    contaMudou(); avisar('Sua conta foi apagada.'); chamar('voltar_entrar').catch(() => {})
   })
   const estado = sinc.erro ? `Não deu para enviar: ${sinc.erro}` : sinc.quando ? `Enviado às ${new Date(sinc.quando).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}: ${plural(sinc.jogos, 'jogo', 'jogos')} e ${plural(sinc.conquistas, 'conquista', 'conquistas')}.` : 'Ainda não enviado.'
   const d = janela(

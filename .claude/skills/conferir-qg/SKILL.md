@@ -13,7 +13,7 @@ Temas pedidos: $ARGUMENTS (vazio = os três: `padrao,ps5,xbox`).
 ## Antes
 
 1. **Nenhum jogo aberto.** A cópia abre em tela cheia por alguns minutos. Se houver jogo, pare e avise.
-   **De preferência no monitor secundário**: o script passa `QG_MONITOR=2`, e a cópia, o menu rápido, o contador e os avisos vão para o segundo monitor da esquerda para a direita. Qualquer outra vez que abrir a cópia de teste, passe `QG_MONITOR=2` também. Com isso a cópia não fotografa a tela do usuário para o fundo do menu rápido.
+   **De preferência no monitor secundário**: o script passa `QG_MONITOR=2` e `QG_SEM_CONTA=1` (a cópia de teste pula a janela de entrada; só ela aceita isso), e a cópia, o menu rápido, o contador e os avisos vão para o segundo monitor da esquerda para a direita. Qualquer outra vez que abrir a cópia de teste, passe `QG_MONITOR=2` também. Com isso a cópia não fotografa a tela do usuário para o fundo do menu rápido.
 2. **Nunca feche nem mexa no QG que a pessoa usa** (o instalado). Tudo roda na cópia de teste, em `teste\` dentro do repositório, com dados próprios (o script copia os do usuário para lá).
 3. **A cópia de teste precisa estar em dia com o código.** Se o script avisar que há mudanças mais novas, compile antes:
    ```

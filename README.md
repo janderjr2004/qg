@@ -15,7 +15,7 @@ Sua biblioteca de jogos do Windows com cara de console. Abre em tela cheia, anda
 - **Bateria do controle**, **contador de FPS, placa, CPU e RAM** e **conquistas** (para emuladores que gravam o progresso).
 - **Horas jogadas, histórico e retrospectiva** de cada jogo.
 - **Modo PC**: a mesma biblioteca numa janela comum, com mouse e teclado.
-- **Conta online** (opcional): perfil com foto, nome de jogador, horas jogadas e conquistas. O QG não manda e-mails nem recupera senha: guarde a sua (dá para trocá-la em "Sua conta"). No Xbox e no PS5, sua foto e seu nome aparecem no topo.
+- **Conta online** (obrigatória: o QG abre por uma janela de entrada, como a de uma loja de jogos; com a sessão salva ele entra sozinho): perfil com foto, nome de jogador, horas jogadas e conquistas. O QG não manda e-mails nem recupera senha: guarde a sua (dá para trocá-la em "Sua conta"). No Xbox e no PS5, sua foto e seu nome aparecem no topo.
 - **Amigos**: procure pelo nome de jogador, mande e aceite pedidos, veja quem está online e jogando o quê (também no menu rápido, por cima do jogo), bloqueie quem quiser e escolha quem vê suas horas e conquistas.
 - **Chat com amigos**: mensagens na hora, prints e replays, respostas prontas pelo controle e "mandar último print/replay" direto do menu rápido, por cima do jogo.
 
@@ -31,7 +31,7 @@ Sua biblioteca de jogos do Windows com cara de console. Abre em tela cheia, anda
 
 Precisa de Windows 10 ou 11 (64 bits). O WebView2 já vem no Windows 11; no 10, o instalador baixa se faltar.
 
-Seus dados (biblioteca, artes, horas) ficam na pasta `dados`, ao lado do programa. Desinstalar não apaga essa pasta.
+Na primeira vez, crie sua conta (nome de jogador, e-mail e senha). Seus dados (biblioteca, artes, horas) ficam na pasta `dados`, ao lado do programa. Desinstalar não apaga essa pasta.
 
 ## Adicionar jogos com o Claude
 

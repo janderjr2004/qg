@@ -97,7 +97,7 @@ def main():
         pasta = raiz / tema
         pasta.mkdir(parents=True)
         # Always on the second monitor: the player keeps the main one.
-        amb = dict(os.environ, QG_MONITOR="2", WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS="--remote-debugging-port=9334 --mute-audio")
+        amb = dict(os.environ, QG_MONITOR="2", QG_SEM_CONTA="1", WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS="--remote-debugging-port=9334 --mute-audio")
         p = subprocess.Popen([str(exe)], cwd=TESTE, env=amb)
         try:
             r = subprocess.run(["node", str(AQUI / "capturar.mjs"), str(pasta), tema, str(AQUI.parent / "referencias.json")], capture_output=True, text=True, timeout=600)

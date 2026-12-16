@@ -209,6 +209,78 @@ pub fn free_gb(path: &str) -> f64 {
         .map_or(999.0, |d| d.available_space() as f64 / 1_073_741_824.0)
 }
 
+/// The library window: roomy (1600 x 940 where it fits, less on small screens), with QG's own title bar.
+fn abrir_principal(h: &tauri::AppHandle) -> tauri::Result<()> {
+    if h.get_webview_window("main").is_some() {
+        return Ok(());
+    }
+    let (x, y, mw, mh) = extras::area(h);
+    let (w, hh) = (1600f64.min(mw * 0.9).max(1100f64.min(mw)), 940f64.min(mh * 0.88).max(700f64.min(mh)));
+    WebviewWindowBuilder::new(h, "main", WebviewUrl::default())
+        .title("QG")
+        .inner_size(w, hh)
+        .min_inner_size(1100.0, 700.0)
+        .position(x + (mw - w) / 2.0, y + (mh - hh) / 2.0)
+        // QG draws its own title bar (ui/barra.js); the shadow keeps Windows' resize edges.
+        .decorations(false)
+        .shadow(true)
+        .data_directory(h.state::<App>().dir.join("webview"))
+        .build()?;
+    Ok(())
+}
+
+/// The sign-in window: small, in the middle, no frame (ui/entrar.html). Same web data as the library, so the session carries over.
+fn abrir_entrada(h: &tauri::AppHandle) -> tauri::Result<()> {
+    if let Some(w) = h.get_webview_window("entrar") {
+        let _ = w.set_focus();
+        return Ok(());
+    }
+    let (x, y, mw, mh) = extras::area(h);
+    WebviewWindowBuilder::new(h, "entrar", WebviewUrl::App("entrar.html".into()))
+        .title("QG")
+        .inner_size(760.0, 480.0)
+        .position(x + (mw - 760.0) / 2.0, y + (mh - 480.0) / 2.0)
+        .resizable(false)
+        .maximizable(false)
+        .decorations(false)
+        .shadow(true)
+        .data_directory(h.state::<App>().dir.join("webview"))
+        .build()?;
+    Ok(())
+}
+
+/// Signed in: the library opens and the sign-in window goes. Async: windows made from a plain command lock up on Windows.
+#[tauri::command]
+async fn entrar_pronto(handle: tauri::AppHandle) -> Res<()> {
+    let h = handle.clone();
+    handle
+        .run_on_main_thread(move || {
+            let _ = abrir_principal(&h);
+            if let Some(w) = h.get_webview_window("entrar") {
+                let _ = w.close();
+            }
+        })
+        .map_err(err)
+}
+
+/// Signed out (or the account deleted): back to the sign-in window; the library closes.
+#[tauri::command]
+async fn voltar_entrar(handle: tauri::AppHandle) -> Res<()> {
+    // The test copy run without an account stays where it is.
+    if option_env!("TAURI_CONFIG").is_some() && std::env::var("QG_SEM_CONTA").is_ok() {
+        return Ok(());
+    }
+    let h = handle.clone();
+    handle
+        .run_on_main_thread(move || {
+            let _ = abrir_entrada(&h);
+            if let Some(w) = h.get_webview_window("main") {
+                let _ = w.close();
+            }
+        })
+        .map_err(err)
+}
+
 /// The achievements of each game, with its name, for the quick menu's trophy tab.
 #[tauri::command]
 fn conquistas_resumo(app: State<App>) -> Value {
@@ -594,10 +666,9 @@ fn main() {
         println!("{}", json!(lojas::merge(&lib.games, &lojas::find())));
         return;
     }
-    let webview = dir.join("webview");
     tauri::Builder::default()
         .plugin(tauri_plugin_single_instance::init(|app, _, _| {
-            if let Some(w) = app.get_webview_window("main") {
+            if let Some(w) = app.get_webview_window("main").or_else(|| app.get_webview_window("entrar")) {
                 let _ = w.show();
                 let _ = w.unminimize();
                 let _ = w.set_focus();
@@ -646,23 +717,13 @@ fn main() {
             });
         })
         .setup(move |app| {
-            WebviewWindowBuilder::new(app, "main", WebviewUrl::default())
-                .title("QG")
-                .inner_size(1120.0, 740.0)
-                .min_inner_size(820.0, 560.0)
-                // QG draws its own title bar (ui/barra.js); the shadow keeps Windows' resize edges.
-                .decorations(false)
-                .shadow(true)
-                .center()
-                .data_directory(webview)
-                .build()?;
             let handle = app.handle().clone();
-            // The test copy, asked for another monitor, opens there (and goes full screen there).
-            if std::env::var("QG_MONITOR").is_ok() {
-                if let Some(w) = handle.get_webview_window("main") {
-                    let (x, y, mw, mh) = extras::area(&handle);
-                    let _ = w.set_position(tauri::LogicalPosition::new(x + (mw - 1120.0).max(0.0) / 2.0, y + (mh - 740.0).max(0.0) / 2.0));
-                }
+            // An account is needed: the small sign-in window comes first, the library after it.
+            // The test copy can skip it (QG_SEM_CONTA), so the screen checks run without an account.
+            if option_env!("TAURI_CONFIG").is_some() && std::env::var("QG_SEM_CONTA").is_ok() {
+                abrir_principal(&handle)?;
+            } else {
+                abrir_entrada(&handle)?;
             }
             let pad = handle.clone();
             std::thread::spawn(move || watch(handle));
@@ -676,7 +737,7 @@ fn main() {
             extras::saves, extras::guardar_saves, extras::restaurar_saves, extras::preparo, extras::fechar_app, extras::fechar_jogo, extras::voltar_jogo,
             extras::inicio, extras::abriu_console, extras::energia, extras::abrir_app, extras::album, extras::perfis, extras::espaco, extras::limpar,
             extras::controle, extras::gravacao, extras::depois, extras::cancelar_depois, extras::painel, extras::nuvem, extras::aviso_teste, extras::contador_teste, extras::pausa_voltar, extras::pausa_fundo, extras::pausa_sair_app, extras::pausa_sair_pc, pc::saidas, pc::microfone, pc::plano, pc::desligar_em, extras::pausa_app_teste, extras::pausa_qg, extras::pausa_teste, extras::midia, extras::tocando,
-            extras::tema_qg, extras::replay, extras::replay_estado, extras::ler_imagem, extras::avisar, extras::amigos_guardar, extras::amigos_lidos, extras::ultimas_capturas, extras::ler_captura, extras::pedido_online, conquistas_resumo, atualiza::novidades, atualiza::atualizar, atualiza::versoes_antigas, atualiza::usar_versao
+            extras::tema_qg, extras::replay, extras::replay_estado, extras::ler_imagem, extras::avisar, extras::amigos_guardar, extras::amigos_lidos, extras::ultimas_capturas, extras::ler_captura, extras::pedido_online, conquistas_resumo, entrar_pronto, voltar_entrar, atualiza::novidades, atualiza::atualizar, atualiza::versoes_antigas, atualiza::usar_versao
         ])
         .run(tauri::generate_context!())
         .expect("central");
