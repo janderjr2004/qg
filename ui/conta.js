@@ -169,6 +169,9 @@ function contaPerfilJanela(msg = '') {
     if (!await confirmar('Apagar sua conta? Some o perfil, a foto, as horas e as conquistas online. Não dá para desfazer. O que está no seu PC continua.', 'Apagar conta')) return contaPerfilJanela()
     const { data: arqs } = await sb.storage.from('avatares').list(eu.id)
     if (arqs?.length) await sb.storage.from('avatares').remove(arqs.map(a => `${eu.id}/${a.name}`))
+    // The prints and replays this account sent (folders by friend).
+    const { data: pastas } = await sb.storage.from('prints').list(eu.id)
+    for (const p of pastas ?? []) { const { data: fs } = await sb.storage.from('prints').list(`${eu.id}/${p.name}`, { limit: 1000 }); if (fs?.length) await sb.storage.from('prints').remove(fs.map(f => `${eu.id}/${p.name}/${f.name}`)) }
     const { error } = await sb.rpc('apagar_minha_conta')
     if (error) throw error
     await sb.auth.signOut({ scope: 'local' }); eu = null

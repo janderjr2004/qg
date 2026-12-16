@@ -96,6 +96,7 @@ function desenhar() {
     // The online account (conta.js): who is in, or the way in.
     typeof amigosJanela === 'function' && eu && h('button', { class: 'amigos-pc', onclick: () => amigosJanela(amigos.recebidos.length ? 'pedidos' : 'amigos') }, 'Amigos',
       onlineAgora().length ? h('small', { class: 'on' }, ` ${onlineAgora().length} online`) : '', amigos.recebidos.length ? h('i', { class: 'selo' }, amigos.recebidos.length) : ''),
+    typeof chatJanela === 'function' && eu && h('button', { class: 'amigos-pc', onclick: () => chatJanela() }, 'Mensagens', chat.naoLidas ? h('i', { class: 'selo' }, chat.naoLidas) : ''),
     typeof contaJanela === 'function' && h('button', { class: 'conta-pc', onclick: () => contaJanela() }, eu ? [avatar(eu.perfil, 'avatar mini'), eu.perfil?.nome ?? 'Sua conta'] : 'Entrar na conta'))
   const g = jogo()
   if (!g) {

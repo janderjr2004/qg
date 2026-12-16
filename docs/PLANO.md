@@ -54,14 +54,18 @@ Pendente fora do código: servidor de e-mail (SMTP, ex.: Resend) para voltar a c
 
 ## Etapa 3 — Chat e prints
 
-- [ ] `conversas`, `participantes`, `mensagens` (texto, anexo, `criado_em`, `lida_em`), Realtime nas mensagens.
-- [ ] Bucket `prints` privado: só quem está na conversa vê (URL assinada).
-- [ ] Chat no QG e no menu rápido (com o controle: respostas rápidas e teclado na tela).
-- [ ] Mandar print ou replay salvo (`Vídeos\Capturas`) direto do menu rápido.
-- [ ] Aviso de mensagem nova por cima do jogo.
-- [ ] Denunciar e bloquear; limite de tamanho e de envios por minuto.
+- [x] `mensagens` (conversa de duas pessoas, só entre amigos: texto, anexo, `tipo`, `criada_em`, `lida_em`), Realtime nas mensagens.
+- [x] Bucket `prints` privado: só quem está na conversa vê (URL assinada).
+- [x] Chat no QG (modo PC), no console e no menu rápido (com o controle: respostas prontas).
+- [x] Mandar print ou replay salvo (`Vídeos\Capturas`) direto do menu rápido.
+- [x] Aviso de mensagem nova por cima do jogo.
+- [x] Denunciar e bloquear; limite de 50 MB por arquivo e 30 mensagens por minuto.
 
 ## Depois
+
+- Servidor de e-mail (Resend) para voltar a confirmação de e-mail e o "esqueci a senha".
+- Teclado na tela para escrever mensagens com o controle.
+- Conversas em grupo.
 
 - Entrar com Discord (precisa criar o app no Discord e ligar no Supabase).
 - Assinatura digital do instalador (para o Windows não avisar).

@@ -23,6 +23,8 @@ const ICONE = {
   raio: 'M13 2 4 14h7l-1 8 9-12h-7Z',
   relogio: 'M12 2a10 10 0 1 0 .01 0ZM12 6v6l4 2',
   replay: 'M12 2a10 10 0 1 0 .01 0ZM12 8.5a3.5 3.5 0 1 1-.01 0ZM4 4l2.5 2.5',
+  mensagem: 'M3 4h18v12H8l-5 4Z',
+  foto: 'M3 5h18v14H3ZM3 15l5-5 5 5 3-3 5 5M15.5 9.5h.01',
   amigos: 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM2 21c0-4 3-6.5 7-6.5s7 2.5 7 6.5M17 11a3.4 3.4 0 1 0 0-6.8M19 14.6c2 .8 3 2.8 3 6.4h-3.2',
 }
 // Over a streaming app the menu speaks of the app, and its way out goes back to QG.
@@ -91,19 +93,29 @@ const doPC = [
 ]
 let principal = null
 function abrePC() {
-  principal = itens; itens = doPC; at = 2; pinta()
+  abreSub(doPC); at = 2; pinta()
   chamar('saidas', { usar: null }).then(l => { saidas = l; pinta() }).catch(() => {})
   chamar('microfone', { trocar: false }).then(m => { mic = m; pinta() }).catch(() => {})
   chamar('plano', { usar: null }).then(l => { planos = l; pinta() }).catch(() => {})
   chamar('desligar_em', { minutos: null }).then(m => { desl = m; if (!m) tIdx = 0; pinta() }).catch(() => {})
 }
-let voltaPara = 'pc'
-function fechaPC() { itens = principal; at = itens.findIndex(x => x.i === voltaPara); principal = null; voltaPara = 'pc'; pinta() }
+// Sub-lists (PC, friends, a friend): each one remembers where it came from.
+const pilhaMenu = []
+function abreSub(l) { pilhaMenu.push({ itens, at }); principal = true; itens = l; at = 0; pinta() }
+function fechaPC() { const p = pilhaMenu.pop(); itens = p.itens; at = p.at; principal = pilhaMenu.length ? true : null; pinta() }
+const enviado = {}
+const RAPIDAS = ['Bora jogar?', 'Já entro!', 'Agora não dá', 'GG!', 'Olha isso!']
+function pedeEnvio(x, pedido, chave) { chamar('pedido_online', { pedido: { para: x.id, ...pedido } }).then(() => { enviado[chave] = true; pinta() }).catch(() => {}) }
+function abreAmigo(x) {
+  abreSub([{ t: 'Voltar', i: 'voltar', a: () => fechaPC() }, { linha: true },
+    ...RAPIDAS.map(f => ({ t: FILA ? `${f} → ${x.nome}` : f, i: 'mensagem', v: () => enviado[x.id + f] ? 'Enviado' : `Para ${x.nome}`, a: () => pedeEnvio(x, { acao: 'texto', texto: f }, x.id + f) })),
+    { linha: true },
+    { t: 'Mandar último print', i: 'foto', v: () => enviado[x.id + 'p'] ? 'Enviado' : `Para ${x.nome}`, a: () => pedeEnvio(x, { acao: 'captura', tipo: 'print' }, x.id + 'p') },
+    { t: 'Mandar último replay', i: 'replay', v: () => enviado[x.id + 'r'] ? 'Enviado' : `Para ${x.nome}`, a: () => pedeEnvio(x, { acao: 'captura', tipo: 'replay' }, x.id + 'r') }])
+}
 function abreAmigos() {
-  principal = itens; voltaPara = 'amigos'
-  itens = [{ t: 'Voltar', i: 'voltar', a: () => fechaPC() }, { linha: true },
-    ...(turma.length ? turma.map(x => ({ t: FILA ? `${x.nome} · ${x.status}` : x.nome, i: 'amigos', v: () => x.status })) : [{ t: 'Nenhum amigo ainda', i: 'amigos', v: () => 'Adicione no QG' }])]
-  at = 0; pinta()
+  abreSub([{ t: 'Voltar', i: 'voltar', a: () => fechaPC() }, { linha: true },
+    ...(turma.length ? turma.map(x => ({ t: FILA ? `${x.nome} · ${x.status}` : x.nome, i: 'amigos', v: () => x.status, a: () => abreAmigo(x) })) : [{ t: 'Nenhum amigo ainda', i: 'amigos', v: () => 'Adicione no QG' }])])
 }
 const usaveis = () => itens.map((x, i) => x.linha ? -1 : i).filter(i => i >= 0)
 at = usaveis()[0]

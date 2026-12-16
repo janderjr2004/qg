@@ -48,7 +48,7 @@ async function amigosCarregar() {
   amigos = novo
   lidoUmaVez = true
   // The quick menu has no account: it gets the list from here.
-  chamar('amigos_guardar', { lista: emOrdem(amigos.lista).map(id => ({ nome: nomeDe(id), status: statusDe(id), online: estaOnline(id), jogando: estaOnline(id) ? amigos.pres[id]?.jogando ?? null : null })) }).catch(() => {})
+  chamar('amigos_guardar', { lista: emOrdem(amigos.lista).map(id => ({ id, nome: nomeDe(id), status: statusDe(id), online: estaOnline(id), jogando: estaOnline(id) ? amigos.pres[id]?.jogando ?? null : null })) }).catch(() => {})
 }
 async function presencaAvisar() {
   if (!sb || !eu) return
@@ -172,6 +172,7 @@ async function amigoPerfilJanela(id) {
       h('section', {}, h('h3', {}, 'Conquistas recentes'), r.conquistas.length ? h('ul', { class: 'mini-lista' }, r.conquistas.map(c => h('li', {}, h('span', {}, c.nome), h('b', {}, `${c.pontos} G`)))) : h('p', { class: 'nota' }, 'Nenhuma conquista ainda.'))),
     h('footer', {},
       id !== eu.id && acao('Bloquear', async () => { if (await confirmar(`Bloquear ${r.p.nome}? A amizade e os pedidos entre vocês somem, e ele não te acha mais.`, 'Bloquear')) { await bloquear(id); amigosJanela('bloqueados') } }, 'ligacao esq perigo'),
+      amigo && typeof chatJanela === 'function' && h('button', { class: 'ligacao', type: 'button', onclick: () => chatJanela(id) }, 'Mensagem'),
       amigo && acao('Desfazer amizade', async () => { if (await confirmar(`Desfazer a amizade com ${r.p.nome}?`, 'Desfazer')) { await desfazer(id); amigosJanela() } }),
       !amigo && id !== eu.id && !amigos.enviados.includes(id) && acao(amigos.recebidos.includes(id) ? 'Aceitar pedido' : 'Adicionar', async () => { await pedir(id); amigoPerfilJanela(id) }),
       h('button', { class: 'ligacao', type: 'button', onclick: () => amigosJanela() }, 'Voltar'),

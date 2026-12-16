@@ -591,13 +591,21 @@ const tv = (() => {
         { t: 'Aceitar', sobre: () => 'Vocês passam a ver quem está online e jogando o quê.', usa: feito(() => aceitar(id)) },
         { t: 'Recusar', sobre: () => '', usa: feito(() => desfazer(id)) },
         { t: 'Bloquear', sobre: () => 'Não te acha mais nem manda pedidos.', usa: feito(() => bloquear(id)) }] }) })),
-      ...emOrdem(amigos.lista).map(id => ({ t: nomeDe(id), v: () => statusDe(id), sobre: () => amigos.perfis[id]?.bio ?? '', usa: () => perfilConsole(id) })),
+      ...emOrdem(amigos.lista).map(id => ({ t: nomeDe(id), v: () => (typeof conversa === 'function' && conversa(id).naoLidas ? `${conversa(id).naoLidas} msg · ` : '') + statusDe(id), sobre: () => amigos.perfis[id]?.bio ?? '', usa: () => perfilConsole(id) })),
       { t: 'Adicionar amigos', sobre: () => 'Procurar pelo nome de jogador. Abre no modo PC, porque precisa de teclado.', usa: async () => { await mudarModo('pc'); amigosJanela('buscar') } },
     ] })
   }
   const perfilConsole = tentar(async id => {
     const r = await perfilDe(id)
+    const c = typeof conversa === 'function' ? conversa(id) : { msgs: [], naoLidas: 0 }
+    const manda = f => tentar(async () => { await f(); som.ok(); avisar('Enviado.'); pintar() })
     abre({ titulo: r.p?.nome ?? nomeDe(id), ls: [
+      // The chat with the controller: read, answer with a ready line, send the latest capture.
+      { t: 'Mensagens', v: () => c.naoLidas ? `${c.naoLidas} nova${c.naoLidas > 1 ? 's' : ''}` : String(c.msgs.length), sobre: () => c.msgs.at(-1) ? `${c.msgs.at(-1).de === eu.id ? 'Você' : nomeDe(id)}: ${resumo(c.msgs.at(-1))}` : 'Nenhuma mensagem ainda.',
+        usa: () => { marcarLidas(id); abre({ titulo: `Conversa com ${nomeDe(id)}`, i: Math.max(0, Math.min(c.msgs.length, 30) - 1), ls: c.msgs.length ? c.msgs.slice(-30).map(m => ({ t: resumo(m), v: () => horaCurta(m.criada_em), sobre: () => `${m.de === eu.id ? 'Você' : nomeDe(id)}${m.anexo ? '. Prints e replays abrem no modo PC.' : '.'}` })) : [{ t: 'Nenhuma mensagem ainda', sobre: () => 'Use "Responder rápido".' }] }) } },
+      { t: 'Responder rápido', sobre: () => 'Frases prontas, sem teclado.', usa: () => abre({ titulo: 'Responder rápido', ls: RAPIDAS.map(f => ({ t: f, sobre: () => `Manda para ${nomeDe(id)}.`, usa: manda(() => enviarTexto(id, f)) })) }) },
+      { t: 'Mandar último print', sobre: () => 'O print mais novo de Vídeos › Capturas.', usa: manda(() => enviarUltima(id, 'print')) },
+      { t: 'Mandar último replay', sobre: () => 'O replay mais novo de Vídeos › Capturas (até 50 MB).', usa: manda(() => enviarUltima(id, 'replay')) },
       ...(r.fechado ? [{ t: 'Perfil só para amigos', sobre: () => 'Este perfil mostra horas e conquistas só para amigos.' }] : [
         ...r.jogos.map(j => ({ t: j.nome, v: () => tempo(j.minutos * 60), sobre: () => j.ultima_vez ? `Última vez: ${quando(Date.parse(j.ultima_vez) / 1000).toLowerCase()}.` : '' })),
         ...r.conquistas.map(c => ({ t: c.nome, v: () => `${c.pontos} G`, sobre: () => 'Conquista desbloqueada.' }))]),

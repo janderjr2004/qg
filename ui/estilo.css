@@ -144,3 +144,33 @@ dialog h2 + .nota { margin: 0 0 18px; }
 .mini-lista li { display: flex; justify-content: space-between; gap: 12px; }
 .mini-lista span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mini-lista b { flex: none; font-variant-numeric: tabular-nums; }
+
+/* Chat: conversations on the left, the thread on the right, quick lines, prints and replays in the bubbles. */
+dialog.larga { width: min(920px, 94vw); }
+.chat { display: grid; grid-template-columns: 240px 1fr; gap: 18px; height: min(560px, 66vh); }
+.conversas { list-style: none; margin: 0; padding: 0; overflow: auto; border-right: 1px solid var(--linha); padding-right: 10px; }
+.conversas button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px; border-radius: 8px; text-align: left; }
+.conversas button[aria-current], .conversas button:hover { background: var(--campo); }
+.conversas span:not(.avatar) { display: grid; min-width: 0; margin-right: auto; }
+.conversas small { color: var(--suave); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.conversas small.on { color: #3fb950; }
+.conversa { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.conversa header { display: flex; align-items: center; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--linha); }
+.conversa header span:not(.avatar) { display: grid; margin-right: auto; }
+.conversa header small { color: var(--suave); } .conversa header small.on { color: #3fb950; }
+.fio { flex: 1; overflow: auto; display: flex; flex-direction: column; gap: 8px; padding: 12px 2px; }
+.fio.vazio { justify-content: center; align-items: center; }
+.bolha { max-width: 72%; align-self: flex-start; background: var(--campo); border-radius: 12px 12px 12px 4px; padding: 8px 12px; }
+.bolha.minha { align-self: flex-end; background: var(--acento); color: var(--sobre); border-radius: 12px 12px 4px 12px; }
+.bolha p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.bolha small { display: block; margin-top: 3px; font-size: 11px; opacity: .7; text-align: right; }
+.anexo { font-size: 13px; opacity: .9; }
+.anexo img, .anexo video { display: block; max-width: 100%; max-height: 220px; border-radius: 8px; cursor: zoom-in; }
+.anexo img.grande { max-height: 60vh; cursor: zoom-out; }
+.rapidas { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px 0; }
+.rapidas button { font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--linha); color: var(--suave); }
+.rapidas button:hover { color: var(--texto); border-color: var(--suave); }
+.escrever { display: flex; gap: 10px; align-items: flex-end; }
+.escrever textarea { flex: 1; resize: none; }
+.conversas button, .conversa header { justify-content: flex-start; }
+.conversas button span:not(.avatar), .conversa header span:not(.avatar) { justify-items: start; text-align: left; }

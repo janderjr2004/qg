@@ -1677,3 +1677,46 @@ pub fn amigos_guardar(lista: Value) {
 pub fn amigos_lidos() -> Value {
     AMIGOS.lock().unwrap().clone()
 }
+
+/// Where Windows keeps captures and replays (Game Bar): Videos\Captures.
+fn captures_dir() -> PathBuf {
+    PathBuf::from(std::env::var("USERPROFILE").unwrap_or_default()).join("Videos").join("Captures")
+}
+
+/// The newest captures (pictures and clips), to send to a friend: path, time, and "print" or "replay".
+#[tauri::command]
+pub fn ultimas_capturas(n: Option<usize>) -> Vec<Value> {
+    let mut l: Vec<(PathBuf, u64)> = files(&captures_dir())
+        .into_iter()
+        .filter(|(p, _)| lojas::picture(p) || p.extension().is_some_and(|e| e.eq_ignore_ascii_case("mp4")))
+        .map(|(p, m)| (p, secs(m.modified())))
+        .collect();
+    l.sort_by_key(|x| std::cmp::Reverse(x.1));
+    l.into_iter()
+        .take(n.unwrap_or(12).min(50))
+        .map(|(p, t)| {
+            let video = p.extension().is_some_and(|e| e.eq_ignore_ascii_case("mp4"));
+            json!({ "caminho": p.to_string_lossy(), "quando": t, "tipo": if video { "replay" } else { "print" }, "nome": p.file_name().map(|f| f.to_string_lossy().into_owned()) })
+        })
+        .collect()
+}
+
+/// A print or replay, as bytes, for sending to a friend: pictures and MP4 clips up to 50 MB.
+#[tauri::command]
+pub async fn ler_captura(caminho: String) -> Res<tauri::ipc::Response> {
+    let p = Path::new(&caminho);
+    let ext = p.extension().map(|e| e.to_string_lossy().to_lowercase()).unwrap_or_default();
+    if !["png", "jpg", "jpeg", "webp", "mp4"].contains(&ext.as_str()) {
+        return Err("Só dá para mandar imagens (PNG, JPG, WebP) e vídeos MP4.".into());
+    }
+    if fs::metadata(p).map_err(err)?.len() > 50 * 1024 * 1024 {
+        return Err("O arquivo passa de 50 MB. Mande um replay mais curto.".into());
+    }
+    Ok(tauri::ipc::Response::new(fs::read(p).map_err(err)?))
+}
+
+/// From the quick menu (which has no account) to the main window: "send this capture to", "send this line to".
+#[tauri::command]
+pub fn pedido_online(handle: tauri::AppHandle, pedido: Value) -> Res<()> {
+    handle.emit_to("main", "pedido-online", pedido).map_err(err)
+}
