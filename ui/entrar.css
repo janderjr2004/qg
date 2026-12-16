@@ -1,47 +1,61 @@
-/* The sign-in window: small, no frame; a blurred wall of the library's covers behind dark glass, as a game store's launcher has it. */
-:root { color-scheme: dark; --ac: #b56cff; --ac2: #7a3cf0; }
-html, body { margin: 0; height: 100%; overflow: hidden; background: #0d0f16; color: #eef1f6; font: 14px/1.35 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; user-select: none; }
-#mosaico { position: fixed; inset: -60px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; transform: rotate(-8deg) scale(1.15); filter: blur(10px) saturate(1.1) brightness(.55); }
-#mosaico i { aspect-ratio: 3 / 4; border-radius: 10px; background: #1b1f2b center / cover no-repeat; }
-#vidro { position: fixed; inset: 0; background: linear-gradient(180deg, rgb(13 15 22 / .55), rgb(13 15 22 / .82)); }
-#fechar { position: fixed; top: 8px; right: 8px; z-index: 3; width: 34px; height: 30px; border: 0; border-radius: 6px; background: none; color: rgb(238 241 246 / .7); display: grid; place-items: center; cursor: pointer; }
+/* QG's own way in: the slanted blades of its look (the library's covers inside them) on the left, the form on the right.
+   The same type as the console look: Barlow Condensed, the italic one for the name. */
+@font-face { font-family: Jogo; src: url(fontes/BarlowCondensed-Medium.ttf); font-weight: 500; }
+@font-face { font-family: Jogo; src: url(fontes/BarlowCondensed-Bold.ttf); font-weight: 700; }
+@font-face { font-family: Titulo; src: url(fontes/BarlowCondensed-ExtraBoldItalic.ttf); }
+:root { color-scheme: dark; --ac: #d77bff; --sa: #1a0524; --fundo: #0c0811; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--fundo); color: #f2ecf7; font: 500 15px/1.35 Jogo, "Segoe UI", sans-serif; user-select: none; }
+body { display: grid; grid-template-columns: 300px 1fr; }
+
+/* Left: three slanted blades of covers, washed in QG's violet, and the name over them. */
+#lado { position: relative; overflow: hidden; background: linear-gradient(160deg, #2a0d3f, #0c0811 70%); clip-path: polygon(0 0, 100% 0, 84% 100%, 0 100%); }
+#mosaico { position: absolute; inset: -40px -60px -40px -20px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; transform: skewX(-12deg); opacity: .55; pointer-events: none; }
+#mosaico .lamina { display: grid; gap: 10px; align-content: start; }
+#mosaico .lamina:nth-child(2) { margin-top: -70px; } #mosaico .lamina:nth-child(3) { margin-top: -30px; }
+#mosaico i { aspect-ratio: 3 / 4; background: #24132f center / cover no-repeat; filter: grayscale(.35) contrast(1.05); }
+#lado::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(12 8 17 / .96) 18%, rgb(12 8 17 / .35) 60%, rgb(60 18 90 / .35)); pointer-events: none; }
+.nome-qg { position: absolute; left: 34px; bottom: 34px; z-index: 2; display: grid; gap: 4px; }
+.nome-qg svg { width: 58px; height: 58px; fill: var(--ac); }
+.nome-qg .s2 { opacity: .62; } .nome-qg .s3 { opacity: .3; }
+.nome-qg b { font: 112px/.8 Titulo, sans-serif; letter-spacing: -.02em; }
+.nome-qg small { font-size: 15px; color: rgb(242 236 247 / .72); }
+
+#fechar { position: fixed; top: 10px; right: 10px; z-index: 3; width: 34px; height: 30px; border: 0; background: none; color: rgb(242 236 247 / .6); display: grid; place-items: center; cursor: pointer; clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%); }
 #fechar:hover { background: #c42b1c; color: #fff; }
-#fechar svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.5; }
-#caixa { position: relative; z-index: 2; height: 100%; display: grid; place-items: center; pointer-events: none; }
-#caixa section { pointer-events: auto; }
+#fechar svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; }
 
-/* Starting the session: the mark in a turning ring, then who is signing in. */
-#sessao { display: grid; justify-items: center; gap: 18px; }
+#caixa { display: grid; align-items: center; padding: 0 56px 0 40px; }
+#caixa section { -webkit-app-region: no-drag; }
 #sessao[hidden], #form[hidden] { display: none; }
-.logo { position: relative; width: 96px; height: 96px; display: grid; place-items: center; }
-.anel { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--ac); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 210 80; animation: gira 1.1s linear infinite; }
-.disco { width: 74px; height: 74px; border-radius: 50%; display: grid; place-items: center; background: #fff; box-shadow: 0 0 0 3px rgb(255 255 255 / .12); }
-.disco svg { width: 44px; height: 44px; fill: #2a1745; }
-@keyframes gira { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { .anel { animation-duration: 4s; } }
-.estado { margin: 4px 0 0; font-size: 19px; font-weight: 600; }
-.quem { display: flex; align-items: center; gap: 10px; margin: 28px 0 0; min-height: 34px; font-size: 16px; color: rgb(238 241 246 / .9); }
-.quem img, .quem .av { width: 32px; height: 32px; border-radius: 4px; object-fit: cover; }
-.quem .av { display: grid; place-items: center; background: #2b3040; font: 700 13px system-ui; }
 
-/* Signing in or creating the account. */
-#form { width: 640px; }
-.marca { display: flex; align-items: center; gap: 8px; margin-bottom: 18px; font-weight: 800; font-size: 18px; letter-spacing: .04em; }
-.marca svg { width: 26px; height: 26px; fill: var(--ac); }
-.lados { display: grid; grid-template-columns: 1fr 200px; gap: 36px; }
-form { display: grid; gap: 12px; }
-h1 { margin: 0 0 4px; font-size: 22px; font-weight: 700; }
-label { display: grid; gap: 5px; font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ac); }
+/* The form: labels in the console's type; the button a blade, as the console's chosen line. */
+form { display: grid; gap: 13px; }
+h1 { margin: 0 0 6px; font: 44px/.9 Titulo, sans-serif; text-transform: uppercase; }
+label { display: grid; gap: 4px; font-weight: 700; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: rgb(242 236 247 / .6); }
 label[hidden] { display: none; }
-input { height: 36px; padding: 0 12px; border: 1px solid rgb(255 255 255 / .08); border-radius: 3px; background: rgb(50 55 70 / .75); color: #fff; font: 15px "Segoe UI", system-ui, sans-serif; outline: none; user-select: text; }
-input:focus { border-color: var(--ac); background: rgb(60 66 84 / .85); }
-#erro { margin: 0; min-height: 18px; color: #ff8a80; font-size: 13px; }
-.ir { justify-self: start; min-width: 200px; height: 42px; border: 0; border-radius: 3px; background: linear-gradient(90deg, #9a4dff, #6c35e8); color: #fff; font: 600 15px "Segoe UI", system-ui, sans-serif; cursor: pointer; }
-.ir:hover { filter: brightness(1.12); }
-.ir:disabled { opacity: .6; cursor: default; }
-aside { display: grid; align-content: start; gap: 10px; padding-top: 40px; }
-aside p { margin: 0; color: rgb(238 241 246 / .75); font-size: 13px; }
-.outro { justify-self: start; height: 34px; padding: 0 16px; border: 1px solid rgb(255 255 255 / .2); border-radius: 3px; background: rgb(255 255 255 / .06); color: #fff; font: 600 13px "Segoe UI", system-ui, sans-serif; cursor: pointer; }
-.outro:hover { background: rgb(255 255 255 / .12); }
-.nota { font-size: 12px !important; color: rgb(238 241 246 / .55) !important; margin-top: 8px !important; }
-:focus-visible { outline: 2px solid var(--ac); outline-offset: 2px; }
+input { height: 38px; padding: 0 2px; border: 0; border-bottom: 2px solid rgb(242 236 247 / .18); background: transparent; color: #fff; font: 500 18px Jogo, sans-serif; outline: none; user-select: text; transition: border-color .15s; }
+input:focus { border-bottom-color: var(--ac); }
+#erro { margin: 0; min-height: 19px; color: #ff9a8f; font-size: 15px; }
+.acoes { display: flex; align-items: center; gap: 22px; }
+.ir { min-width: 190px; height: 46px; padding: 0 28px; border: 0; background: var(--ac); color: var(--sa); font: 32px/1 Titulo, sans-serif; text-transform: uppercase; cursor: pointer; clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%); transition: filter .12s, transform .12s; }
+.ir:hover { filter: brightness(1.08); transform: translateX(2px); }
+.ir:disabled { opacity: .55; cursor: default; transform: none; }
+.acoes > span { color: rgb(242 236 247 / .6); font-size: 15px; }
+.outro { border: 0; background: none; padding: 0; color: #fff; font: 700 15px Jogo, sans-serif; text-decoration: underline; text-decoration-color: var(--ac); text-underline-offset: 4px; cursor: pointer; }
+.nota { margin: 6px 0 0; font-size: 13px; color: rgb(242 236 247 / .45); }
+:focus-visible { outline: 2px solid var(--ac); outline-offset: 3px; }
+input:focus-visible { outline: none; }
+form:has(#l-nome:not([hidden])) { gap: 9px; }
+
+/* Signing in: the three arrows of the mark light up one after another, then who it is. */
+#sessao { display: grid; justify-items: start; gap: 10px; }
+.setas { width: 96px; height: 96px; fill: var(--ac); }
+.setas path { opacity: .15; animation: acende 1.2s ease-in-out infinite; }
+.setas path:nth-child(2) { animation-delay: .2s; } .setas path:nth-child(3) { animation-delay: .4s; }
+@keyframes acende { 30%, 60% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .setas path { animation: none; opacity: .8; } }
+.estado { margin: 0; font: 58px/.9 Titulo, sans-serif; text-transform: uppercase; }
+.quem { display: flex; align-items: center; gap: 12px; margin: 14px 0 0; min-height: 40px; font: 700 20px Jogo, sans-serif; }
+.quem img, .quem .av { width: 40px; height: 40px; object-fit: cover; clip-path: polygon(5px 0, 100% 0, calc(100% - 5px) 100%, 0 100%); }
+.quem .av { display: grid; place-items: center; background: var(--ac); color: var(--sa); font: 700 15px Jogo, sans-serif; }

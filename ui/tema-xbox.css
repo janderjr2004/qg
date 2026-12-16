@@ -72,7 +72,7 @@
 [data-tema=xbox] #console #c-menu .it.at { color: #fff; padding-left: 1em; background: rgb(60 60 60 / .88); box-shadow: 0 0 0 .2em var(--xv), 0 0 1.4em rgb(63 179 63 / .4); }
 /* On the cards, the chosen game keeps its size but lets go of its frame. */
 [data-tema=xbox] #console[data-zona=menu] .pg.at { box-shadow: none; }
-[data-tema=xbox] #console #c-menu .it:first-of-type.at { background: #148414; }
+[data-tema=xbox] #console #c-menu .it:first-of-type.at { background: #117a11; }
 
 /* Cards at the right: points, hours, version. */
 [data-tema=xbox] #c-cartoes { display: none; }
@@ -114,7 +114,7 @@
 [data-tema=xbox] #console .ln.xc > span { position: relative; padding-left: 2em; }
 [data-tema=xbox] #console .ln.xc > span::before { content: ""; position: absolute; left: 0; top: 50%; translate: 0 -50%; width: 1.3em; height: 1.3em; background: #fff; opacity: .28; -webkit-mask: var(--taca) center / contain no-repeat; mask: var(--taca) center / contain no-repeat; }
 [data-tema=xbox] #console .ln.xc.feita > span::before { opacity: 1; background: var(--xv); }
-[data-tema=xbox] #console .ln.xc.feita em { color: var(--xv); opacity: 1; font-weight: 600; }
+[data-tema=xbox] #console .ln.xc.feita em { color: #5fd35f; opacity: 1; font-weight: 600; }
 
 /* The opening: rounded squares to choose how to play, over a green glow. */
 [data-tema=xbox] #console[data-tela=titulo] #c-cena { filter: blur(34px) brightness(.28); transform: scale(1.15); }

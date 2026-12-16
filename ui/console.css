@@ -162,3 +162,30 @@ body.rato #console { cursor: default; }
 #console[data-tela=fotos] #c-cena img { object-fit: contain; animation: none; }
 /* A tall logo would climb into the top line: it is held to a height, kept whole, at the bottom left. */
 #console #c-titulo.logo img { max-height: 7em; object-fit: contain; object-position: left bottom; }
+
+/* ---- The QG look, refined: named tabs and who is in at the top, a shade behind the text, icons and tags in the menu,
+   the list's path and its note as a card. Same marks as before: pink, the condensed italic, the slanted cuts. ---- */
+[data-tema=padrao] #c-aba { display: flex; gap: 1.3em; align-items: baseline; }
+[data-tema=padrao] #c-aba span { font-size: .78em; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; opacity: .8; transition: opacity .2s; }
+[data-tema=padrao] #c-aba span.on { opacity: 1; padding-bottom: .18em; box-shadow: inset 0 -.16em var(--ac); }
+[data-tema=padrao] #c-icones { display: flex; margin-left: auto; align-items: center; }
+[data-tema=padrao] #c-icones svg { display: none; }
+[data-tema=padrao] #c-icones .eu { position: relative; display: grid; place-items: center; width: 1.9em; height: 1.9em; font: 700 .62em/1 Jogo, sans-serif; font-style: normal; color: var(--sa); background: var(--ac) center / cover no-repeat; clip-path: polygon(.35em 0, 100% 0, calc(100% - .35em) 100%, 0 100%); margin-right: 7.5em; }
+[data-tema=padrao] #c-icones .eu::after { content: attr(data-nome); position: absolute; left: calc(100% + .7em); top: 50%; transform: translateY(-50%); color: #fff; font-size: 1.45em; font-weight: 700; white-space: nowrap; max-width: 9em; overflow: hidden; text-overflow: ellipsis; }
+[data-tema=padrao] #c-icones .eu[data-nome=""] { display: none; }
+[data-tema=padrao] #c-topo time { margin-left: 1.2em; }
+[data-tema=padrao] #c-bloco { z-index: 2; isolation: isolate; }
+[data-tema=padrao] #c-bloco::before { content: ""; position: absolute; z-index: -1; left: -6em; right: -14em; top: -6em; bottom: -5em; background: radial-gradient(ellipse 60% 70% at 18% 60%, rgb(8 5 12 / .72), transparent 72%); pointer-events: none; }
+[data-tema=padrao] #console #c-menu .it[data-k=Versão] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3 3 8l9 5 9-5ZM3 12.5l9 5 9-5M3 17l9 5 9-5'/%3E%3C/svg%3E"); }
+[data-tema=padrao] #console #c-menu .it[data-k=Configurações] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 8.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7ZM12 2l1.6 2.6 3-.6.6 3 2.6 1.6-1.2 2.8 1.2 2.8-2.6 1.6-.6 3-3-.6L12 22l-1.6-2.6-3 .6-.6-3-2.6-1.6 1.2-2.8L4.2 9.8l2.6-1.6.6-3 3 .6Z'/%3E%3C/svg%3E"); }
+[data-tema=padrao] #console #c-menu .it[data-k=Conquistas] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 3h10v4a5 5 0 0 1-10 0ZM7 5H4v1a3 3 0 0 0 3 3M17 5h3v1a3 3 0 0 1-3 3M12 12v5M8 21h8M9 17h6'/%3E%3C/svg%3E"); }
+[data-tema=padrao] #console #c-menu .it[data-k=Fotos] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 5h18v14H3ZM3 16l5-5 4 4 3-3 6 6M15.5 8.5h.01'/%3E%3C/svg%3E"); }
+[data-tema=padrao] #console #c-menu .it[data-k=Mais] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h.01M12 12h.01M19 12h.01'/%3E%3C/svg%3E"); }
+[data-tema=padrao] #console #c-menu .it[data-k='Escolher um programa'] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E"); }
+[data-tema=padrao] #console #c-menu .it[data-k='Procurar jogos instalados'] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.5 3a7.5 7.5 0 1 1 0 15 7.5 7.5 0 0 1 0-15ZM16 16l5 5'/%3E%3C/svg%3E"); }
+[data-tema=padrao] #console #c-menu .it { display: flex; align-items: center; gap: .42em; }
+[data-tema=padrao] #console #c-menu .it::before { content: ""; flex: none; width: .66em; height: .66em; background: currentColor; opacity: .85; -webkit-mask: var(--ic, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E")) center / contain no-repeat; mask: var(--ic, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E")) center / contain no-repeat; }
+[data-tema=padrao] #console #c-menu .it small { margin-left: .35em; padding: .1em .55em; font-size: .5em; font-weight: 700; letter-spacing: .03em; background: rgb(255 255 255 / .16); clip-path: polygon(.3em 0, 100% 0, calc(100% - .3em) 100%, 0 100%); opacity: 1; }
+[data-tema=padrao] #console #c-menu .it.at small { background: rgb(0 0 0 / .2); }
+[data-tema=padrao] #c-lista .trilha { margin: 0 0 .3em .1em !important; font-size: 1.35em; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--ac); opacity: .85; }
+[data-tema=padrao] #c-lista .sobre:not(:empty) { padding: .75em 1em .75em 1.1em; background: rgb(255 255 255 / .06); box-shadow: inset .22em 0 var(--ac); width: 24em; backdrop-filter: blur(6px); }

@@ -2,6 +2,7 @@
 mod atualiza;
 mod config;
 mod conquistas;
+mod visual;
 mod extras;
 mod lojas;
 mod pc;
@@ -70,6 +71,8 @@ pub struct Game {
     pub appid: String,
     /// The address that opens it through its store.
     pub abrir: String,
+    /// Owned on a store but not installed: the address that installs it there (empty when installed).
+    pub baixar: String,
     pub pasta: String,
     pub oculto: bool,
     pub favorito: bool,
@@ -238,8 +241,8 @@ fn abrir_entrada(h: &tauri::AppHandle) -> tauri::Result<()> {
     let (x, y, mw, mh) = extras::area(h);
     WebviewWindowBuilder::new(h, "entrar", WebviewUrl::App("entrar.html".into()))
         .title("QG")
-        .inner_size(760.0, 480.0)
-        .position(x + (mw - 760.0) / 2.0, y + (mh - 480.0) / 2.0)
+        .inner_size(820.0, 500.0)
+        .position(x + (mw - 820.0) / 2.0, y + (mh - 500.0) / 2.0)
         .resizable(false)
         .maximizable(false)
         .decorations(false)
@@ -462,6 +465,18 @@ fn watch(handle: tauri::AppHandle) {
 #[tauri::command]
 async fn sincronizar(app: State<'_, App>) -> Res<()> {
     sessoes::sync(&app)
+}
+
+/// A game owned on a store but not installed: its store opens to install it (the address comes from the
+/// store's own files, never from the screen).
+#[tauri::command]
+fn baixar_jogo(app: State<App>, jogo: String) -> Res<()> {
+    let g = app.games().into_iter().find(|g| g.id == jogo).ok_or("Jogo não encontrado.")?;
+    let ok = g.baixar.starts_with("steam://install/") || g.baixar.starts_with("com.epicgames.launcher://apps/");
+    if !ok {
+        return Err("Esse jogo não tem como baixar pela loja.".into());
+    }
+    Command::new("explorer.exe").arg(&g.baixar).spawn().map(|_| ()).map_err(err)
 }
 
 #[tauri::command]
@@ -737,7 +752,7 @@ fn main() {
             extras::saves, extras::guardar_saves, extras::restaurar_saves, extras::preparo, extras::fechar_app, extras::fechar_jogo, extras::voltar_jogo,
             extras::inicio, extras::abriu_console, extras::energia, extras::abrir_app, extras::album, extras::perfis, extras::espaco, extras::limpar,
             extras::controle, extras::gravacao, extras::depois, extras::cancelar_depois, extras::painel, extras::nuvem, extras::aviso_teste, extras::contador_teste, extras::pausa_voltar, extras::pausa_fundo, extras::pausa_sair_app, extras::pausa_sair_pc, pc::saidas, pc::microfone, pc::plano, pc::desligar_em, extras::pausa_app_teste, extras::pausa_qg, extras::pausa_teste, extras::midia, extras::tocando,
-            extras::tema_qg, extras::replay, extras::replay_estado, extras::ler_imagem, extras::avisar, extras::amigos_guardar, extras::amigos_lidos, extras::ultimas_capturas, extras::ler_captura, extras::pedido_online, conquistas_resumo, entrar_pronto, voltar_entrar, atualiza::novidades, atualiza::atualizar, atualiza::versoes_antigas, atualiza::usar_versao
+            extras::tema_qg, extras::replay, extras::replay_estado, extras::ler_imagem, extras::avisar, extras::amigos_guardar, extras::amigos_lidos, extras::ultimas_capturas, extras::ler_captura, extras::pedido_online, conquistas_resumo, entrar_pronto, voltar_entrar, baixar_jogo, visual::steam_busca, visual::visual_auto, visual::salvar_cor, atualiza::novidades, atualiza::atualizar, atualiza::versoes_antigas, atualiza::usar_versao
         ])
         .run(tauri::generate_context!())
         .expect("central");

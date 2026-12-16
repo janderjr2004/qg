@@ -26,9 +26,10 @@ function erroConta(e) {
 
 // Behind the glass: the library's own covers (nothing when there are none).
 chamar('estado').then(e => {
-  const urls = Object.values(e.arte ?? {}).flatMap(a => [a.capa, a.cartao, a.banner, ...(a.fotos ?? [])]).filter(Boolean)
+  const urls = Object.entries(e.arte ?? {}).filter(([id]) => !id.startsWith('app-')).flatMap(([, a]) => [a.capa, a.banner, a.cartao, ...(a.fotos ?? [])]).filter(Boolean)
   if (!urls.length) return
-  $('mosaico').replaceChildren(...Array.from({ length: 36 }, (_, k) => { const i = document.createElement('i'); i.style.backgroundImage = `url("${urls[k % urls.length]}")`; return i }))
+  // Three slanted blades, the covers going down them.
+  $('mosaico').replaceChildren(...[0, 1, 2].map(c => { const l = document.createElement('div'); l.className = 'lamina'; for (let k = 0; k < 5; k++) { const i = document.createElement('i'); i.style.backgroundImage = `url("${urls[(c * 5 + k) % urls.length]}")`; l.append(i) } return l }))
 }).catch(() => {})
 
 function mostraQuem(p) {
@@ -43,7 +44,7 @@ function mostraQuem(p) {
 async function abre(p) {
   $('form').hidden = true
   $('sessao').hidden = false
-  $('estado').textContent = 'Iniciando a sessão…'
+  $('estado').textContent = 'Entrando'
   mostraQuem(p)
   try { localStorage.setItem('qg-ultimo-perfil', JSON.stringify({ nome: p?.nome, avatar_url: p?.avatar_url })) } catch {}
   await espera(1100)
@@ -62,7 +63,7 @@ function modo(criar) {
   $('titulo').textContent = criar ? 'Criar conta' : 'Entrar'
   $('ir').textContent = criar ? 'Criar conta' : 'Entrar'
   $('l-nome').hidden = $('l-senha2').hidden = !criar
-  $('convite').textContent = criar ? 'Já tem conta?' : 'Ainda não tem conta?'
+  $('convite').textContent = criar ? 'Já tem conta?' : 'Primeira vez?'
   $('trocar').textContent = criar ? 'Entrar' : 'Criar conta'
   $('senha').autocomplete = criar ? 'new-password' : 'current-password'
   $('erro').textContent = ''

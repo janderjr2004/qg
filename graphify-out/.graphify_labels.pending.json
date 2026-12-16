@@ -43,12 +43,13 @@
   "41": "replay",
   "42": "getClaims",
   "43": "_updateUser",
-  "44": "q",
+  "44": "F",
   "45": "cloneRequestState",
   "46": "cleanable",
   "47": "subscribe",
   "48": "getPromise",
   "49": "keep",
+  "50": "visual.rs",
   "51": "barra.js",
   "52": "kt",
   "53": "_getRequestUrl",
@@ -62,6 +63,7 @@
   "61": "Mutex",
   "62": "Response",
   "63": "detectEnvironment",
+  "64": "connectWithFallback",
   "65": "serialize",
   "66": "Bn",
   "67": "build",
@@ -71,5 +73,7 @@
   "71": "_getAccessToken",
   "72": "throwOnError",
   "73": "PAUSED",
-  "74": "voltar_jogo"
+  "74": "voltar_jogo",
+  "75": "visual.js",
+  "76": "Mt"
 }

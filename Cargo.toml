@@ -1,6 +1,6 @@
 [package]
 name = "central"
-version = "0.6.0"
+version = "0.7.0"
 edition = "2021"
 
 [build-dependencies]
@@ -15,6 +15,7 @@ chrono = "0.4"
 rfd = "0.15"
 sysinfo = "0.33"
 winreg = "0.55"
+ureq = { version = "2", features = ["json"] }
 windows = { version = "0.62", features = ["Gaming_Input", "Devices_Power", "System_Power", "Foundation", "Foundation_Collections"] }
 windows-sys = { version = "0.59", features = ["Win32_Foundation", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_Input_XboxController", "Win32_System_Power", "Win32_System_LibraryLoader", "Win32_Graphics_Gdi", "Win32_UI_WindowsAndMessaging"] }
 

@@ -38,7 +38,7 @@ document.getElementById('console').append(painelInicio)
 function pintaInicio() {
   const p = typeof eu !== 'undefined' && eu?.perfil
   const on = p ? onlineAgora() : []
-  const recentes = lib.games.filter(g => !g.oculto && ultimaDe(g) > 0).sort((a, b) => ultimaDe(b) - ultimaDe(a)).slice(0, 4)
+  const recentes = lib.games.filter(g => !g.oculto && !g.baixar && ultimaDe(g) > 0).sort((a, b) => ultimaDe(b) - ultimaDe(a)).slice(0, 4)
   const pontos = Object.values(conq).reduce((n, c) => n + (c.pontos ?? 0), 0)
   const capa = x => arte[x.id]?.capa ?? arte[x.id]?.cartao ?? arte[x.id]?.banner
   // replaceChildren writes "undefined", "null", "false" or "0" as text: only real parts go in.

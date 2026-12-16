@@ -7,7 +7,9 @@ Sua biblioteca de jogos do Windows com cara de console. Abre em tela cheia, anda
 ## O que ele faz
 
 - **Janela própria e tela inicial**: barra de título do QG (sem a moldura do Windows), com atalhos e seu perfil; na abertura, seu perfil, amigos online e jogos recentes.
-- **Uma biblioteca só**: acha sozinho os jogos da Steam e do app Xbox, e você adiciona qualquer outro `.exe`.
+- **Uma biblioteca só**: acha sozinho os jogos da Steam, Epic, GOG e do app Xbox, e você adiciona qualquer outro `.exe`.
+- **Para baixar**: os jogos da sua conta Steam (e Epic) que não estão instalados aparecem à parte, com um botão que abre a loja para instalar.
+- **Visual automático**: ao adicionar um jogo, o QG busca na loja pública da Steam banner, logo, capa, fotos e trailer, e tira a cor do banner. Funciona para qualquer jogo vendido lá, mesmo comprado em outra loja; nada disso vem no instalador, cada PC baixa só para os seus jogos.
 - **Modo console**: tela cheia, tudo pelo controle, com banner, logo, vídeo e música de cada jogo.
 - **Três temas**: o QG, um inspirado no PlayStation 5 e outro no Xbox (menu rápido, avisos e contador acompanham).
 - **Menu rápido por cima do jogo** (botão Guia; no tema Xbox, LB/RB trocam entre Início, Amigos, Mensagens, Controle e PC, e Conquistas): voltar, salvar replay, fechar o jogo, música, volume, saída de som, microfone, plano de energia, desligar o PC depois.
@@ -50,7 +52,7 @@ Depois é só pedir:
 - **"adicione o Hollow Knight no QG"**: a skill [`adicionar-jogo`](.claude/skills/adicionar-jogo/SKILL.md) acha o jogo, baixa banner, logo, fotos, trailer e música, ajusta a cor e mostra uma prévia antes de salvar.
 - **"confira o visual do QG"**: a skill [`conferir-qg`](.claude/skills/conferir-qg/SKILL.md) fotografa cada tela nos três temas e mede alinhamento, espaçamento, contraste (WCAG), cortes e sobreposições.
 
-Sem o Claude, dá para adicionar pelo próprio QG: **Adicionar jogo**, e depois **Mais → Trocar banner / Adicionar foto / Trocar vídeo / Trocar música**.
+Sem o Claude, o próprio QG faz quase tudo: **Adicionar jogo** já oferece o **Visual automático** (e há **Completar visuais** no menu QG para todos de uma vez). A música e ajustes finos ficam em **Mais → Trocar banner / Adicionar foto / Trocar vídeo / Trocar música**.
 
 ## Compilar
 

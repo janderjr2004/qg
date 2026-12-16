@@ -76,8 +76,24 @@ async function carregar() {
   if (!jogo()) jogoId = naFila()[0]?.id ?? null
 }
 
+let olhandoLojas = null
+async function baixar(g) {
+  await chamar('baixar_jogo', { jogo: g.id })
+  avisar(`A ${g.origem} vai abrir para instalar ${g.name}.`)
+  clearInterval(olhandoLojas)
+  let voltas = 0
+  olhandoLojas = setInterval(async () => {
+    if (++voltas > 40) return clearInterval(olhandoLojas)
+    try {
+      await chamar('procurar'); await carregar()
+      const x = lib.games.find(y => y.id === g.id)
+      if (x && !x.baixar) { clearInterval(olhandoLojas); avisar(`${g.name} foi instalado.`); desenhar() }
+    } catch {}
+  }, 180000)
+}
+
 // The search keeps its place and focus: the list under it is only shown or hidden.
-let buscaJogo = ''
+let buscaJogo = '', verBaixar = false
 const buscaCampo = h('input', { type: 'search', class: 'busca-jogo', placeholder: 'Buscar jogo', 'aria-label': 'Buscar jogo', oninput: e => {
   buscaJogo = e.target.value.trim().toLowerCase()
   for (const b of document.querySelectorAll('#lado button[data-nome]')) b.hidden = !b.dataset.nome.includes(buscaJogo)
@@ -89,6 +105,9 @@ function desenhar() {
   $('#lado').replaceChildren(
     buscaCampo,
     ...naFila().map(g => h('button', { 'aria-current': g.id === jogoId && 'page', 'data-nome': g.name.toLowerCase(), hidden: !g.name.toLowerCase().includes(buscaJogo), onclick: () => trocarJogo(g.id) }, (g.favorito ? '★ ' : '') + g.name)),
+    // Owned on a store, not installed: folded under its own heading.
+    ...(paraBaixar().length ? [h('button', { class: 'grupo-baixar', 'aria-expanded': String(verBaixar), onclick: () => { verBaixar = !verBaixar; desenhar() } }, `${verBaixar ? '▾' : '▸'} Para baixar (${paraBaixar().length})`),
+      ...(verBaixar ? paraBaixar().map(g => h('button', { class: 'nao-instalado', 'aria-current': g.id === jogoId && 'page', 'data-nome': g.name.toLowerCase(), hidden: !g.name.toLowerCase().includes(buscaJogo), onclick: () => trocarJogo(g.id) }, g.name)) : [])] : []),
     h('button', { class: 'fim', onclick: () => formJogo() }, 'Adicionar jogo'),
     h('button', { onclick: () => formBuild() }, 'Adicionar build'),
     h('button', { onclick: async () => { if (await descartavel()) mudarModo('console') } }, 'Modo videogame'),
@@ -106,6 +125,18 @@ function desenhar() {
       h('div', { class: 'partida' }, h('button', { class: 'jogar', onclick: () => formJogo() }, 'Adicionar jogo')))
     return
   }
+  if (g.baixar) {
+    const foto = arte[g.id]?.banner ?? arte[g.id]?.fotos[0]
+    $('#tela').replaceChildren(
+      ...foto ? [h('img', { class: 'faixa', 'data-corte-ok': '', src: foto, alt: '', onerror: e => e.target.remove() })] : [],
+      h('h1', {}, g.name),
+      h('p', { class: 'horas' }, `Na sua conta ${g.origem}, não instalado.${tempoDe(g) > 59 ? ` ${tempo(tempoDe(g))} jogados.` : ''}`),
+      h('div', { class: 'partida' },
+        h('button', { class: 'jogar', onclick: tentar(() => baixar(g)) }, `Baixar na ${g.origem}`),
+        typeof visualJanela === 'function' ? h('button', { class: 'ligacao', onclick: () => visualJanela(g) }, 'Visual automático') : ''),
+      h('p', { class: 'nota' }, `A ${g.origem} abre para instalar. Quando terminar, ${g.name} vai para a sua fileira sozinho.`))
+    return
+  }
   const aqui = rodando && rodando.jogo === g.id
   const nomes = { builds: 'Builds', opcoes: 'Configurações', historico: 'Histórico' }
   if (conq[g.id]) nomes.conquistas = 'Conquistas'
@@ -120,6 +151,7 @@ function desenhar() {
       h('button', { class: 'jogar', id: 'jogar', disabled: !!rodando, onclick: () => jogar() },
         aqui ? textoRodando() : rodando ? 'Outro jogo está aberto' : g.build ? `Jogar no ${nomeBuild(g.build)}` : 'Jogar'),
       h('button', { class: 'ligacao', onclick: () => formJogo(g) }, 'Editar jogo'),
+      typeof visualJanela === 'function' && !g.id.startsWith('app-') ? h('button', { class: 'ligacao', onclick: () => visualJanela(g) }, 'Visual automático') : '',
       h('button', { class: 'ligacao', onclick: tentar(async () => { await chamar('salvar_jogo', { jogo: { ...g, favorito: !g.favorito } }); await carregar(); desenhar() }) }, g.favorito ? '★ Favorito' : '☆ Favoritar')),
     ...g.abrir ? [h('p', { class: 'nota' }, g.origem === 'Steam' ? 'As horas deste jogo vêm da Steam.' : `Este jogo abre pela loja ${g.origem}.`)] : [
       h('div', { class: 'abas', role: 'tablist' }, Object.entries(nomes).filter(([k]) => g.build || k !== 'opcoes').map(([k, t]) =>
@@ -394,6 +426,9 @@ async function formJogo(g) {
       await chamar('salvar_jogo', { jogo: { ...g, id, name: nome.i.value.trim(), exe: exe.i.value.trim(), build: g?.abrir ? '' : com.value } })
       jogoId = id
       await fimForm()
+      // A game added by hand: QG offers to fetch its look from the store at once.
+      const novo = !g && lib.games.find(x => x.id === id)
+      if (novo && typeof visualJanela === 'function') visualJanela(novo, true)
     }),
     g?.abrir ? (async () => { if (!await confirmar(`Esconder ${g.name}? Dá para mostrar de novo no menu do modo videogame.`, 'Esconder')) return; await tentar(() => chamar('salvar_jogo', { jogo: { ...g, oculto: true } }))(); jogoId = null; await fimForm() }) :
     g && (async () => { if (await confirmar(`Tirar ${g.name} da biblioteca? Nenhum arquivo do jogo é apagado.`, 'Remover')) tirar('jogo', g.id) })))

@@ -210,12 +210,183 @@ fn xbox() -> Vec<Game> {
         .collect()
 }
 
+// ---- Owned but not installed ----
+
+/// Steam's app list (appcache/appinfo.vdf, binary, version 29): each app's name and type ("game", "dlc", "tool"…).
+/// Read only for the apps asked for.
+fn steam_appinfo(path: &Path, quero: &std::collections::HashSet<u32>) -> std::collections::HashMap<u32, (String, String)> {
+    let mut out = std::collections::HashMap::new();
+    let Ok(b) = fs::read(path) else { return out };
+    let u32_at = |i: usize| b.get(i..i + 4).map(|x| u32::from_le_bytes(x.try_into().unwrap()));
+    if u32_at(0) != Some(0x0756_4429) || b.len() < 16 {
+        return out;
+    }
+    let tabela = u64::from_le_bytes(b[8..16].try_into().unwrap()) as usize;
+    // The key names, by number.
+    let mut nomes: Vec<&[u8]> = Vec::new();
+    if let Some(n) = u32_at(tabela) {
+        let mut i = tabela + 4;
+        for _ in 0..n {
+            let Some(fim) = b[i.min(b.len())..].iter().position(|&c| c == 0) else { break };
+            nomes.push(&b[i..i + fim]);
+            i += fim + 1;
+        }
+    }
+    let nome_de = |k: u32| nomes.get(k as usize).map(|n| String::from_utf8_lossy(n).into_owned()).unwrap_or_default();
+    // Walks one map of the binary key-values; keeps common/name and common/type.
+    fn mapa(b: &[u8], i: &mut usize, caminho: &mut Vec<String>, nome_de: &dyn Fn(u32) -> String, achado: &mut (String, String)) -> Option<()> {
+        loop {
+            let t = *b.get(*i)?;
+            *i += 1;
+            if t == 0x08 {
+                return Some(());
+            }
+            let k = nome_de(u32::from_le_bytes(b.get(*i..*i + 4)?.try_into().ok()?));
+            *i += 4;
+            match t {
+                0x00 => {
+                    caminho.push(k);
+                    mapa(b, i, caminho, nome_de, achado)?;
+                    caminho.pop();
+                }
+                0x01 => {
+                    let fim = b.get(*i..)?.iter().position(|&c| c == 0)?;
+                    if caminho.len() == 2 && caminho[1] == "common" {
+                        let v = String::from_utf8_lossy(&b[*i..*i + fim]).into_owned();
+                        if k == "name" { achado.0 = v } else if k == "type" { achado.1 = v.to_lowercase() }
+                    }
+                    *i += fim + 1;
+                }
+                0x02 | 0x03 | 0x04 | 0x06 => *i += 4,
+                0x07 | 0x0A => *i += 8,
+                0x05 => {
+                    // Wide string: up to a double zero.
+                    while b.get(*i..*i + 2)? != [0, 0] {
+                        *i += 2;
+                    }
+                    *i += 2;
+                }
+                _ => return None,
+            }
+        }
+    }
+    let mut i = 16;
+    while let Some(appid) = u32_at(i) {
+        if appid == 0 {
+            break;
+        }
+        let Some(tam) = u32_at(i + 4) else { break };
+        let fim = i + 8 + tam as usize;
+        if quero.contains(&appid) {
+            let mut j = i + 8 + 60;
+            let mut achado = (String::new(), String::new());
+            if mapa(&b, &mut j, &mut Vec::new(), &nome_de, &mut achado).is_some() && !achado.0.is_empty() {
+                out.insert(appid, achado);
+            }
+        }
+        i = fim;
+    }
+    out
+}
+
+/// The Steam account's games that are not installed: the library's picture cache names every game the account
+/// has; Steam's app list says which are games, and their names. "Baixar" asks Steam to install.
+fn steam_nao_instalados(instalados: &[Game]) -> Vec<Game> {
+    let Ok(root) = RegKey::predef(HKEY_CURRENT_USER).open_subkey("Software\\Valve\\Steam").and_then(|k| k.get_value::<String, _>("SteamPath")) else {
+        return Vec::new();
+    };
+    let root = PathBuf::from(root);
+    let cache = root.join("appcache/librarycache");
+    let ids: std::collections::HashSet<u32> = subfolders(&cache).filter_map(|p| p.file_name()?.to_str()?.parse().ok()).collect();
+    let info = steam_appinfo(&root.join("appcache/appinfo.vdf"), &ids);
+    let mut out: Vec<Game> = info
+        .into_iter()
+        .filter(|(id, (_, tipo))| tipo == "game" && !instalados.iter().any(|g| g.appid == id.to_string()))
+        .map(|(id, (nome, _))| {
+            let files: Vec<PathBuf> = subfolders(&cache.join(id.to_string())).flat_map(|p| if p.is_dir() { subfolders(&p).collect() } else { vec![p] }).collect();
+            let named = |names: &[&str]| names.iter().find_map(|n| files.iter().find(|f| f.file_name().is_some_and(|x| x == *n)).cloned()).map(text);
+            Game {
+                id: format!("steam-{id}"),
+                name: nome,
+                origem: "Steam".into(),
+                appid: id.to_string(),
+                baixar: format!("steam://install/{id}"),
+                capa: named(&["library_600x900.jpg", "library_capsule.jpg", "library_header.jpg", "header.jpg"]).unwrap_or_default(),
+                logo: named(&["logo.png"]).unwrap_or_default(),
+                arte: named(&["library_hero.jpg"]).into_iter().collect(),
+                ..Default::default()
+            }
+        })
+        .collect();
+    out.sort_by(|a, b| a.name.to_lowercase().cmp(&b.name.to_lowercase()));
+    out
+}
+
+/// The Epic account's games that are not installed, from the launcher's own catalogue cache (base64 JSON).
+fn epic_nao_instalados(instalados: &[Game]) -> Vec<Game> {
+    let f = PathBuf::from(std::env::var("LOCALAPPDATA").unwrap_or_default()).join("EpicGamesLauncher/Saved/Data/Catalog/catcache.bin");
+    let Some(t) = read(&f) else { return Vec::new() };
+    let Some(bytes) = base64(t.trim()) else { return Vec::new() };
+    let Ok(Value::Array(itens)) = serde_json::from_slice::<Value>(&bytes) else { return Vec::new() };
+    itens
+        .iter()
+        .filter(|v| v["categories"].as_array().is_some_and(|c| c.iter().any(|x| x["path"] == "games")) && v["mainGameItem"].is_null())
+        .filter_map(|v| {
+            let app = v["releaseInfo"][0]["appId"].as_str()?.to_owned();
+            let (ns, item) = (v["namespace"].as_str()?, v["id"].as_str()?);
+            let safe = |s: &str| !s.is_empty() && s.chars().all(|c| c.is_ascii_alphanumeric() || "-_.".contains(c));
+            if !safe(&app) || !safe(ns) || !safe(item) || instalados.iter().any(|g| g.id == format!("epic-{app}")) {
+                return None;
+            }
+            Some(Game {
+                id: format!("epic-{app}"),
+                name: v["title"].as_str()?.to_owned(),
+                origem: "Epic".into(),
+                baixar: format!("com.epicgames.launcher://apps/{ns}%3A{item}%3A{app}?action=install"),
+                ..Default::default()
+            })
+        })
+        .collect()
+}
+
+/// Standard base64, as the Epic launcher writes its cache.
+fn base64(t: &str) -> Option<Vec<u8>> {
+    let val = |c: u8| -> Option<u32> {
+        Some(match c {
+            b'A'..=b'Z' => c - b'A',
+            b'a'..=b'z' => c - b'a' + 26,
+            b'0'..=b'9' => c - b'0' + 52,
+            b'+' => 62,
+            b'/' => 63,
+            _ => return None,
+        } as u32)
+    };
+    let s: Vec<u8> = t.bytes().filter(|c| !c.is_ascii_whitespace() && *c != b'=').collect();
+    let mut out = Vec::with_capacity(s.len() * 3 / 4);
+    for ch in s.chunks(4) {
+        let mut n = 0u32;
+        for (k, &c) in ch.iter().enumerate() {
+            n |= val(c)? << (18 - 6 * k);
+        }
+        out.push((n >> 16) as u8);
+        if ch.len() > 2 {
+            out.push((n >> 8) as u8);
+        }
+        if ch.len() > 3 {
+            out.push(n as u8);
+        }
+    }
+    Some(out)
+}
+
 pub fn find() -> Vec<Game> {
     let x = std::thread::spawn(xbox);
     let mut all = steam();
     all.extend(epic());
+    let faltam = [steam_nao_instalados(&all), epic_nao_instalados(&all)].concat();
     all.extend(gog());
     all.extend(x.join().unwrap_or_default());
+    all.extend(faltam);
     all
 }
 

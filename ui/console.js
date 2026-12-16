@@ -2,10 +2,12 @@
 // The opening, the console mode and the controller. What app.js uses of it is in the first part.
 let modoAtual = 'escolha', abrindo = null
 const guardado = (k, v) => { try { return v === undefined ? localStorage.getItem(k) : localStorage.setItem(k, v) } catch { return null } }
+const paraBaixar = () => lib.games.filter(g => g.baixar && !g.oculto).sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'))
 const ultimaDe = g => Math.max(g.ultima || 0, ...sessoes.filter(s => s.game === g.id && s.kind === 'jogo').map(s => s.start))
 // Favourites first, then the most recent.
-const naFila = () => lib.games.filter(g => !g.oculto).map(g => [ultimaDe(g), g]).sort((a, b) => (b[1].favorito - a[1].favorito) || b[0] - a[0]).map(x => x[1])
-const ultimoJogado = () => lib.games.filter(g => !g.oculto && ultimaDe(g) > 0).sort((a, b) => ultimaDe(b) - ultimaDe(a))[0]
+// Installed games only: the ones owned on a store but not installed are in "Para baixar".
+const naFila = () => lib.games.filter(g => !g.oculto && !g.baixar).map(g => [ultimaDe(g), g]).sort((a, b) => (b[1].favorito - a[1].favorito) || b[0] - a[0]).map(x => x[1])
+const ultimoJogado = () => lib.games.filter(g => !g.oculto && !g.baixar && ultimaDe(g) > 0).sort((a, b) => ultimaDe(b) - ultimaDe(a))[0]
 const tempoDe = g => g.origem === 'Steam' ? g.minutos * 60 : soma(sessoes.filter(x => x.game === g.id)).tempo
 function linhaTempo(g) {
   const t = tempoDe(g), u = ultimaDe(g)
@@ -307,7 +309,7 @@ const tv = (() => {
     const t = temaAtual(), a = el('aba')
     // PlayStation's round face at the top right: the account's picture or initials.
     const rosto = document.querySelector('#c-icones .eu'), pf = typeof eu !== 'undefined' && eu?.perfil
-    if (rosto) { rosto.textContent = pf?.avatar_url ? '' : pf ? iniciais(pf.nome) : 'QG'; rosto.style.backgroundImage = pf?.avatar_url ? `url("${pf.avatar_url}")` : '' }
+    if (rosto) { rosto.textContent = pf?.avatar_url ? '' : pf ? iniciais(pf.nome) : 'QG'; rosto.style.backgroundImage = pf?.avatar_url ? `url("${pf.avatar_url}")` : ''; rosto.dataset.nome = pf?.nome ?? '' }
     if (t === 'ps5') return a.replaceChildren(h('span', { class: est.aba !== APPS_ABA ? 'on' : '' }, 'Jogos'), h('span', { class: est.aba === APPS_ABA ? 'on' : '' }, 'Mídia'))
     if (t === 'xbox') {
       const pontos = Object.values(conq).reduce((n, c) => n + c.pontos, 0)
@@ -316,7 +318,8 @@ const tv = (() => {
       const av = p?.avatar_url ? h('img', { class: 'av', src: p.avatar_url, alt: '' }) : h('i', { class: 'av' }, p ? iniciais(p.nome) : 'QG')
       return a.replaceChildren(av, h('span', { class: 'gt' }, h('b', {}, p?.nome ?? 'QG'), h('small', {}, h('i', { class: 'g' }, 'G'), ' ', pontos.toLocaleString('pt-BR'))))
     }
-    a.textContent = ABAS[est.aba][0]
+    // QG's own look: every tab named, the one in use marked (LB / RB move between them).
+    a.replaceChildren(...ABAS.map(([n], k) => h('span', { class: k === est.aba ? 'on' : '' }, n)))
   }
   const NS = 'http://www.w3.org/2000/svg'
   function desenho(d, vb = '0 0 24 24') { const s = document.createElementNS(NS, 'svg'), p = document.createElementNS(NS, 'path'); s.setAttribute('viewBox', vb); s.setAttribute('aria-hidden', 'true'); p.setAttribute('d', d); s.append(p); return s }
@@ -448,7 +451,8 @@ const tv = (() => {
     if (c.l !== l) {
       c.l = l
       d = h('div', { class: 'dentro' }, h('div', { class: 'lasca' }))
-      c.replaceChildren(h('h2', {}, l.titulo), h('div', { class: 'corpo' }, d), h('div', { class: 'sobre' }))
+      const trilha = est.pilha.slice(0, -1).map(x => x.titulo)
+      c.replaceChildren(trilha.length ? h('p', { class: 'trilha' }, trilha.join('  ›  ')) : '', h('h2', {}, l.titulo), h('div', { class: 'corpo' }, d), h('div', { class: 'sobre' }))
       c.animate([{ opacity: 0, transform: 'translateX(-2em)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.15,.9,.2,1)' })
     }
     d.replaceChildren(d.querySelector('.lasca'), ...l.ls.map((x, k) => h('button', { class: 'ln' + (k === l.i ? ' at' : '') + (x.d ? ' com-d' : '') + (x.cls ? ' ' + x.cls : ''), onclick: () => { if (l.i === k) comando('a'); else { l.i = k; som.item(); pintar() } } }, h('span', {}, x.t, x.d && h('small', { class: 'd' }, x.d)), h('em', { class: x.gira ? 'v' : '' }, x.v?.() ?? ''))))
@@ -531,6 +535,12 @@ const tv = (() => {
       !x.app && { t: 'Favorito', v: () => x.favorito ? 'Sim' : 'Não', sobre: () => 'Os favoritos ficam na frente, com uma estrela.', gira: tentar(async () => { x.favorito = !x.favorito; pintar(); await chamar('salvar_jogo', { jogo: { ...x } }); await carregar(); elenco(); pintar() }) },
       !x.abrir && lib.builds.length > 1 && { t: 'Comparar versões', sobre: () => 'FPS e engasgos de cada emulador.', usa: () => comparar(x) },
       build(x.build)?.presets.length > 1 && { t: 'Comparar modos', sobre: () => 'Qual modo de abertura roda melhor neste jogo.', usa: () => compararModos(x) },
+      { t: 'Visual automático', sobre: () => 'Banner, logo, capa, fotos e trailer, buscados na Steam pelo nome do jogo.', usa: tentar(async () => {
+        const x = g(); avisar(`Procurando ${x.name} na Steam…`)
+        const appid = x.appid || (await melhorDaLoja(x.name))?.appid
+        if (!appid) return avisar('Não achei esse jogo na Steam. No modo PC dá para procurar por outro nome.')
+        await aplicarVisual(x, appid, t => avisar(`${x.name}: ${t}…`)); await fimListas(`Visual de ${x.name} pronto.`)
+      }) },
       { t: 'Trocar banner', sobre: () => 'A imagem que ocupa a tela.', usa: imagem({ banner: true }, 'Banner trocado.') },
       { t: 'Adicionar foto', sobre: () => 'Aparece em Fotos.', usa: imagem({}, 'Foto adicionada.') },
       { t: 'Trocar vídeo', sobre: () => `Passa no fundo quando você para ${x.app ? 'neste app' : 'neste jogo'}. Sem som.`, usa: () => arquivos('video', 'Escolha o vídeo', async f => { await chamar('adicionar_midia', { jogo: x.id, arquivo: f, tipo: 'video' }); await fimListas('Vídeo trocado.') }) },
@@ -576,6 +586,8 @@ const tv = (() => {
       naFila().length > 6 && { t: 'Ir para', sobre: () => 'Achar um jogo pela primeira letra.', usa: () => irParaLetra() },
       { t: 'Álbum', sobre: () => 'Suas capturas de tela, por jogo.', usa: () => album() },
       { t: 'Adicionar jogo', sobre: () => 'Escolher um programa do seu PC.', usa: adicionar },
+      paraBaixar().length && { t: 'Para baixar', v: () => String(paraBaixar().length), sobre: () => 'Jogos da sua conta Steam ou Epic que não estão instalados. A abre a loja para instalar.', usa: () => abre({ titulo: 'Para baixar', ls: paraBaixar().map(x => ({ t: x.name, v: () => x.origem, sobre: () => `Abre a ${x.origem} para instalar. Quando terminar, ele aparece na sua fileira.`, usa: tentar(async () => { await baixar(x); som.ok() }) })) }) },
+      { t: 'Completar visuais', sobre: () => 'Busca na Steam o visual de todos os jogos que ainda não têm.', usa: () => { som.ok(); completarTodos() } },
       { t: 'Procurar jogos', sobre: () => 'Steam, Epic, GOG e Xbox.', usa: procurar },
       escondidos.length && { t: 'Jogos escondidos', v: () => String(escondidos.length), sobre: () => '', usa: () => abre({ titulo: 'Jogos escondidos', ls: escondidos.map(x => ({ t: x.name, sobre: () => 'Mostrar de novo.', usa: tentar(async () => { await chamar('salvar_jogo', { jogo: { ...x, oculto: false } }); await fimListas() }) })) }) },
       { t: 'Modo PC', sobre: () => 'Uma janela, com mouse e teclado.', usa: () => mudarModo('pc') },

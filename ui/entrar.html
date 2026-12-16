@@ -6,33 +6,35 @@
 <link rel="stylesheet" href="entrar.css">
 </head>
 <body>
-<div id="mosaico" aria-hidden="true"></div>
-<div id="vidro" data-tauri-drag-region></div>
+<aside id="lado" data-tauri-drag-region>
+  <div id="mosaico" aria-hidden="true"></div>
+  <div class="nome-qg" data-tauri-drag-region>
+    <svg viewBox="0 0 100 100" aria-hidden="true"><g transform="skewX(-12) translate(12 0)"><path class="s1" d="M14 36 L50 12 L86 36 L86 48 L50 24 L14 48 Z"/><path class="s2" d="M14 56 L50 32 L86 56 L86 68 L50 44 L14 68 Z"/><path class="s3" d="M14 76 L50 52 L86 76 L86 88 L50 64 L14 88 Z"/></g></svg>
+    <b>QG</b>
+    <small>Seus jogos, seus amigos, um lugar só.</small>
+  </div>
+</aside>
 <button id="fechar" type="button" title="Fechar" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-<main id="caixa">
+<main id="caixa" data-tauri-drag-region>
   <section id="sessao" hidden>
-    <div class="logo"><svg class="anel" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46"/></svg><span class="disco"><svg viewBox="0 0 100 100" aria-hidden="true"><g transform="skewX(-12) translate(12 0)"><path d="M14 36 L50 12 L86 36 L86 48 L50 24 L14 48 Z"/><path d="M14 56 L50 32 L86 56 L86 68 L50 44 L14 68 Z" opacity=".6"/><path d="M14 76 L50 52 L86 76 L86 88 L50 64 L14 88 Z" opacity=".3"/></g></svg></span></div>
-    <p class="estado" id="estado">Iniciando a sessão…</p>
+    <svg class="setas" viewBox="0 0 100 100" aria-hidden="true"><g transform="skewX(-12) translate(12 0)"><path d="M14 76 L50 52 L86 76 L86 88 L50 64 L14 88 Z"/><path d="M14 56 L50 32 L86 56 L86 68 L50 44 L14 68 Z"/><path d="M14 36 L50 12 L86 36 L86 48 L50 24 L14 48 Z"/></g></svg>
+    <p class="estado" id="estado">Entrando</p>
     <p class="quem" id="quem"></p>
   </section>
   <section id="form" hidden>
-    <div class="marca"><svg viewBox="0 0 100 100" aria-hidden="true"><g transform="skewX(-12) translate(12 0)"><path d="M14 36 L50 12 L86 36 L86 48 L50 24 L14 48 Z"/><path d="M14 56 L50 32 L86 56 L86 68 L50 44 L14 68 Z" opacity=".6"/><path d="M14 76 L50 52 L86 76 L86 88 L50 64 L14 88 Z" opacity=".3"/></g></svg>QG</div>
-    <div class="lados">
-      <form id="f" autocomplete="on">
-        <h1 id="titulo">Entrar</h1>
-        <label id="l-nome" hidden>Nome de jogador<input id="nome" maxlength="24" spellcheck="false" autocomplete="username"></label>
-        <label>E-mail<input id="email" type="email" spellcheck="false" autocomplete="email"></label>
-        <label>Senha<input id="senha" type="password" autocomplete="current-password"></label>
-        <label id="l-senha2" hidden>Senha de novo<input id="senha2" type="password" autocomplete="new-password"></label>
-        <p id="erro" role="alert"></p>
+    <form id="f" autocomplete="on">
+      <h1 id="titulo">Entrar</h1>
+      <label id="l-nome" hidden>Nome de jogador<input id="nome" maxlength="24" spellcheck="false" autocomplete="username"></label>
+      <label>E-mail<input id="email" type="email" spellcheck="false" autocomplete="email"></label>
+      <label>Senha<input id="senha" type="password" autocomplete="current-password"></label>
+      <label id="l-senha2" hidden>Senha de novo<input id="senha2" type="password" autocomplete="new-password"></label>
+      <p id="erro" role="alert"></p>
+      <div class="acoes">
         <button id="ir" class="ir" type="submit">Entrar</button>
-      </form>
-      <aside>
-        <p id="convite">Ainda não tem conta?</p>
-        <button id="trocar" type="button" class="outro">Criar conta</button>
-        <p class="nota">Com a conta você tem perfil, conquistas, amigos e chat. O QG não manda e-mails nem recupera senha: guarde a sua.</p>
-      </aside>
-    </div>
+        <span><span id="convite">Primeira vez?</span> <button id="trocar" type="button" class="outro">Criar conta</button></span>
+      </div>
+      <p class="nota">O QG não manda e-mails nem recupera senha: guarde a sua.</p>
+    </form>
   </section>
 </main>
 <script src="vendor/supabase.js"></script>

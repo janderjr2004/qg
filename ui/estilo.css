@@ -223,3 +223,11 @@ body.escolha #console { top: 34px; }
 /* The panel's own colours (the theme's accent under white text is too light here). */
 #c-inicio .jogar { background: #fff; color: #111; }
 #c-inicio span.avatar { background: #2b3040; color: #fff; }
+
+/* The store's matches for the automatic look. */
+.loja-lista { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 4px; max-height: 300px; overflow: auto; }
+.loja-lista button { display: flex; align-items: center; gap: 12px; width: 100%; padding: 6px; border-radius: 8px; text-align: left; }
+.loja-lista button:hover:not(:disabled) { background: var(--campo); }
+.loja-lista img { width: 120px; height: 45px; object-fit: cover; border-radius: 4px; flex: none; }
+#lado .grupo-baixar { margin-top: 10px; font-size: 12px; font-weight: 700; letter-spacing: .04em; color: var(--suave); }
+#lado .nao-instalado { color: rgb(156 168 181 / .75); font-size: 13px; }
