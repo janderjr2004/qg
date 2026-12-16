@@ -1,17 +1,17 @@
 # Graph Report - Central  (2026-12-16)
 
 ## Corpus Check
-- 34 files · ~70,397 words
+- 35 files · ~70,480 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 8 file(s) not represented in the graph (top: (none) 3, .ttf 3, .ico 1)
 
 ## Summary
-- 1204 nodes · 3039 edges · 73 communities (58 shown, 15 thin omitted)
+- 1204 nodes · 3045 edges · 73 communities (58 shown, 15 thin omitted)
 - Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 64 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `6f587be1`
+- Built from commit: `9fb4887a`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -98,19 +98,19 @@
 7. `constructor()` - 35 edges
 8. `_useSession()` - 33 edges
 9. `desenhar()` - 27 edges
-10. `Build` - 25 edges
+10. `_debug()` - 25 edges
 
 ## Surprising Connections (you probably didn't know these)
+- `dir()` --references--> `App`  [EXTRACTED]
+  src/conquistas.rs → src/main.rs
 - `fechar_app()` --references--> `Res`  [EXTRACTED]
   src/extras.rs → src/main.rs
 - `desligar_em()` --references--> `Res`  [EXTRACTED]
   src/pc.rs → src/main.rs
-- `dir()` --references--> `App`  [EXTRACTED]
-  src/conquistas.rs → src/main.rs
 - `saved_choices_win_and_a_game_gone_from_its_store_is_left_out()` --calls--> `g()`  [INFERRED]
   src/lojas.rs → src/atualiza.rs
-- `update()` --calls--> `copy_tree()`  [EXTRACTED]
-  src/atualiza.rs → src/extras.rs
+- `atualizar()` --references--> `App`  [EXTRACTED]
+  src/atualiza.rs → src/main.rs
 
 ## Import Cycles
 - None detected.
@@ -350,24 +350,24 @@ Cohesion: 0.67
 Nodes (3): detectEnvironment(), getWebSocketConstructor(), isWebSocketSupported()
 
 ## Knowledge Gaps
-- **2 isolated node(s):** `Map`, `central`
+- **2 isolated node(s):** `central`, `Map`
   These have ≤1 connection - possible missing edges. (Counts symbols only; 282 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **15 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Res` connect `Res` to `voltar_jogo`, `extras.rs`, `main.rs`, `atualiza.rs`, `sessoes.rs`, `AppHandle`, `pc.rs`, `front_program`, `replay`, `cleanable`, `watch`, `keep`, `pausa_fundo`, `lojas.rs`?**
-  _High betweenness centrality (0.015) - this node is a cross-community bridge._
-- **What connects `Map`, `central` to the rest of the system?**
+- **Why does `App` connect `main.rs` to `extras.rs`, `atualiza.rs`, `sessoes.rs`, `AppHandle`, `Res`, `front_program`, `cleanable`, `lojas.rs`?**
+  _High betweenness centrality (0.022) - this node is a cross-community bridge._
+- **What connects `central`, `Map` to the rest of the system?**
   _2 weakly-connected nodes found - possible missing edges._
 - **Should `main.rs` be split into smaller, more focused modules?**
   _Cohesion score 0.09840425531914894 - nodes in this community are weakly interconnected._
-- **Why does `App` connect `main.rs` to `extras.rs`, `atualiza.rs`, `sessoes.rs`, `AppHandle`, `Res`, `front_program`, `cleanable`, `lojas.rs`?**
-  _High betweenness centrality (0.015) - this node is a cross-community bridge._
+- **Why does `Res` connect `Res` to `voltar_jogo`, `extras.rs`, `main.rs`, `atualiza.rs`, `sessoes.rs`, `AppHandle`, `pc.rs`, `front_program`, `replay`, `cleanable`, `watch`, `keep`, `pausa_fundo`, `lojas.rs`?**
+  _High betweenness centrality (0.017) - this node is a cross-community bridge._
 - **Should `extras.rs` be split into smaller, more focused modules?**
   _Cohesion score 0.03225806451612903 - nodes in this community are weakly interconnected._
-- **Why does `Build` connect `atualiza.rs` to `main.rs`, `extras.rs`, `sessoes.rs`, `Res`, `cleanable`?**
-  _High betweenness centrality (0.005) - this node is a cross-community bridge._
+- **Why does `n()` connect `n` to `send`, `push`, `log`, `getClaims`, `connectWithFallback`, `syncDiff`, `subscribe`, `ai`, `supabase.js`, `F`, `_debug`, `ra`?**
+  _High betweenness centrality (0.009) - this node is a cross-community bridge._
 - **Should `app.js` be split into smaller, more focused modules?**
   _Cohesion score 0.09941829719725014 - nodes in this community are weakly interconnected._

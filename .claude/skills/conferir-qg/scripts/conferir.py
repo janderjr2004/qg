@@ -43,7 +43,7 @@ def prepara(sem_video):
         fim("tem um jogo aberto. A conferência abre a cópia em tela cheia: espere o jogo fechar.")
     exe = TESTE / "Central.exe"
     if not exe.is_file():
-        fim(f"falta a cópia de teste ({TESTE / 'Central.exe'}). Compile com TAURI_CONFIG='{\"identifier\":\"teste.central.copia\"}'.")
+        fim(f"falta a cópia de teste ({TESTE / 'Central.exe'}). Compile com TAURI_CONFIG='{{\"identifier\":\"teste.central.copia\"}}'.")
     ui = max(p.stat().st_mtime for p in (FONTE / "ui").iterdir() if p.is_file())
     src = max(p.stat().st_mtime for p in (FONTE / "src").glob("*.rs"))
     if max(ui, src) > exe.stat().st_mtime:

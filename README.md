@@ -14,6 +14,7 @@ Sua biblioteca de jogos do Windows com cara de console. Abre em tela cheia, anda
 - **Bateria do controle**, **contador de FPS, placa, CPU e RAM** e **conquistas** (para emuladores que gravam o progresso).
 - **Horas jogadas, histórico e retrospectiva** de cada jogo.
 - **Modo PC**: a mesma biblioteca numa janela comum, com mouse e teclado.
+- **Conta online** (opcional): perfil com foto, nome de jogador, horas jogadas e conquistas. No Xbox e no PS5, sua foto e seu nome aparecem no topo.
 
 | PlayStation 5 | QG |
 |---|---|
@@ -77,7 +78,7 @@ O código tem um mapa gerado pelo [graphify](https://github.com/Graphify-Labs/gr
 
 ## O que vem por aí
 
-Contas online, perfil com conquistas, amigos, chat e envio de prints. Veja o [plano](docs/PLANO.md).
+Amigos (pedidos, quem está online e jogando o quê), chat e envio de prints. Veja o [plano](docs/PLANO.md).
 
 ## Avisos
 

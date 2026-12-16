@@ -14,32 +14,34 @@ Marque `[x]` ao terminar cada item.
 
 ## Etapa 0 — Publicar
 
-- [ ] Projeto limpo para publicar: `.gitignore` (target, teste, backup, trailer, novos, seed, dados), sem caminhos pessoais.
-- [ ] graphify instalado no projeto (`graphify-out/` com o mapa do código, ligado ao Claude Code).
-- [ ] Skills `adicionar-jogo` e `conferir-qg` dentro do repositório (`.claude/skills/`), sem caminhos pessoais.
-- [ ] README em português: o que é, prints, como instalar, como adicionar jogos, como usar com o Claude, como compilar.
-- [ ] Licença MIT. Fontes Barlow com a licença OFL junto.
-- [ ] Instalador (NSIS `.exe`) gerado pelo Tauri.
-- [ ] Repositório público no GitHub e release `v0.1.0` com o instalador.
-- [ ] Ação do GitHub que gera o instalador a cada tag `v*` (release automática).
+- [x] Projeto limpo para publicar: `.gitignore` (target, teste, backup, trailer, novos, seed, dados), sem caminhos pessoais.
+- [x] graphify instalado no projeto (`graphify-out/` com o mapa do código, ligado ao Claude Code).
+- [x] Skills `adicionar-jogo` e `conferir-qg` dentro do repositório (`.claude/skills/`), sem caminhos pessoais.
+- [x] README em português: o que é, prints, como instalar, como adicionar jogos, como usar com o Claude, como compilar.
+- [x] Licença MIT. Fontes Barlow com a licença OFL junto.
+- [x] Instalador (NSIS `.exe`) gerado pelo Tauri.
+- [x] Repositório público no GitHub e release `v0.1.0` com o instalador.
+- [x] Ação do GitHub que gera o instalador a cada tag `v*` (release automática).
 
 ## Etapa 1 — Contas online
 
 Banco (Supabase, projeto `oebishmgbacxunbelqnx`):
-- [ ] `perfis` (id = auth.users.id, `nome` único, `avatar_url`, `bio`, `tema`, `criado_em`, `visto_em`).
-- [ ] `jogos_perfil` (perfil, `jogo_id`, `nome`, `minutos`, `ultima_vez`): o que cada um joga e quanto.
-- [ ] `conquistas_perfil` (perfil, `jogo_id`, `conquista_id`, `nome`, `pontos`, `pct`, `quando`).
-- [ ] Bucket `avatares` (público para leitura, escrita só na pasta do dono).
-- [ ] RLS: cada um escreve só o seu; leitura do perfil e das conquistas por qualquer pessoa logada (vira "só amigos" na etapa 2, se a pessoa quiser).
-- [ ] Função `apagar_conta()` (Edge Function, apaga perfil, dados e arquivos).
+- [x] `perfis` (id = auth.users.id, `nome` único, `avatar_url`, `bio`, `tema`, `criado_em`, `visto_em`).
+- [x] `jogos_perfil` (perfil, `jogo_id`, `nome`, `minutos`, `ultima_vez`): o que cada um joga e quanto.
+- [x] `conquistas_perfil` (perfil, `jogo_id`, `conquista_id`, `nome`, `pontos`, `pct`, `quando`).
+- [x] Bucket `avatares` (público para leitura, escrita só na pasta do dono).
+- [x] RLS: cada um escreve só o seu; leitura do perfil e das conquistas por qualquer pessoa logada (vira "só amigos" na etapa 2, se a pessoa quiser).
+- [x] Função `apagar_minha_conta()` (RPC; a foto sai antes pelo app; o resto em cascata).
 
 App:
-- [ ] `ui/vendor/supabase.js` (supabase-js UMD) e `ui/conta.js` (cliente, sessão, sincronização).
-- [ ] CSP liberando `https://oebishmgbacxunbelqnx.supabase.co` e `wss://…`.
-- [ ] Entrar / criar conta (e-mail + senha; confirmação por e-mail), sair, esqueci a senha.
-- [ ] Tela de perfil no modo PC e no modo console (nos três temas): foto, nome, horas, conquistas.
-- [ ] Sincroniza horas e conquistas ao abrir, ao fechar um jogo e a cada conquista nova.
-- [ ] Funciona sem internet: tudo local continua; sincroniza quando voltar.
+- [x] `ui/vendor/supabase.js` (supabase-js UMD) e `ui/conta.js` (cliente, sessão, sincronização).
+- [x] CSP liberando `https://oebishmgbacxunbelqnx.supabase.co` e `wss://…`.
+- [x] Entrar / criar conta (e-mail + senha; confirmação por e-mail), sair, esqueci a senha.
+- [x] Tela de perfil no modo PC e no modo console (nos três temas): foto, nome, horas, conquistas.
+- [x] Sincroniza horas e conquistas ao abrir, ao fechar um jogo e a cada conquista nova.
+- [x] Funciona sem internet: tudo local continua; sincroniza quando voltar.
+
+Pendente fora do código: servidor de e-mail (SMTP, ex.: Resend) para voltar a confirmação de e-mail e o "esqueci a senha" funcionar para qualquer pessoa. Hoje a confirmação está desligada no painel.
 
 ## Etapa 2 — Amigos
 
