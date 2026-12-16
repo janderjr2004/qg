@@ -650,6 +650,9 @@ fn main() {
                 .title("QG")
                 .inner_size(1120.0, 740.0)
                 .min_inner_size(820.0, 560.0)
+                // QG draws its own title bar (ui/barra.js); the shadow keeps Windows' resize edges.
+                .decorations(false)
+                .shadow(true)
                 .center()
                 .data_directory(webview)
                 .build()?;

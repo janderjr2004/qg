@@ -1,17 +1,17 @@
 # Graph Report - Central  (2026-12-16)
 
 ## Corpus Check
-- 40 files · ~78,492 words
+- 41 files · ~80,061 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 8 file(s) not represented in the graph (top: (none) 3, .ttf 3, .ico 1)
 
 ## Summary
-- 1277 nodes · 3232 edges · 67 communities (55 shown, 12 thin omitted)
+- 1284 nodes · 3239 edges · 75 communities (61 shown, 14 thin omitted)
 - Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 69 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `616c317b`
+- Built from commit: `6c14916a`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -32,7 +32,7 @@
 - config.rs
 - amigos.js
 - contador.js
-- Vdf
+- drive_app
 - conquistas.rs
 - aviso.js
 - _debug
@@ -41,11 +41,10 @@
 - capturar.mjs
 - central
 - connectWithFallback
-- supabase.js
-- F
+- _returnResult
 - _hydrateSessionUser
 - lojas.rs
-- _handleProviderSignIn
+- _challenge
 - constructor
 - send
 - log
@@ -55,15 +54,17 @@
 - n
 - decode
 - trigger
-- ai
+- replay
 - getClaims
 - _updateUser
-- q
+- F
 - cloneRequestState
 - cleanable
 - subscribe
 - getPromise
-- sync
+- keep
+- _exchangeCodeForSession
+- barra.js
 - kt
 - _getRequestUrl
 - ce
@@ -71,8 +72,12 @@
 - Dn
 - Dt
 - parseJSON
+- front_program
 - m
+- Mutex
+- Response
 - detectEnvironment
+- Mt
 - serialize
 - Bn
 - build
@@ -81,6 +86,8 @@
 - exists
 - _getAccessToken
 - throwOnError
+- PAUSED
+- voltar_jogo
 
 ## God Nodes (most connected - your core abstractions)
 1. `Res` - 90 edges
@@ -95,29 +102,29 @@
 10. `Build` - 25 edges
 
 ## Surprising Connections (you probably didn't know these)
+- `fechar_app()` --references--> `Res`  [EXTRACTED]
+  src/extras.rs → src/main.rs
 - `desligar_em()` --references--> `Res`  [EXTRACTED]
   src/pc.rs → src/main.rs
-- `xbox()` --references--> `Game`  [EXTRACTED]
-  src/lojas.rs → src/main.rs
 - `dir()` --references--> `App`  [EXTRACTED]
   src/conquistas.rs → src/main.rs
-- `write()` --calls--> `write_whole()`  [INFERRED]
-  src/config.rs → src/main.rs
 - `save()` --calls--> `write_whole()`  [INFERRED]
   src/sessoes.rs → src/main.rs
+- `saved_choices_win_and_a_game_gone_from_its_store_is_left_out()` --calls--> `g()`  [INFERRED]
+  src/lojas.rs → src/atualiza.rs
 
 ## Import Cycles
 - None detected.
 
-## Communities (67 total, 12 thin omitted)
+## Communities (75 total, 14 thin omitted)
 
 ### Community 0 - "main.rs"
-Cohesion: 0.12
-Nodes (28): abrir_pasta(), adicionar_fotos(), adicionar_midia(), App, as_json(), change(), conquistas_resumo(), escolher() (+20 more)
+Cohesion: 0.11
+Nodes (29): abrir_pasta(), adicionar_fotos(), adicionar_midia(), App, as_json(), change(), conquistas_resumo(), escolher() (+21 more)
 
 ### Community 1 - "extras.rs"
 Cohesion: 0.03
-Nodes (39): abrir_app(), AMIGOS, B, BACKDROP, battery(), battery_windows(), battery_xinput(), click() (+31 more)
+Nodes (18): amigos_guardar(), amigos_lidos(), B, battery(), battery_windows(), battery_xinput(), controle(), fechar_app() (+10 more)
 
 ### Community 2 - "app.js"
 Cohesion: 0.10
@@ -125,7 +132,7 @@ Nodes (60): abertos, abrirOpcoes, aplicarTema(), arquivo(), arte, atual(), avisa
 
 ### Community 3 - "atualiza.rs"
 Cohesion: 0.16
-Nodes (27): a_change_that_does_not_fit_leaves_all_as_it_was(), a_program_that_does_not_compile_is_not_installed(), an_update_keeps_the_players_changes(), atualizar(), back(), BUSY, compile(), g() (+19 more)
+Nodes (26): a_change_that_does_not_fit_leaves_all_as_it_was(), a_program_that_does_not_compile_is_not_installed(), an_update_keeps_the_players_changes(), atualizar(), back(), BUSY, compile(), g() (+18 more)
 
 ### Community 4 - "central.py"
 Cohesion: 0.07
@@ -136,20 +143,20 @@ Cohesion: 0.08
 Nodes (45): abreAmigo(), abreAmigos(), abrePC(), abreSub(), AMIGOS, antes, APP, bateria() (+37 more)
 
 ### Community 6 - "sessoes.rs"
-Cohesion: 0.17
-Nodes (9): a_menu_is_not_play_and_a_gap_is_capped(), after(), preset_of(), rate(), READING, scan(), scan_file(), Session (+1 more)
+Cohesion: 0.19
+Nodes (14): a_menu_is_not_play_and_a_gap_is_capped(), add(), after(), All, preset_of(), rate(), read(), READING (+6 more)
 
 ### Community 7 - "AppHandle"
-Cohesion: 0.13
-Nodes (33): area(), avisar(), aviso(), aviso_com(), aviso_teste(), capture(), contador(), contador_teste() (+25 more)
+Cohesion: 0.16
+Nodes (27): area(), avisar(), aviso(), aviso_com(), aviso_teste(), contador(), contador_teste(), game_ended() (+19 more)
 
 ### Community 8 - "pc.rs"
 Cohesion: 0.15
 Nodes (11): CREATE_NO_WINDOW, err(), ATE, desligar_em(), microfone(), oem(), plano(), saidas() (+3 more)
 
 ### Community 9 - "Res"
-Cohesion: 0.10
-Nodes (40): amigos_guardar(), amigos_lidos(), cancelar_depois(), cloud(), copy_tree(), depois(), energia(), espaco() (+32 more)
+Cohesion: 0.18
+Nodes (24): album(), cancelar_depois(), cloud(), depois(), energia(), espaco(), fechar_jogo(), guardar_saves() (+16 more)
 
 ### Community 10 - "console.js"
 Cohesion: 0.20
@@ -164,8 +171,8 @@ Cohesion: 0.19
 Nodes (22): anexoUrl(), bolha(), chat, chatCarregar(), chatJanela(), chatMudou(), chatOuvir(), chegou() (+14 more)
 
 ### Community 13 - "config.rs"
-Cohesion: 0.33
-Nodes (10): apply(), darner_lines_are_set_added_and_taken_out(), INI, ini_is_read(), only_the_changed_line_changes(), pair(), parse_ini(), read() (+2 more)
+Cohesion: 0.21
+Nodes (11): apply(), darner_lines_are_set_added_and_taken_out(), INI, ini_is_read(), only_the_changed_line_changes(), pair(), parse_ini(), read() (+3 more)
 
 ### Community 14 - "amigos.js"
 Cohesion: 0.21
@@ -175,12 +182,12 @@ Nodes (24): acao(), aceitar(), amigoPerfilJanela(), amigos, amigosCarregar(), am
 Cohesion: 0.47
 Nodes (5): c, gb(), linhas, tempo(), vez()
 
-### Community 16 - "Vdf"
-Cohesion: 0.50
-Nodes (3): Vdf, Map, Text
+### Community 16 - "drive_app"
+Cohesion: 0.14
+Nodes (13): click(), Drive, drive_app(), get_state_ex(), GetState, inicio(), keyboard(), pad_full() (+5 more)
 
 ### Community 17 - "conquistas.rs"
-Cohesion: 0.18
+Cohesion: 0.19
 Nodes (14): dates(), dates_file(), dir(), estado(), files(), games(), grau(), lines_keep_the_highest_and_skip_the_rest() (+6 more)
 
 ### Community 18 - "aviso.js"
@@ -189,15 +196,15 @@ Nodes (4): DESENHO, q, t, [um, dois]
 
 ### Community 20 - "_debug"
 Cohesion: 0.13
-Nodes (33): _acquireLock(), _autoRefreshTokenTick(), _callRefreshToken(), Cr(), _debug(), dispose(), _emitInitialSession(), _getSessionFromURL() (+25 more)
+Nodes (32): _acquireLock(), _autoRefreshTokenTick(), _callRefreshToken(), Cr(), _debug(), dispose(), _emitInitialSession(), _getUser() (+24 more)
 
 ### Community 21 - "with"
 Cohesion: 0.08
 Nodes (24): GITHUB_TOKEN, jobs, windows, name, on, push, workflow_dispatch, permissions (+16 more)
 
 ### Community 22 - "_notifyAllSubscribers"
-Cohesion: 0.17
-Nodes (23): Br(), exchangeCodeForSession(), _exchangeCodeForSession(), Hi(), linkIdentity(), linkIdentityIdToken(), _notifyAllSubscribers(), _saveSession() (+15 more)
+Cohesion: 0.23
+Nodes (18): Bi(), Br(), Hi(), linkIdentityIdToken(), _notifyAllSubscribers(), _saveSession(), signInAnonymously(), signInWithEthereum() (+10 more)
 
 ### Community 23 - "capturar.mjs"
 Cohesion: 0.16
@@ -207,49 +214,49 @@ Nodes (17): c(), foto(), [id, pasta], js(), p, w, AUDITA, espera() (+9 more)
 Cohesion: 0.20
 Nodes (14): asStream(), connectWithFallback(), makeRef(), off(), on(), onClose(), onError(), onMessage() (+6 more)
 
-### Community 27 - "supabase.js"
-Cohesion: 0.02
-Nodes (5): Bi(), Dr(), _isImplicitGrantCallback(), si(), xr()
-
-### Community 28 - "F"
-Cohesion: 0.13
-Nodes (47): _approveAuthorization(), _authenticate(), _challenge(), _challengeAndVerify(), _createCustomProvider(), _createOAuthClient(), _deleteCustomProvider(), _deleteOAuthClient() (+39 more)
+### Community 28 - "_returnResult"
+Cohesion: 0.16
+Nodes (25): _approveAuthorization(), _deletePasskey(), _denyAuthorization(), _enroll(), _generateRecoveryCodes(), _getAuthorizationDetails(), _getRecoveryCodesStatus(), gi() (+17 more)
 
 ### Community 29 - "_hydrateSessionUser"
 Cohesion: 0.67
 Nodes (3): _hydrateSessionUser(), _i(), vi()
 
 ### Community 30 - "lojas.rs"
-Cohesion: 0.14
-Nodes (19): browse(), epic(), find(), gog(), ids_cannot_leave_the_folder(), media(), merge(), picture() (+11 more)
+Cohesion: 0.12
+Nodes (23): browse(), epic(), find(), gog(), ids_cannot_leave_the_folder(), media(), merge(), picture() (+15 more)
+
+### Community 31 - "_challenge"
+Cohesion: 0.20
+Nodes (12): aa(), _authenticate(), _challenge(), _challengeAndVerify(), ea(), ia(), qi(), ra() (+4 more)
 
 ### Community 32 - "constructor"
-Cohesion: 0.06
-Nodes (31): ar(), bt(), constructor(), decorateFetch(), $e(), from(), _getPayloadRecords(), _handleTokenChanged() (+23 more)
+Cohesion: 0.07
+Nodes (30): bt(), constructor(), decorateFetch(), $e(), from(), _getPayloadRecords(), _handleTokenChanged(), Ht() (+22 more)
 
 ### Community 33 - "send"
 Cohesion: 0.15
 Nodes (16): ajax(), batchSend(), close(), closeAndRetry(), endpointURL(), _fetchWithTimeout(), hasReceived(), httpSend() (+8 more)
 
 ### Community 34 - "log"
-Cohesion: 0.13
-Nodes (33): clearHeartbeats(), connect(), connectionState(), flushSendBuffer(), _handleNodeJsRaceCondition(), hasLogger(), heartbeatCallback(), heartbeatTimeout() (+25 more)
+Cohesion: 0.11
+Nodes (39): _cancelPendingDisconnect(), clearHeartbeats(), connect(), connectionState(), disconnect(), flushSendBuffer(), _handleNodeJsRaceCondition(), hasLogger() (+31 more)
 
 ### Community 35 - "add"
-Cohesion: 0.09
-Nodes (23): add(), _cancelPendingDisconnect(), channel(), disconnect(), eq(), getChannels(), gt(), gte() (+15 more)
+Cohesion: 0.12
+Nodes (17): add(), channel(), eq(), getChannels(), gt(), gte(), ilike(), imatch() (+9 more)
 
 ### Community 36 - "t"
-Cohesion: 0.06
-Nodes (43): createBucket(), createIndex(), createSignedUploadUrl(), createSignedUrl(), createSignedUrls(), deleteBucket(), deleteIndex(), deleteVectors() (+35 more)
+Cohesion: 0.07
+Nodes (38): createBucket(), createIndex(), createSignedUploadUrl(), createSignedUrl(), createSignedUrls(), deleteBucket(), deleteIndex(), deleteVectors() (+30 more)
 
 ### Community 37 - "conta.js"
 Cohesion: 0.32
 Nodes (15): avatar(), contaCriar(), contaEntrar(), contaIniciar(), contaJanela(), contaMudou(), contaPerfil(), contaPerfilJanela() (+7 more)
 
 ### Community 38 - "n"
-Cohesion: 0.11
-Nodes (23): aa(), clone(), Fr(), ia(), invoke(), ir(), li(), Lr() (+15 more)
+Cohesion: 0.08
+Nodes (31): ai(), ar(), B(), ci(), clone(), fi(), Fr(), invoke() (+23 more)
 
 ### Community 39 - "decode"
 Cohesion: 0.13
@@ -259,29 +266,29 @@ Nodes (16): assertFieldSize(), _binaryDecode(), binaryDecode(), binaryEncode(), 
 Cohesion: 0.17
 Nodes (13): cancelRefEvent(), cancelTimeout(), canPush(), destroy(), filterBindings(), isJoined(), isMember(), joinRef() (+5 more)
 
-### Community 41 - "ai"
-Cohesion: 0.17
-Nodes (12): ai(), B(), ci(), fi(), _isPKCECallback(), ni(), oi(), $r() (+4 more)
+### Community 41 - "replay"
+Cohesion: 0.27
+Nodes (10): capture(), gamedvr(), gravacao(), keys(), midia(), nvidia_replay(), record(), replay() (+2 more)
 
 ### Community 42 - "getClaims"
-Cohesion: 0.22
-Nodes (11): fetchJwk(), _getAuthenticatorAssuranceLevel(), getClaims(), getSession(), getUser(), getUserIdentities(), _listFactors(), mi() (+3 more)
+Cohesion: 0.20
+Nodes (12): fetchJwk(), _getAuthenticatorAssuranceLevel(), getClaims(), getSession(), getUser(), getUserIdentities(), Lr(), mi() (+4 more)
 
 ### Community 43 - "_updateUser"
-Cohesion: 0.38
-Nodes (11): _getCodeChallengeAndMethod(), _getUrlForProvider(), K(), _maybeAppendFlowIdToRedirect(), resend(), resetPasswordForEmail(), signInWithOtp(), signInWithSSO() (+3 more)
+Cohesion: 0.29
+Nodes (13): _getCodeChallengeAndMethod(), _getUrlForProvider(), _handleProviderSignIn(), K(), _maybeAppendFlowIdToRedirect(), resend(), resetPasswordForEmail(), signInWithOAuth() (+5 more)
 
-### Community 44 - "q"
-Cohesion: 0.24
-Nodes (10): _adminDeletePasskey(), _adminListPasskeys(), createUser(), _deleteFactor(), deleteUser(), getUserById(), inviteUserByEmail(), q() (+2 more)
+### Community 44 - "F"
+Cohesion: 0.15
+Nodes (28): _adminDeletePasskey(), _adminListPasskeys(), _createCustomProvider(), _createOAuthClient(), createUser(), _deleteCustomProvider(), _deleteFactor(), _deleteOAuthClient() (+20 more)
 
 ### Community 45 - "cloneRequestState"
 Cohesion: 0.40
 Nodes (5): cloneRequestState(), delete(), insert(), select(), upsert()
 
 ### Community 46 - "cleanable"
-Cohesion: 0.22
-Nodes (13): album(), captures_dir(), cleanable(), d3d(), files(), limpar(), mark(), old_programs() (+5 more)
+Cohesion: 0.27
+Nodes (10): captures_dir(), cleanable(), d3d(), files(), mark(), old_programs(), old_shaders(), secs() (+2 more)
 
 ### Community 47 - "subscribe"
 Cohesion: 0.18
@@ -291,9 +298,17 @@ Nodes (11): copyBindings(), _notThisChannelEvent(), _on(), _onClose(), _onError(
 Cohesion: 0.20
 Nodes (10): catch(), execute(), fe(), finally(), getOpenApiSpec(), getPromise(), ie(), pe() (+2 more)
 
-### Community 49 - "sync"
-Cohesion: 0.60
-Nodes (5): add(), All, read(), save(), sync()
+### Community 49 - "keep"
+Cohesion: 0.50
+Nodes (8): copy_tree(), folder(), keep(), kept(), mirror(), put_back(), saves_are_kept_once_and_come_back(), the_cloud_holds_what_is_kept_here()
+
+### Community 50 - "_exchangeCodeForSession"
+Cohesion: 0.29
+Nodes (8): exchangeCodeForSession(), _exchangeCodeForSession(), _getSessionFromURL(), _initialize(), _isImplicitGrantCallback(), si(), Ur(), vr()
+
+### Community 51 - "barra.js"
+Cohesion: 0.33
+Nodes (5): barraTopo, janelaTauri, painelInicio, pintaBarra(), traco()
 
 ### Community 52 - "kt"
 Cohesion: 0.29
@@ -323,32 +338,48 @@ Nodes (5): dropNamespace(), Dt(), listNamespaces(), loadNamespaceMetadata(), nam
 Cohesion: 0.60
 Nodes (5): fetchRequest(), parseJSON(), request(), xdomainRequest(), xhrRequest()
 
+### Community 59 - "front_program"
+Cohesion: 0.40
+Nodes (4): abrir_app(), collect(), fill_screen(), front_program()
+
 ### Community 60 - "m"
 Cohesion: 0.67
 Nodes (4): ee(), g(), h(), m()
+
+### Community 61 - "Mutex"
+Cohesion: 0.40
+Nodes (4): AMIGOS, BACKDROP, OPENED_APP, UNDER
+
+### Community 62 - "Response"
+Cohesion: 0.50
+Nodes (3): ler_captura(), ler_imagem(), pausa_fundo()
 
 ### Community 63 - "detectEnvironment"
 Cohesion: 0.67
 Nodes (3): detectEnvironment(), getWebSocketConstructor(), isWebSocketSupported()
 
+### Community 64 - "Mt"
+Cohesion: 0.67
+Nodes (4): Ft(), Mt(), Nt(), Pt()
+
 ## Knowledge Gaps
 - **2 isolated node(s):** `central`, `Map`
-  These have ≤1 connection - possible missing edges. (Counts symbols only; 293 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **12 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges. (Counts symbols only; 297 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **14 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `at()` connect `pausa.js` to `constructor`, `supabase.js`?**
-  _High betweenness centrality (0.031) - this node is a cross-community bridge._
+  _High betweenness centrality (0.026) - this node is a cross-community bridge._
 - **What connects `central`, `Map` to the rest of the system?**
   _2 weakly-connected nodes found - possible missing edges._
 - **Should `main.rs` be split into smaller, more focused modules?**
-  _Cohesion score 0.11655874190564293 - nodes in this community are weakly interconnected._
-- **Why does `Res` connect `Res` to `main.rs`, `extras.rs`, `atualiza.rs`, `sessoes.rs`, `AppHandle`, `pc.rs`, `config.rs`, `cleanable`, `sync`, `lojas.rs`?**
-  _High betweenness centrality (0.018) - this node is a cross-community bridge._
+  _Cohesion score 0.10726950354609929 - nodes in this community are weakly interconnected._
+- **Why does `Res` connect `Res` to `main.rs`, `extras.rs`, `atualiza.rs`, `sessoes.rs`, `AppHandle`, `pc.rs`, `replay`, `voltar_jogo`, `config.rs`, `drive_app`, `keep`, `lojas.rs`, `front_program`, `Response`?**
+  _High betweenness centrality (0.016) - this node is a cross-community bridge._
 - **Should `extras.rs` be split into smaller, more focused modules?**
-  _Cohesion score 0.026299179465600675 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.02937625754527163 - nodes in this community are weakly interconnected._
 - **Should `app.js` be split into smaller, more focused modules?**
   _Cohesion score 0.09941829719725014 - nodes in this community are weakly interconnected._
 - **Should `central.py` be split into smaller, more focused modules?**

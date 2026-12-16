@@ -324,7 +324,9 @@ const tv = (() => {
   // The opening as the consoles have it: who plays, in big round (or square) faces.
   function rostos(ops, escolhe) {
     const u = ultimoJogado(), ola = el('abre').querySelector('.ola')
-    ola.replaceChildren(h('b', {}, temaAtual() === 'ps5' ? 'Boas-vindas de volta ao QG' : 'Olá!'), h('span', {}, 'Como você quer jogar?'))
+    // With an account, by name.
+    const quem = typeof eu !== 'undefined' && eu?.perfil?.nome
+    ola.replaceChildren(h('b', {}, temaAtual() === 'ps5' ? (quem ? `Boas-vindas de volta, ${quem}` : 'Boas-vindas de volta ao QG') : quem ? `Olá, ${quem}!` : 'Olá!'), h('span', {}, 'Como você quer jogar?'))
     el('modos').replaceChildren(...ops.map(([t, sub], k) => h('button', { class: 'perfil' + (k === est.modo ? ' at' : ''), onclick: () => escolhe(k) },
       h('span', { class: 'av' }, t === 'Continuar' && u && quadro(u) ? h('img', { src: quadro(u), alt: '' }) : desenho(DESENHOS[t] ?? DESENHOS.Continuar)),
       h('b', {}, t), h('small', {}, sub))))
@@ -1046,11 +1048,13 @@ const tv = (() => {
     }
   }
   return {
-    est, comando, itens, botoes, pintar, refaz, situou, limpa, fundoSom, naObra, marcos, compararModos, irParaLetra,
+    est, comando, itens, botoes, pintar, refaz, continuar, situou, limpa, fundoSom, naObra, marcos, compararModos, irParaLetra,
     depois(d) { dep = { acao: d.acao, fim: Date.now() + d.segundos * 1000 }; if (modoAtual === 'console') mostraDepois(); else avisar(`O PC vai ${d.acao === 'desligar' ? 'desligar' : 'suspender'} em 1 minuto.`) },
     chamou() { if (rodando && modoAtual === 'console' && est.tela !== 'lista') { est.pilha = []; abreLaminas(); jogoAberto() } },
     // The opening: the most played game's other picture behind the name.
     titulo() {
+      // Back from the library too: the opening is its own screen.
+      est.tela = 'titulo'; est.pilha = []
       const x = naFila().sort((a, b) => tempoDe(b) - tempoDe(a))[0]
       if (x) { if (!jogoId) jogoId = x.id; cena(imagens(x)[1] ?? banner(x), 1, false); fila = [x, null]; est.i = 0; cores() }
       pintar()
@@ -1076,9 +1080,9 @@ const tv = (() => {
 })()
 
 const desenharConsole = () => tv.refaz()
-const desenharEscolha = () => tv.titulo()
+let desenharEscolha = () => tv.titulo()
 const consoleSituacao = (antes, r) => tv.situou(antes, r)
-const mudarModo = tentar(async m => {
+let mudarModo = tentar(async m => {
   modoAtual = m
   document.body.className = m
   await chamar('modo', { console: m === 'console' })

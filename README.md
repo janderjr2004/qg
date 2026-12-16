@@ -6,6 +6,7 @@ Sua biblioteca de jogos do Windows com cara de console. Abre em tela cheia, anda
 
 ## O que ele faz
 
+- **Janela própria e tela inicial**: barra de título do QG (sem a moldura do Windows), com atalhos e seu perfil; na abertura, seu perfil, amigos online e jogos recentes.
 - **Uma biblioteca só**: acha sozinho os jogos da Steam e do app Xbox, e você adiciona qualquer outro `.exe`.
 - **Modo console**: tela cheia, tudo pelo controle, com banner, logo, vídeo e música de cada jogo.
 - **Três temas**: o QG, um inspirado no PlayStation 5 e outro no Xbox (menu rápido, avisos e contador acompanham).

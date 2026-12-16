@@ -94,10 +94,11 @@ function desenhar() {
     h('button', { onclick: async () => { if (await descartavel()) mudarModo('console') } }, 'Modo videogame'),
     h('button', { class: 'tema-pc', title: 'Muda a aparência do QG', onclick: () => mudarTema(TEMAS[(TEMAS.findIndex(x => x[0] === temaAtual()) + 1) % TEMAS.length][0]) }, `Tema: ${TEMAS.find(x => x[0] === temaAtual())[1]}`),
     // The online account (conta.js): who is in, or the way in.
-    typeof amigosJanela === 'function' && eu && h('button', { class: 'amigos-pc', onclick: () => amigosJanela(amigos.recebidos.length ? 'pedidos' : 'amigos') }, 'Amigos',
+    // replaceChildren writes "null" or "false" as text: what is not there goes in as nothing.
+    ...[typeof amigosJanela === 'function' && eu && h('button', { class: 'amigos-pc', onclick: () => amigosJanela(amigos.recebidos.length ? 'pedidos' : 'amigos') }, 'Amigos',
       onlineAgora().length ? h('small', { class: 'on' }, ` ${onlineAgora().length} online`) : '', amigos.recebidos.length ? h('i', { class: 'selo' }, amigos.recebidos.length) : ''),
     typeof chatJanela === 'function' && eu && h('button', { class: 'amigos-pc', onclick: () => chatJanela() }, 'Mensagens', chat.naoLidas ? h('i', { class: 'selo' }, chat.naoLidas) : ''),
-    typeof contaJanela === 'function' && h('button', { class: 'conta-pc', onclick: () => contaJanela() }, eu ? [avatar(eu.perfil, 'avatar mini'), eu.perfil?.nome ?? 'Sua conta'] : 'Entrar na conta'))
+    typeof contaJanela === 'function' && h('button', { class: 'conta-pc', onclick: () => contaJanela() }, eu ? [avatar(eu.perfil, 'avatar mini'), eu.perfil?.nome ?? 'Sua conta'] : 'Entrar na conta')].filter(Boolean))
   const g = jogo()
   if (!g) {
     $('#tela').replaceChildren(h('h1', {}, 'Nenhum jogo ainda'),

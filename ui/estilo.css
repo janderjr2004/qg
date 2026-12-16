@@ -174,3 +174,52 @@ dialog.larga { width: min(920px, 94vw); }
 .escrever textarea { flex: 1; resize: none; }
 .conversas button, .conversa header { justify-content: flex-start; }
 .conversas button span:not(.avatar), .conversa header span:not(.avatar) { justify-items: start; text-align: left; }
+
+/* QG's own title bar (no Windows frame): drag anywhere on it; double-click maximizes. Hidden in the full-screen console look. */
+#barra { position: fixed; top: 0; left: 0; right: 0; height: 34px; z-index: 50; display: flex; align-items: center; gap: 6px; padding-left: 12px;
+  background: rgb(10 10 14 / .82); backdrop-filter: blur(14px); border-bottom: 1px solid rgb(255 255 255 / .06); color: #e8ecf0; font: 13px/1 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; user-select: none; }
+body.console #barra { display: none; }
+body.pc { padding-top: 34px; box-sizing: border-box; }
+body.escolha #console { top: 34px; }
+#barra .qg { display: flex; align-items: center; gap: 7px; font-weight: 700; letter-spacing: .02em; margin-right: 10px; }
+#barra .qg .marca { width: 16px; height: 16px; fill: #d77bff; transform: skewX(-12deg); }
+#barra nav { display: flex; gap: 2px; }
+#barra .atalho { display: flex; align-items: center; gap: 6px; height: 26px; padding: 0 11px; border-radius: 6px; color: rgb(232 236 240 / .7); font-weight: 600; text-transform: uppercase; font-size: 11.5px; letter-spacing: .06em; }
+#barra .atalho:hover { color: #fff; background: rgb(255 255 255 / .07); }
+#barra .atalho.on { color: #fff; }
+#barra .atalho.on::after { content: ""; position: absolute; }
+#barra .vao { flex: 1; align-self: stretch; }
+#barra .eu-barra { display: flex; align-items: center; gap: 8px; height: 26px; padding: 0 10px 0 4px; border-radius: 999px; background: rgb(255 255 255 / .06); color: #fff; font-weight: 600; }
+#barra .eu-barra:hover { background: rgb(255 255 255 / .12); }
+#barra .eu-barra:not(:has(.avatar)) { padding: 0 14px; }
+#barra .jan { display: flex; align-self: stretch; margin-left: 8px; }
+#barra .jan button { width: 46px; display: grid; place-items: center; color: rgb(232 236 240 / .8); }
+#barra .jan button:hover { background: rgb(255 255 255 / .09); color: #fff; }
+#barra .jan button.fechar:hover { background: #c42b1c; }
+#barra .jan svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.4; }
+#barra .selo { margin-left: 0; }
+
+/* The start screen's panel, on the right: who is signed in, friends on, games played lately. */
+#c-inicio { position: absolute; right: 2.6em; top: 2.4em; width: 21em; display: none; gap: 1.1em; color: #fff; font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+#console[data-tela=titulo] #c-inicio { display: grid; }
+#c-inicio section { background: rgb(14 14 20 / .72); backdrop-filter: blur(18px); border: 1px solid rgb(255 255 255 / .07); border-radius: .7em; padding: 1em 1.1em; }
+#c-inicio h3 { display: flex; justify-content: space-between; align-items: baseline; margin: 0 0 .7em; font-size: .78em; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: rgb(255 255 255 / .62); }
+#c-inicio h3 small { font-weight: 600; letter-spacing: 0; text-transform: none; }
+#c-inicio .cartao-eu { display: flex; align-items: center; gap: .9em; }
+#c-inicio .cartao-eu div { display: grid; gap: .2em; min-width: 0; }
+#c-inicio .cartao-eu b { font-size: 1.15em; overflow: hidden; text-overflow: ellipsis; }
+#c-inicio small { color: rgb(255 255 255 / .62); font-size: .82em; }
+#c-inicio small.on { color: #57d163; } #c-inicio small.jogando { color: #7fb8ff; }
+#c-inicio .cartao-eu .jogar { justify-self: start; margin-top: .35em; font-size: .85em; }
+.avatar.grande { width: 3.4em; height: 3.4em; font-size: 1.15em; }
+#c-inicio ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .25em; }
+#c-inicio li button { display: flex; align-items: center; gap: .7em; width: 100%; padding: .35em .4em; border-radius: .45em; text-align: left; color: #fff; }
+#c-inicio li button:hover { background: rgb(255 255 255 / .08); }
+#c-inicio li button > span:not(.avatar):not(.sem) { display: grid; gap: .1em; min-width: 0; }
+#c-inicio li b { font-size: .92em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#c-inicio .recentes img, #c-inicio .recentes .sem { width: 2.8em; height: 2.8em; flex: none; border-radius: .35em; object-fit: cover; display: grid; place-items: center; background: rgb(255 255 255 / .08); font-weight: 700; }
+#c-inicio .vazio { margin: 0; font-size: .85em; color: rgb(255 255 255 / .62); }
+#c-inicio .vazio .ligacao { color: #fff; }
+/* The panel's own colours (the theme's accent under white text is too light here). */
+#c-inicio .jogar { background: #fff; color: #111; }
+#c-inicio span.avatar { background: #2b3040; color: #fff; }
