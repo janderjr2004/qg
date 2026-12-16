@@ -158,3 +158,6 @@
 /* The "+" tile keeps its sign in its middle, chosen or not: it is no name. */
 [data-tema=ps5] #console .pg.mais.at > span { position: static; inset: auto; font: 300 2.6em/1 var(--fonte); text-align: center; text-shadow: none; }
 [data-tema=ps5] #console .pg.mais::after { display: none; }
+
+/* The account's picture in the round face. */
+[data-tema=ps5] #c-icones .eu { background-size: cover; background-position: center; }

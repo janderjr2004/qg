@@ -305,10 +305,16 @@ const tv = (() => {
   // The top of the screen: QG's tab name; PlayStation's two tabs; Xbox's profile and its points.
   function topo() {
     const t = temaAtual(), a = el('aba')
+    // PlayStation's round face at the top right: the account's picture or initials.
+    const rosto = document.querySelector('#c-icones .eu'), pf = typeof eu !== 'undefined' && eu?.perfil
+    if (rosto) { rosto.textContent = pf?.avatar_url ? '' : pf ? iniciais(pf.nome) : 'QG'; rosto.style.backgroundImage = pf?.avatar_url ? `url("${pf.avatar_url}")` : '' }
     if (t === 'ps5') return a.replaceChildren(h('span', { class: est.aba !== APPS_ABA ? 'on' : '' }, 'Jogos'), h('span', { class: est.aba === APPS_ABA ? 'on' : '' }, 'Mídia'))
     if (t === 'xbox') {
       const pontos = Object.values(conq).reduce((n, c) => n + c.pontos, 0)
-      return a.replaceChildren(h('i', { class: 'av' }, 'QG'), h('span', { class: 'gt' }, h('b', {}, 'QG'), h('small', {}, h('i', { class: 'g' }, 'G'), ' ', pontos.toLocaleString('pt-BR'))))
+      // With an online account, its picture and name, as the console shows the gamertag.
+      const p = typeof eu !== 'undefined' && eu?.perfil
+      const av = p?.avatar_url ? h('img', { class: 'av', src: p.avatar_url, alt: '' }) : h('i', { class: 'av' }, p ? iniciais(p.nome) : 'QG')
+      return a.replaceChildren(av, h('span', { class: 'gt' }, h('b', {}, p?.nome ?? 'QG'), h('small', {}, h('i', { class: 'g' }, 'G'), ' ', pontos.toLocaleString('pt-BR'))))
     }
     a.textContent = ABAS[est.aba][0]
   }
@@ -549,7 +555,15 @@ const tv = (() => {
   const procurar = tentar(async () => { som.ok(); avisar('Procurando jogos…'); await chamar('procurar'); await fimListas(); avisar(plural(naFila().length, 'jogo no QG.', 'jogos no QG.')) })
   function sistema() {
     const escondidos = lib.games.filter(x => x.oculto)
+    const p = typeof eu !== 'undefined' && eu?.perfil
     abre({ titulo: 'QG', ls: [
+      // The online account: entering needs a keyboard, so it is done in the PC look.
+      { t: 'Conta', v: () => p ? p.nome : 'Sem conta', sobre: () => p ? `${p.bio ? p.bio + ' ' : ''}${sinc.erro ? 'Não deu para enviar: ' + sinc.erro : sinc.quando ? `Horas e conquistas enviadas às ${new Date(sinc.quando).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}.` : ''}` : 'Entre ou crie sua conta para ter um perfil com suas horas e conquistas. Abre no modo PC, porque precisa de teclado.',
+        usa: () => p ? abre({ titulo: 'Conta', ls: [
+          { t: 'Enviar agora', sobre: () => 'Manda suas horas e conquistas para o perfil.', usa: tentar(async () => { await sincronizar(true); avisar(sinc.erro || 'Enviado.'); pintar() }) },
+          { t: 'Editar perfil', sobre: () => 'Nome, foto e o texto sobre você. Abre no modo PC.', usa: async () => { await mudarModo('pc'); contaJanela() } },
+          { t: 'Sair da conta', sobre: () => 'O que está no seu PC continua.', usa: tentar(async () => { await contaSair(); est.pilha = []; est.tela = 'menu'; pintar(); avisar('Você saiu da conta.') }) },
+        ] }) : (async () => { await mudarModo('pc'); contaJanela() })() },
       { t: 'Ajustes', sobre: () => 'Tema, cor, sons, vídeo, avisos, gravação, saves no OneDrive e abrir sozinho.', usa: () => ajustes() },
       { t: 'Atualizações', v: () => obra ? 'Em andamento' : '', sobre: () => 'As versões novas dos emuladores.', usa: () => atualizacoes() },
       { t: 'Espaço em disco', sobre: () => 'O que ocupa, e o que dá para apagar com segurança.', usa: () => espaco() },

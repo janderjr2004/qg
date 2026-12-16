@@ -110,3 +110,15 @@ table.conquistas tr:not(.feita) b { opacity: .75; }
 [data-tema=xbox] body.pc #tela h1 { font-weight: 600; }
 [data-tema=xbox] body.pc .jogar { background: #107c10; border-radius: 4px; }
 [data-tema=ps5] body.pc h1, [data-tema=xbox] body.pc h1 { font-family: var(--fonte); }
+
+/* The online account: the sidebar button, the profile's head, the round picture. */
+#lado .conta-pc { display: flex; align-items: center; gap: 8px; }
+.avatar { display: inline-grid; place-items: center; flex: none; width: 56px; height: 56px; border-radius: 50%; object-fit: cover; background: var(--acento); color: var(--sobre); font-weight: 700; font-size: 20px; }
+.avatar.mini { width: 22px; height: 22px; font-size: 10px; }
+.conta-topo { display: flex; align-items: center; gap: 14px; margin: 4px 0 18px; }
+.conta-topo div { display: grid; gap: 2px; margin-right: auto; }
+.conta-topo small { color: var(--suave); }
+.conta-erro:empty { display: none; }
+.conta-erro { color: var(--texto); margin: 0 0 14px; }
+dialog .perigo { color: var(--alerta); }
+dialog h2 + .nota { margin: 0 0 18px; }

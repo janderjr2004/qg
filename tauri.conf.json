@@ -10,7 +10,7 @@
     "withGlobalTauri": true,
     "windows": [],
     "security": {
-      "csp": "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: http://arte.localhost; media-src http://arte.localhost; connect-src ipc: http://ipc.localhost"
+      "csp": "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: http://arte.localhost https://oebishmgbacxunbelqnx.supabase.co; media-src http://arte.localhost; connect-src ipc: http://ipc.localhost https://oebishmgbacxunbelqnx.supabase.co wss://oebishmgbacxunbelqnx.supabase.co"
     }
   },
   "bundle": {

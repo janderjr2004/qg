@@ -1638,3 +1638,17 @@ mod tests {
         fs::remove_dir_all(d).unwrap();
     }
 }
+
+/// A picture the person chose for their profile, as bytes for the upload: only small images.
+#[tauri::command]
+pub fn ler_imagem(caminho: String) -> Res<tauri::ipc::Response> {
+    let p = Path::new(&caminho);
+    let ext = p.extension().map(|e| e.to_string_lossy().to_lowercase()).unwrap_or_default();
+    if !["png", "jpg", "jpeg", "webp"].contains(&ext.as_str()) {
+        return Err("Escolha uma imagem PNG, JPG ou WebP.".into());
+    }
+    if fs::metadata(p).map_err(err)?.len() > 2 * 1024 * 1024 {
+        return Err("A foto passa de 2 MB. Escolha uma menor.".into());
+    }
+    Ok(tauri::ipc::Response::new(fs::read(p).map_err(err)?))
+}

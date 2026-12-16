@@ -63,6 +63,7 @@ begin
   return new;
 end $$;
 create trigger nova_conta after insert on auth.users for each row execute function public.nova_conta();
+revoke all on function public.nova_conta() from public, anon, authenticated;
 
 -- Apagar a conta (LGPD): a própria pessoa apaga tudo o que é dela.
 -- A foto sai antes, pelo app (API do Storage); aqui saem a conta e, em cascata, perfil, jogos e conquistas.
@@ -81,6 +82,7 @@ values ('avatares', 'avatares', true, 2097152, array['image/png', 'image/jpeg', 
 create policy "avatares: cada um põe na sua pasta" on storage.objects for insert to authenticated
   with check (bucket_id = 'avatares' and (storage.foldername(name))[1] = (select auth.uid())::text);
 create policy "avatares: cada um troca a sua" on storage.objects for update to authenticated
-  using (bucket_id = 'avatares' and (storage.foldername(name))[1] = (select auth.uid())::text);
+  using (bucket_id = 'avatares' and (storage.foldername(name))[1] = (select auth.uid())::text)
+  with check (bucket_id = 'avatares' and (storage.foldername(name))[1] = (select auth.uid())::text);
 create policy "avatares: cada um apaga a sua" on storage.objects for delete to authenticated
   using (bucket_id = 'avatares' and (storage.foldername(name))[1] = (select auth.uid())::text);

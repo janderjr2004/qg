@@ -160,3 +160,6 @@
 /* The "+" tile keeps its sign in its middle, chosen or not: it is no name. */
 [data-tema=xbox] #console .pg.mais.at > span { position: static; inset: auto; font: 300 2.6em/1 var(--fonte); text-align: center; text-shadow: none; }
 [data-tema=xbox] #console .pg.mais::after { display: none; }
+
+/* The account's picture in the profile circle. */
+[data-tema=xbox] #c-aba img.av { object-fit: cover; padding: 0; }

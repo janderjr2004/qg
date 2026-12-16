@@ -92,7 +92,9 @@ function desenhar() {
     h('button', { class: 'fim', onclick: () => formJogo() }, 'Adicionar jogo'),
     h('button', { onclick: () => formBuild() }, 'Adicionar build'),
     h('button', { onclick: async () => { if (await descartavel()) mudarModo('console') } }, 'Modo videogame'),
-    h('button', { class: 'tema-pc', title: 'Muda a aparência do QG', onclick: () => mudarTema(TEMAS[(TEMAS.findIndex(x => x[0] === temaAtual()) + 1) % TEMAS.length][0]) }, `Tema: ${TEMAS.find(x => x[0] === temaAtual())[1]}`))
+    h('button', { class: 'tema-pc', title: 'Muda a aparência do QG', onclick: () => mudarTema(TEMAS[(TEMAS.findIndex(x => x[0] === temaAtual()) + 1) % TEMAS.length][0]) }, `Tema: ${TEMAS.find(x => x[0] === temaAtual())[1]}`),
+    // The online account (conta.js): who is in, or the way in.
+    typeof contaJanela === 'function' && h('button', { class: 'conta-pc', onclick: () => contaJanela() }, eu ? [avatar(eu.perfil, 'avatar mini'), eu.perfil?.nome ?? 'Sua conta'] : 'Entrar na conta'))
   const g = jogo()
   if (!g) {
     $('#tela').replaceChildren(h('h1', {}, 'Nenhum jogo ainda'),
