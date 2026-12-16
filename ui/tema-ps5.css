@@ -1,0 +1,160 @@
+/* The PlayStation 5 look. Its home: "Jogos / Mídia" at the top, a row of small rounded tiles with the
+   chosen one bigger and its name beside it, the game's logo and a pill "Jogar" over its picture, cards
+   at the right. Its settings: a dark blue room lit from the top left, thin lines, the chosen row outlined.
+   A light, plain type; nothing slanted, nothing in capitals. Only under html[data-tema=ps5]. */
+[data-tema=ps5] { --fonte: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; --ps-azul: #0070d1; --taca: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 3h10v2h4v3a5 5 0 0 1-4.6 5A6 6 0 0 1 13 16.9V19h3v2H8v-2h3v-2.1A6 6 0 0 1 7.6 13 5 5 0 0 1 3 8V5h4Zm0 4H5v1a3 3 0 0 0 2 2.8Zm10 0v3.8A3 3 0 0 0 19 8V7Z'/%3E%3C/svg%3E"); }
+/* Sizes measured on the console's own screens, at 1080p: 1em is 20px there. */
+[data-tema=ps5] #console { --pg: 5.3em; --pg-at: 8.6em; --pg-gap: .4em; --pg-folga: .7em; font-family: var(--fonte); font-weight: 400; background: #04070f; }
+[data-tema=ps5] #c-fio { display: none; }
+[data-tema=ps5] #c-cena img { animation: none; object-position: 62% 30%; }
+[data-tema=ps5] #c-sombra { background: linear-gradient(180deg, rgb(0 0 0 / .6), transparent 24%), linear-gradient(90deg, rgb(0 5 16 / .85), rgb(0 5 16 / .4) 40%, transparent 68%), linear-gradient(0deg, rgb(0 5 16 / .8), transparent 42%); }
+
+/* The top: two tabs at the left; search, settings, the profile and the time at the right. */
+[data-tema=ps5] #c-topo { left: 4.6em; right: 4.2em; top: 2em; font-size: 1em; gap: 2em; }
+[data-tema=ps5] #c-aba { display: flex; gap: 1.5em; font-size: 1.5em; font-weight: 400; }
+[data-tema=ps5] #c-aba span { opacity: .55; }
+[data-tema=ps5] #c-aba span.on { opacity: 1; font-weight: 600; }
+[data-tema=ps5] #c-icones { display: flex; align-items: center; gap: 1.35em; margin-left: auto; font-size: 1.45em; }
+[data-tema=ps5] #c-icones svg { width: 1.1em; height: 1.1em; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+[data-tema=ps5] #c-icones svg:first-child { display: none; }
+[data-tema=ps5] #c-icones .eu { display: grid; place-items: center; width: 2.5em; height: 2.5em; border-radius: 50%; font: 600 .62em/1 var(--fonte); font-style: normal; background: linear-gradient(140deg, #2a62e0, #7a3cf0); box-shadow: 0 0 0 .14em rgb(255 255 255 / .9); }
+[data-tema=ps5] #c-topo time { margin-left: 0; font-size: 1.45em; font-weight: 400; }
+/* The profile is online: a green dot on its picture. */
+[data-tema=ps5] #c-icones .eu { position: relative; }
+[data-tema=ps5] #c-icones .eu::after { content: ""; position: absolute; right: -.1em; bottom: -.1em; width: .62em; height: .62em; border-radius: 50%; background: #31c94b; box-shadow: 0 0 0 .14em #0b0f1a; }
+
+/* The row of tiles, high on the screen. */
+[data-tema=ps5] #c-elenco { top: 6.2em; bottom: auto; height: 11em; overflow: visible; }
+[data-tema=ps5] #c-elenco .trilho { left: 4.6em; top: 0; bottom: auto; height: auto; align-items: flex-start; gap: var(--pg-gap); transition: transform .3s ease; }
+[data-tema=ps5] #console .pg { width: var(--pg); height: var(--pg); transform: none; border-radius: .5em; overflow: visible; background: rgb(255 255 255 / .12); transition: width .22s ease, height .22s ease, margin .22s ease, box-shadow .22s; }
+[data-tema=ps5] #console .pg img { left: 0; width: 100%; height: 100%; transform: none; filter: none; border-radius: inherit; object-position: 50% 28%; }
+[data-tema=ps5] #console .pg img.marca { display: none; }
+[data-tema=ps5] #console .pg span { transform: none; font: 600 .78em/1.1 var(--fonte); padding: 0 .4em; }
+[data-tema=ps5] #console .pg:has(> img:not(.marca)) > span { display: none; }
+[data-tema=ps5] #console .pg.at { width: var(--pg-at); height: var(--pg-at); margin-right: var(--pg-folga); box-shadow: 0 0 0 .14em #fff, 0 .5em 1.8em rgb(0 0 0 / .55); }
+[data-tema=ps5] #console .pg.at img { height: 100%; filter: none; }
+[data-tema=ps5] #console .pg.at > span { display: block !important; position: absolute; left: calc(100% + .45em); bottom: .5em; font: 400 1.2em/1 var(--fonte); white-space: nowrap; text-align: left; padding: 0; text-shadow: 0 1px 8px rgb(0 0 0 / .7); }
+[data-tema=ps5] #console .pg.mais span { font: 300 2.6em/1 var(--fonte); }
+[data-tema=ps5] #console .pg.mais.at { background: rgb(255 255 255 / .22); color: #fff; }
+[data-tema=ps5] #console .pg.grupo { background: #0d1220; overflow: hidden; }
+[data-tema=ps5] #console .pg.grupo .colunas { gap: .12em; }
+[data-tema=ps5] #console .pg.grupo.at .colunas { bottom: 0; }
+[data-tema=ps5] #console .pg.grupo .col img { left: 0; width: 100%; transform: none; filter: brightness(.75); border-radius: 0; }
+[data-tema=ps5] #console .pg.grupo .col b { transform: none; font: 600 .42em/1 var(--fonte); text-transform: none; }
+[data-tema=ps5] #console .pg.grupo.at .col b { font-size: .5em; border: 0; }
+
+/* The game: its logo, a line about it, and the buttons as pills. */
+[data-tema=ps5] #c-bloco { left: 4.6em; top: auto; bottom: 8.7em; }
+[data-tema=ps5] #console #c-titulo { font: 300 4.2em/1.05 var(--fonte); text-transform: none; max-width: 9em; letter-spacing: 0; text-shadow: 0 2px 14px rgb(0 0 0 / .5); }
+[data-tema=ps5] #console #c-titulo.longo { font-size: 3.2em; max-width: 12em; }
+[data-tema=ps5] #console #c-titulo.logo { font-size: 1em; }
+[data-tema=ps5] #c-titulo img { width: calc(var(--lg) * .8); max-width: 15em; max-height: 8em; object-fit: contain; object-position: left bottom; }
+[data-tema=ps5] #c-dados { font-size: 1.3em; font-weight: 400; gap: .4em; margin: .9em 0 1.3em; text-shadow: 0 1px 8px rgb(0 0 0 / .6); }
+[data-tema=ps5] #c-dados b { font-weight: 400; font-size: 1em; }
+[data-tema=ps5] #c-menu { display: flex; align-items: center; gap: .92em; }
+[data-tema=ps5] #c-menu .lasca, [data-tema=ps5] #c-modos .lasca { display: none; }
+[data-tema=ps5] #console #c-menu .it { display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: auto; height: 2.7em; padding: 0 1.6em; font: 400 1.3em/1 var(--fonte); text-transform: none; text-shadow: none; white-space: nowrap; border-radius: 1.25em; background: rgb(38 42 56 / .72); backdrop-filter: blur(14px); transition: background .15s, color .15s, transform .15s, box-shadow .15s; }
+[data-tema=ps5] #console #c-menu .it:first-of-type { width: 12.7em; }
+[data-tema=ps5] #console #c-menu .it[data-k="⋯"] { width: 2.4em; height: 2.4em; padding: 0; border-radius: 50%; font-size: 1.3em; letter-spacing: .05em; }
+[data-tema=ps5] #console #c-menu .it small { margin-left: .7em; font-size: .85em; font-weight: 400; opacity: .72; }
+/* On the buttons, the chosen tile keeps its size but lets go of its ring. */
+[data-tema=ps5] #console[data-zona=menu] .pg.at { box-shadow: 0 .5em 1.8em rgb(0 0 0 / .55); }
+[data-tema=ps5] #console #c-menu .it.at { background: #fff; color: #000; padding-left: 1.4em; transform: scale(1.03); box-shadow: 0 0 1.4em rgb(255 255 255 / .28); }
+
+/* The cards at the right: trophies, hours, version. */
+[data-tema=ps5] #c-cartoes { display: grid; position: absolute; right: 8.6em; top: 20.2em; width: 18.3em; gap: 1.2em; }
+[data-tema=ps5] #console[data-tela=lista] #c-cartoes, [data-tema=ps5] #console[data-tela=fotos] #c-cartoes { opacity: 0; transform: translateX(3em); }
+[data-tema=ps5] .cartao { display: grid; gap: .3em; padding: 1em 1.25em; border-radius: .55em; background: rgb(26 28 38 / .8); backdrop-filter: blur(16px); font-size: 1.05em; }
+[data-tema=ps5] .cartao small { font-size: .85em; opacity: .7; }
+[data-tema=ps5] .cartao b { font-size: 1.45em; font-weight: 400; }
+[data-tema=ps5] .cartao.trofeus { grid-template-columns: auto 1fr auto; align-items: center; gap: 1em; }
+[data-tema=ps5] .cartao.trofeus span { display: grid; gap: .2em; }
+[data-tema=ps5] .cartao.trofeus .fim { text-align: right; }
+[data-tema=ps5] .taca { width: 2em; height: 2em; background: #fff; -webkit-mask: var(--taca) center / contain no-repeat; mask: var(--taca) center / contain no-repeat; }
+
+/* The buttons at the foot: the controller's shapes in a ring, no bar behind. */
+[data-tema=ps5] #c-pe { display: none; }
+[data-tema=ps5] #c-pe span { font: 400 .95em/1 var(--fonte); text-transform: none; letter-spacing: 0; text-shadow: 0 1px 8px rgb(0 0 0 / .8); }
+[data-tema=ps5] #console kbd { clip-path: none; box-sizing: border-box; width: 1.7em; min-width: 0; height: 1.7em; padding: 0; border-radius: 50%; background: rgb(0 0 0 / .25); border: .09em solid rgb(255 255 255 / .85); color: #fff; font: 600 .8em/1 var(--fonte); }
+[data-tema=ps5] #console kbd.a { background: rgb(0 0 0 / .25); color: #fff; }
+[data-tema=ps5] #console kbd svg { height: .85em; }
+
+/* Lists: the settings' room. */
+[data-tema=ps5] #c-fundo { background: radial-gradient(ellipse 55% 75% at 16% -14%, rgb(214 224 255 / .3), transparent 62%), radial-gradient(ellipse 60% 45% at 35% 110%, rgb(60 95 170 / .22), transparent 70%), linear-gradient(160deg, #1b2336, #0a0e19 55%, #04060b); }
+[data-tema=ps5] #c-fundo > :is(.padrao, .sobe, i, .caixa-marca) { display: none; }
+[data-tema=ps5] #c-lista { left: 4.3em; right: 4em; width: auto; padding-top: 3.9em; }
+[data-tema=ps5] #c-lista h2 { font: 300 2.2em/1.1 var(--fonte); text-transform: none; margin-bottom: 1.4em !important; }
+[data-tema=ps5] #c-lista .corpo { margin-left: 4.6em; padding: .3em .5em; max-height: 37.5em; }
+[data-tema=ps5] #c-lista .lasca { display: none; }
+[data-tema=ps5] #console .ln { width: 32.8em; font: 400 1.4em/3.28 var(--fonte); text-transform: none; padding: 0 1em; border-bottom: .06em solid rgb(255 255 255 / .12); border-radius: .25em; transition: box-shadow .15s, background .15s; }
+[data-tema=ps5] #console .ln.at { color: #fff; padding-left: 1em; background: rgb(255 255 255 / .05); box-shadow: inset 0 0 0 .1em rgb(255 255 255 / .9), 0 0 1em rgb(255 255 255 / .1); }
+[data-tema=ps5] #console .ln em { font-weight: 400; opacity: .72; }
+[data-tema=ps5] #console .ln.at em { opacity: 1; }
+[data-tema=ps5] #console .ln.com-d { line-height: 1.3; padding-top: .62em; padding-bottom: .66em; }
+[data-tema=ps5] #console .ln small.d { font-weight: 300; font-size: .74em; opacity: .7; }
+[data-tema=ps5] #c-lista .sobre { position: absolute; left: 43.2em; top: 7.7em; width: 22em; margin: 0; font: 300 1.25em/1.45 var(--fonte); }
+[data-tema=ps5] #c-lista .medida { height: .3em; clip-path: none; border-radius: 1em; background: rgb(255 255 255 / .2); }
+[data-tema=ps5] #c-lista .medida i { background: var(--ps-azul); border-radius: inherit; }
+[data-tema=ps5] #c-lista .painel span { border-left-color: var(--ps-azul); }
+[data-tema=ps5] #c-lista .painel small { text-transform: none; letter-spacing: 0; }
+[data-tema=ps5] #c-lista .grafico i { background: var(--ps-azul); transform: none; border-radius: .2em .2em 0 0; }
+/* Trophies: a cup before each, in its metal; dim until it is won. */
+[data-tema=ps5] #console .ln.tr > span { position: relative; padding-left: 2.1em; }
+[data-tema=ps5] #console .ln.tr > span::before { content: ""; position: absolute; left: 0; top: 50%; translate: 0 -50%; width: 1.4em; height: 1.4em; background: var(--cor-tr, #fff); -webkit-mask: var(--taca) center / contain no-repeat; mask: var(--taca) center / contain no-repeat; }
+[data-tema=ps5] #console .ln.tr:not(.feita):not(.tr-resumo) > span::before { opacity: .3; }
+[data-tema=ps5] .tr-bronze { --cor-tr: #cf8d5c; } [data-tema=ps5] .tr-prata { --cor-tr: #cdd5de; } [data-tema=ps5] .tr-ouro { --cor-tr: #eac35a; } [data-tema=ps5] .tr-platina { --cor-tr: #a7cbf2; }
+
+/* The opening: who plays, as faces in rings, over the dark blue. */
+[data-tema=ps5] #console[data-tela=titulo] #c-cena { filter: blur(40px) brightness(.32) saturate(1.4); transform: scale(1.15); }
+[data-tema=ps5] #console[data-tela=titulo] #c-sombra { background: radial-gradient(ellipse at 50% 38%, rgb(28 70 165 / .55), rgb(2 8 26 / .94) 72%); }
+[data-tema=ps5] #c-abre { left: 0; right: 0; top: 0; bottom: 0; display: grid; align-content: center; justify-items: center; gap: 3.6em; }
+[data-tema=ps5] #c-abre h1 { display: none; }
+[data-tema=ps5] #c-abre .ola { display: grid; justify-items: center; gap: .7em; text-align: center; }
+[data-tema=ps5] #c-abre .ola b { font: 300 2.7em/1.1 var(--fonte); }
+[data-tema=ps5] #c-abre .ola span { font: 300 1.4em/1 var(--fonte); opacity: .78; }
+[data-tema=ps5] #c-modos { display: flex; align-items: flex-start; gap: 3.4em; }
+[data-tema=ps5] #console .perfil { display: grid; justify-items: center; gap: .5em; width: 11em; text-align: center; color: #fff; background: none; border: 0; padding: 0; }
+[data-tema=ps5] .perfil .av { display: grid; place-items: center; width: 7.6em; height: 7.6em; border-radius: 50%; overflow: hidden; background: linear-gradient(145deg, #2f55a8, #142856); transition: transform .25s ease, box-shadow .25s ease; }
+[data-tema=ps5] .perfil .av img { width: 100%; height: 100%; object-fit: cover; }
+[data-tema=ps5] .perfil .av svg { width: 3.3em; height: 3.3em; fill: none; stroke: #fff; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+[data-tema=ps5] .perfil b { margin-top: .6em; font: 400 1.4em/1.1 var(--fonte); }
+[data-tema=ps5] .perfil small { font: 300 1em/1.2 var(--fonte); opacity: .7; }
+[data-tema=ps5] .perfil.at .av { transform: scale(1.18); box-shadow: 0 0 0 .22em #fff, 0 0 2.6em rgb(120 170 255 / .5); }
+[data-tema=ps5] .perfil.at b { font-weight: 600; }
+
+/* A game opening: black, its logo, a ring turning in the corner. */
+[data-tema=ps5] #console .lamina { display: none; }
+[data-tema=ps5] #c-abrindo { background: #000; }
+[data-tema=ps5] #console.fechado #c-abrindo { transition: opacity .4s; }
+[data-tema=ps5] #c-abrindo b { font: 300 4em/1.1 var(--fonte); text-transform: none; }
+[data-tema=ps5] #c-abrindo img { width: calc(var(--lg) * .8); }
+[data-tema=ps5] #c-abrindo i { position: absolute; right: 4em; bottom: 3.6em; width: 2.4em; height: 2.4em; margin: 0; transform: none; overflow: visible; border-radius: 50%; background: none; border: .22em solid rgb(255 255 255 / .2); border-top-color: #fff; animation: ps-gira 1s linear infinite; }
+[data-tema=ps5] #c-abrindo i::before { display: none; }
+[data-tema=ps5] #c-abrindo p { max-width: 46em; text-align: center; font: 300 1.3em/1.4 var(--fonte); opacity: .78; }
+@keyframes ps-gira { to { rotate: 360deg; } }
+[data-tema=ps5] #c-conta { font: 300 1.5em/1 var(--fonte); }
+
+/* QG's own notices, as PlayStation's: a dark card in the top right corner. */
+[data-tema=ps5] body:not(.pc) #aviso { inset: 2.4vh 2.4vh auto auto; transform: none; max-width: 34vw; padding: 1.2vh 1.8vh; border-radius: 1vh; background: rgb(34 36 46 / .96); color: #fff; font: 400 max(14px, 1.7vh)/1.35 var(--fonte); box-shadow: 0 .8vh 3vh rgb(0 0 0 / .5); }
+
+@media (prefers-reduced-motion: reduce) { [data-tema=ps5] #c-abrindo i { animation: none; } }
+
+/* The "⋯" menu: a small dark panel over the game, near the button, not the settings' room. */
+[data-tema=ps5] #console[data-pop] #c-fundo { opacity: 0; }
+[data-tema=ps5] #console[data-pop] #c-cena { transform: none; filter: brightness(.55); }
+[data-tema=ps5] #console[data-pop] #c-lista { left: 4.6em; right: auto; top: auto; bottom: 8.7em; width: 24em; padding: .9em .6em .6em; border-radius: .9em; background: rgb(30 32 42 / .97); box-shadow: 0 1em 3em rgb(0 0 0 / .55); }
+[data-tema=ps5] #console[data-pop] #c-lista h2 { margin: 0 0 .45em .8em !important; font: 400 1.05em/1.2 var(--fonte); opacity: .7; }
+[data-tema=ps5] #console[data-pop] #c-lista .corpo { margin-left: 0; padding: 0; max-height: none; }
+[data-tema=ps5] #console[data-pop] .ln { width: auto; font-size: 1.2em; line-height: 2.5; border-bottom: 0; }
+[data-tema=ps5] #console[data-pop] #c-lista .sobre { display: none; }
+
+/* The apps' tile: their four logos whole, two by two, as the console shows a folder. */
+[data-tema=ps5] #console .pg.grupo .colunas { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: .12em; }
+[data-tema=ps5] #console .pg.grupo .col { background: #000; }
+[data-tema=ps5] #console .pg.grupo .col img { object-fit: contain; filter: none; }
+[data-tema=ps5] #console .pg.grupo .col::after, [data-tema=ps5] #console .pg.grupo .col b { display: none; }
+/* The list's box as wide as its rows, so the words at its right stand beside it. */
+[data-tema=ps5] #c-lista .corpo { width: fit-content; }
+/* The "+" tile keeps its sign in its middle, chosen or not: it is no name. */
+[data-tema=ps5] #console .pg.mais.at > span { position: static; inset: auto; font: 300 2.6em/1 var(--fonte); text-align: center; text-shadow: none; }
+[data-tema=ps5] #console .pg.mais::after { display: none; }

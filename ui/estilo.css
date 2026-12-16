@@ -1,0 +1,112 @@
+:root {
+  color-scheme: light dark;
+  --fundo: #F3F5F7; --lado: #E8ECF0; --campo: #FFFFFF; --linha: #D3DAE1;
+  --texto: #1C2229; --suave: #5A6673; --acento: #0B7568; --sobre: #FFFFFF; --alerta: #A8421B;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fundo: #20252C; --lado: #1A1E24; --campo: #2A3038; --linha: #38404A;
+    --texto: #E8ECF0; --suave: #9CA8B5; --acento: #5CC8BA; --sobre: #10302C; --alerta: #F09A73;
+  }
+}
+*, *::before { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { display: grid; grid-template-columns: 208px minmax(0, 1fr); background: var(--fundo); color: var(--texto);
+  font: 14px/1.5 "Segoe UI Variable Text", "Segoe UI", sans-serif; user-select: none; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { border: 0; background: none; padding: 0; cursor: pointer; }
+button:disabled { cursor: default; }
+:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; border-radius: 4px; }
+
+#lado { background: var(--lado); padding: 28px 12px 16px; display: flex; flex-direction: column; gap: 2px; overflow-y: auto; }
+#lado button { text-align: left; padding: 9px 12px; border-radius: 6px; color: var(--suave); overflow: hidden; text-overflow: ellipsis; flex: none; }
+#lado button:hover { color: var(--texto); }
+#lado button[aria-current] { background: var(--fundo); color: var(--texto); font-weight: 600; }
+#lado .fim { margin-top: auto; }
+#lado .busca-jogo { margin: 0 4px 10px; padding: 8px 10px; flex: none; width: auto; }
+#lado button[hidden] { display: none; }
+
+#tela { overflow-y: auto; scrollbar-gutter: stable; padding: 44px 48px 96px; }
+#tela > * { max-width: 860px; }
+h1 { font: 300 56px/1.05 Bahnschrift, "Segoe UI", sans-serif; font-stretch: 85%; margin: 0; letter-spacing: -.01em; overflow-wrap: anywhere; }
+.horas { color: var(--suave); font-size: 16px; margin: 8px 0 0; }
+
+.partida { display: flex; align-items: center; gap: 20px; margin: 28px 0 40px; flex-wrap: wrap; }
+.jogar { background: var(--acento); color: var(--sobre); font-weight: 600; font-size: 16px; padding: 13px 34px; border-radius: 8px; }
+.jogar:hover:not(:disabled) { filter: brightness(1.07); }
+.jogar:disabled { background: none; color: var(--acento); box-shadow: inset 0 0 0 1px var(--acento); }
+.ligacao { color: var(--suave); text-decoration: underline; text-decoration-color: var(--linha); text-underline-offset: 4px; }
+.ligacao:hover { color: var(--texto); }
+
+.abas { display: flex; gap: 26px; border-bottom: 1px solid var(--linha); margin-bottom: 20px; }
+.abas button { padding: 0 0 10px; color: var(--suave); border-bottom: 2px solid transparent; margin-bottom: -1px; border-radius: 0; }
+.abas button:hover { color: var(--texto); }
+.abas button[aria-selected=true] { color: var(--texto); border-color: var(--acento); }
+
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th { text-align: left; font-weight: 400; color: var(--suave); font-size: 13px; padding: 4px 12px 8px 0; }
+td { padding: 12px 12px 12px 0; border-top: 1px solid var(--linha); }
+td.n, th.n { text-align: right; padding-right: 28px; }
+td.fim { text-align: right; padding-right: 0; white-space: nowrap; }
+.escolha { display: inline-flex; align-items: center; gap: 12px; text-align: left; }
+.escolha::before { content: ""; width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--suave); flex: none; }
+.escolha[aria-checked=true] { font-weight: 600; }
+.escolha[aria-checked=true]::before { border: 4.5px solid var(--acento); }
+.nota { color: var(--suave); font-size: 13px; margin: 14px 0 0; max-width: 68ch; }
+
+.filtro { display: flex; gap: 20px; align-items: center; margin-bottom: 8px; flex-wrap: wrap; }
+input[type=text], input[type=search], select, textarea { background: var(--campo); border: 1px solid var(--linha); border-radius: 6px; padding: 7px 10px; min-width: 0; user-select: text; }
+textarea { resize: vertical; white-space: pre; }
+input[type=search] { width: 260px; }
+label.marca { display: inline-flex; gap: 8px; align-items: center; color: var(--suave); }
+input[type=checkbox] { accent-color: var(--acento); width: 16px; height: 16px; }
+details { border-bottom: 1px solid var(--linha); }
+summary { cursor: pointer; padding: 14px 0; font-size: 16px; list-style: none; display: flex; gap: 12px; align-items: baseline; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: ""; width: 8px; height: 8px; flex: none; border: solid var(--suave); border-width: 0 1.5px 1.5px 0; transform: rotate(-45deg) translate(-2px, -2px); transition: transform .12s; }
+details[open] > summary::before { transform: rotate(45deg) translate(-2px, -3px); }
+summary span { color: var(--suave); font-size: 13px; }
+.opcao { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 4px 28px; align-items: center; padding: 10px 0 10px 19px; }
+.opcao p { margin: 0; color: var(--suave); font-size: 13px; max-width: 62ch; user-select: text; }
+.opcao b { font-weight: 500; }
+.opcao.mudou b { color: var(--acento); }
+.opcao select { width: 100%; }
+.salvar { position: fixed; right: 48px; bottom: 24px; display: flex; gap: 18px; align-items: center; background: var(--campo); border: 1px solid var(--linha); border-radius: 10px; padding: 12px 12px 12px 20px; }
+.salvar .jogar, dialog .jogar { font-size: 14px; padding: 9px 20px; }
+
+.dias { display: flex; align-items: flex-end; gap: 6px; height: 120px; margin-bottom: 26px; }
+.dias div { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; height: 100%; text-align: center; font-size: 12px; color: var(--suave); }
+.dias i { display: block; background: var(--acento); border-radius: 3px 3px 0 0; margin: 2px 12% 6px; min-height: 1px; }
+
+dialog { background: var(--fundo); color: var(--texto); border: 1px solid var(--linha); border-radius: 12px; padding: 28px; width: min(560px, 92vw); max-height: 88vh; }
+dialog::backdrop { background: rgb(10 14 18 / .55); }
+dialog h2 { font: 400 26px/1.2 Bahnschrift, "Segoe UI", sans-serif; margin: 0 0 18px; }
+dialog label { display: block; margin-bottom: 14px; color: var(--suave); font-size: 13px; }
+dialog label input, dialog label select, dialog label textarea { display: block; width: 100%; margin-top: 4px; color: var(--texto); font-size: 14px; }
+dialog .arquivo { display: flex; gap: 12px; align-items: end; }
+dialog .arquivo label { flex: 1; min-width: 0; }
+dialog .arquivo button { margin-bottom: 21px; }
+dialog footer { display: flex; justify-content: flex-end; gap: 20px; align-items: center; margin-top: 8px; }
+dialog footer .esq { margin-right: auto; }
+dialog details { border: 0; margin-bottom: 8px; }
+
+#aviso { inset: auto auto 28px 50%; margin: 0; border: 0; transform: translateX(-50%); background: var(--texto); color: var(--fundo); padding: 10px 18px; border-radius: 8px; max-width: 70vw; }
+@media (max-width: 900px) { #tela { padding: 32px 28px 96px; } .opcao { grid-template-columns: minmax(0, 1fr) 170px; } .salvar { right: 28px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Achievements: a bar per row, the done ones in the colour. */
+table.conquistas td:nth-child(2) { width: 12em; font-size: .85em; opacity: .8; }
+table.conquistas small { opacity: .7; }
+table.conquistas tr:not(.feita) b { opacity: .75; }
+.barra { height: 6px; margin-bottom: 4px; background: rgba(127, 127, 127, .25); }
+.barra i { display: block; height: 100%; background: var(--acento); }
+
+/* The consoles' looks in the PC window: PlayStation's dark blue with its blue, Xbox's dark grey with its green. */
+[data-tema=ps5] { color-scheme: dark; --fundo: #0e1322; --lado: #0a0e1a; --campo: #18203a; --linha: #27314f; --texto: #eef2ff; --suave: #9aa6c4; --acento: #3d8bff; --sobre: #ffffff; --alerta: #ff9a73; }
+[data-tema=ps5] body.pc { font-family: "Segoe UI Variable Display", "Segoe UI", sans-serif; }
+[data-tema=ps5] body.pc #tela h1 { font-weight: 300; }
+[data-tema=ps5] body.pc .jogar { border-radius: 999px; background: #2563eb; }
+[data-tema=xbox] { color-scheme: dark; --fundo: #1c1c1c; --lado: #121212; --campo: #2a2a2a; --linha: #3a3a3a; --texto: #f2f2f2; --suave: #a9a9a9; --acento: #3fb33f; --sobre: #ffffff; --alerta: #ff8a65; }
+[data-tema=xbox] body.pc #tela h1 { font-weight: 600; }
+[data-tema=xbox] body.pc .jogar { background: #107c10; border-radius: 4px; }
+[data-tema=ps5] body.pc h1, [data-tema=xbox] body.pc h1 { font-family: var(--fonte); }

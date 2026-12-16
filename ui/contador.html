@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>QG</title>
+<style>
+/* The counter in the corner, over the game: no focus, clicks go through. */
+@font-face { font-family: Titulo; src: url(fontes/BarlowCondensed-ExtraBoldItalic.ttf); }
+@font-face { font-family: Texto; src: url(fontes/BarlowCondensed-Medium.ttf); }
+html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; }
+#c { display: inline-grid; grid-template-columns: auto auto; gap: 2px 18px; margin: 6px; padding: 10px 26px 12px 18px; background: rgb(10 6 16 / .8); color: #fff; font: 20px/1.15 Texto, sans-serif; clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 0 100%); border-left: 4px solid #d77bff; animation: entra .3s cubic-bezier(.15, .9, .2, 1); }
+#c .fps { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 8px; font: 46px/1 Titulo, sans-serif; font-variant-numeric: tabular-nums; }
+#c .fps small { font-size: 18px; color: #d77bff; letter-spacing: .06em; }
+#c small { color: rgb(255 255 255 / .62); font-size: 15px; text-transform: uppercase; letter-spacing: .05em; }
+#c b { font-weight: normal; font-variant-numeric: tabular-nums; }
+#c .quente { color: #ff7b7b; }
+#c [hidden] { display: none; }
+@keyframes entra { from { transform: translateX(-110%); } }
+/* PlayStation 5: a small rounded card, in its light type. */
+[data-tema=ps5] #c { clip-path: none; border-left: 0; border-radius: 12px; padding: 12px 20px 14px; background: rgb(22 24 32 / .84); font-family: "Segoe UI Variable Display", "Segoe UI", sans-serif; font-size: 18px; }
+[data-tema=ps5] #c .fps { font: 300 44px/1 "Segoe UI Variable Display", "Segoe UI", sans-serif; }
+[data-tema=ps5] #c .fps small { color: #4aa3ff; font-size: 15px; letter-spacing: 0; }
+[data-tema=ps5] #c small { text-transform: none; letter-spacing: 0; font-size: 14px; }
+/* Xbox: the Game Bar's performance widget, dark grey, its title on top, the numbers in green. */
+[data-tema=xbox] #c { clip-path: none; border-left: 0; border-radius: 8px; padding: 10px 20px 14px; background: rgb(32 32 32 / .9); font-family: "Segoe UI Variable Display", "Segoe UI", sans-serif; font-size: 17px; box-shadow: 0 6px 20px rgb(0 0 0 / .4); }
+[data-tema=xbox] #c::before { content: "Desempenho"; grid-column: 1 / -1; margin-bottom: 4px; font: 600 13px/1.2 "Segoe UI", sans-serif; opacity: .75; }
+[data-tema=xbox] #c .fps { font: 600 40px/1 "Segoe UI Variable Display", "Segoe UI", sans-serif; }
+[data-tema=xbox] #c .fps small { color: #3fb33f; font-size: 14px; letter-spacing: 0; }
+[data-tema=xbox] #c small { text-transform: none; letter-spacing: 0; font-size: 14px; }
+</style>
+<script>document.documentElement.dataset.tema = new URLSearchParams(location.search).get('tema') || 'padrao'</script>
+</head>
+<body>
+<div id="c"><div class="fps"><span id="fps">–</span><small>FPS</small></div></div>
+<script src="contador.js"></script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+{
+ "_como": "Medidas tiradas de capturas reais dos consoles, convertidas para uma tela 1080p, onde 1em = 20px (a tela tem 54em de altura). left/top/right/bottom = distância até a borda da tela; tol = folga aceita (padrão 0,4em). Fontes em referencias.md.",
+ "padrao": {
+  "de_proposito": [
+   {
+    "tipo": "imagem muito cortada",
+    "el": "div.col",
+    "motivo": "o bloco dos apps no tema padrão é feito de faixas finas inclinadas, cada uma com um pedaço da marca"
+   }
+  ]
+ },
+ "ps5": {
+  "abertura": {},
+  "inicio": {
+   "#c-aba": {
+    "left": 4.6
+   },
+   "#c-elenco .pg.at": {
+    "left": 4.6,
+    "top": 6.2,
+    "width": 8.6,
+    "height": 8.6
+   },
+   "#c-elenco .pg:not(.at)": {
+    "top": 6.2,
+    "width": 5.3,
+    "height": 5.3
+   },
+   "#c-bloco": {
+    "left": 4.6,
+    "bottom": 8.7
+   },
+   "#c-menu .it:first-of-type": {
+    "width": 16.5,
+    "height": 3.5,
+    "tol": 0.6
+   },
+   "#c-menu .it[data-k='⋯']": {
+    "width": 3.1,
+    "height": 3.1
+   },
+   "#c-cartoes": {
+    "right": 8.6,
+    "top": 20.2,
+    "width": 18.3
+   },
+   "#c-hora": {
+    "right": 4.2
+   }
+  },
+  "inicio_outro": {
+   "#c-aba": {
+    "left": 4.6
+   },
+   "#c-elenco .pg.at": {
+    "top": 6.2,
+    "width": 8.6,
+    "height": 8.6
+   },
+   "#c-elenco .pg:not(.at)": {
+    "top": 6.2,
+    "width": 5.3,
+    "height": 5.3
+   },
+   "#c-bloco": {
+    "left": 4.6,
+    "bottom": 8.7
+   },
+   "#c-hora": {
+    "right": 4.2
+   }
+  },
+  "botoes": {
+   "#c-bloco": {
+    "left": 4.6,
+    "bottom": 8.7
+   },
+   "#c-menu .it:first-of-type": {
+    "width": 16.5,
+    "height": 3.5,
+    "tol": 0.6
+   }
+  },
+  "opcoes": {
+   "#c-lista": {
+    "left": 4.6,
+    "bottom": 8.7
+   }
+  },
+  "lista": {
+   "#c-lista h2": {
+    "left": 4.3
+   },
+   "#c-lista .ln": {
+    "left": 9.4,
+    "width": 46,
+    "height": 4.6,
+    "tol": 0.6
+   }
+  },
+  "de_proposito": []
+ },
+ "xbox": {
+  "abertura": {},
+  "inicio": {
+   "#c-aba .av": {
+    "left": 5.2,
+    "width": 2.6,
+    "tol": 0.5
+   },
+   "#c-elenco .pg.at": {
+    "left": 4.9,
+    "width": 13,
+    "height": 13,
+    "bottom": 14.5
+   },
+   "#c-elenco .pg:not(.at)": {
+    "width": 7.7,
+    "height": 7.7,
+    "bottom": 14.5
+   },
+   "#c-menu .it": {
+    "left": 4.9,
+    "height": 9,
+    "bottom": 3.9
+   },
+   "#c-hora": {
+    "right": 5.2
+   }
+  },
+  "inicio_outro": {
+   "#c-aba .av": {
+    "left": 5.2,
+    "width": 2.6,
+    "tol": 0.5
+   },
+   "#c-elenco .pg.at": {
+    "width": 13,
+    "height": 13,
+    "bottom": 14.5
+   },
+   "#c-elenco .pg:not(.at)": {
+    "width": 7.7,
+    "height": 7.7,
+    "bottom": 14.5
+   },
+   "#c-menu .it": {
+    "left": 4.9,
+    "height": 9,
+    "bottom": 3.9
+   },
+   "#c-hora": {
+    "right": 5.2
+   }
+  },
+  "botoes": {
+   "#c-menu .it": {
+    "left": 4.9,
+    "height": 9,
+    "bottom": 3.9
+   }
+  },
+  "lista": {},
+  "de_proposito": [
+   {
+    "tipo": "quase alinhado",
+    "el": "#c-aba ×",
+    "motivo": "no Xbox o avatar fica 0,3em à direita da coluna do conteúdo (medido na tela real: 5,2em contra 4,9em)"
+   }
+  ]
+ }
+}

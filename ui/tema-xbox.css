@@ -1,0 +1,162 @@
+/* The Xbox look. Its home: the profile and its points at the top left, a few icons in the middle, the
+   time at the right; the game's picture filling the screen; a row of tiles low down, the chosen one big
+   with a green frame and its name inside. Its settings and Guide: dark grey, rounded corners, the chosen
+   row framed. Segoe, as the console. Only under html[data-tema=xbox]. */
+[data-tema=xbox] { --fonte: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; --xv: #3fb33f; --xv-esc: #107c10; --taca: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 3h10v2h4v3a5 5 0 0 1-4.6 5A6 6 0 0 1 13 16.9V19h3v2H8v-2h3v-2.1A6 6 0 0 1 7.6 13 5 5 0 0 1 3 8V5h4Zm0 4H5v1a3 3 0 0 0 2 2.8Zm10 0v3.8A3 3 0 0 0 19 8V7Z'/%3E%3C/svg%3E"); }
+/* Sizes measured on the console's own home, at 1080p: 1em is 20px there. */
+[data-tema=xbox] #console { --pg: 7.7em; --pg-at: 13em; --pg-gap: 1.2em; --pg-folga: 0em; font-family: var(--fonte); font-weight: 400; background: #0b0b0b; }
+[data-tema=xbox] #c-fio { display: none; }
+[data-tema=xbox] #c-cena img { animation: none; object-position: 62% 28%; }
+[data-tema=xbox] #c-sombra { background: linear-gradient(180deg, rgb(0 0 0 / .55), transparent 22%), linear-gradient(90deg, rgb(0 0 0 / .7), transparent 50%), linear-gradient(0deg, rgb(0 0 0 / .82), rgb(0 0 0 / .3) 40%, transparent 62%); }
+
+/* The top: the profile, a few icons, the time. */
+[data-tema=xbox] #c-topo { left: 5.2em; right: 5.2em; top: 3.9em; font-size: 1em; gap: 1em; }
+[data-tema=xbox] #c-aba { display: flex; align-items: center; gap: .65em; font-size: 1.2em; font-weight: 400; }
+[data-tema=xbox] #c-aba .av { display: grid; place-items: center; width: 2.7em; height: 2.7em; border-radius: 50%; font: 600 .78em/1 var(--fonte); font-style: normal; background: radial-gradient(circle at 32% 28%, #2a9a2a, #0b5e0b 75%); }
+[data-tema=xbox] #c-aba .gt { display: grid; line-height: 1.2; }
+[data-tema=xbox] #c-aba .gt b { font-size: .92em; font-weight: 600; }
+[data-tema=xbox] #c-aba .gt small { display: flex; align-items: center; gap: .3em; font-size: .8em; opacity: .88; }
+[data-tema=xbox] #c-aba .g { display: inline-grid; place-items: center; width: 1.25em; height: 1.25em; border-radius: 50%; border: .1em solid currentColor; font: 700 .72em/1 var(--fonte); font-style: normal; }
+[data-tema=xbox] #c-icones { position: absolute; left: 50%; translate: -50% 0; display: flex; align-items: center; gap: 1.8em; font-size: 1.2em; }
+[data-tema=xbox] #c-icones svg { width: 1.15em; height: 1.15em; fill: none; stroke: #fff; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+[data-tema=xbox] #c-icones .eu { display: none; }
+[data-tema=xbox] #c-topo time { margin-left: auto; font-size: 1.3em; font-weight: 400; }
+
+/* The row of tiles, low on the screen: the chosen one big, framed in green, its name inside. */
+[data-tema=xbox] #c-elenco { top: auto; bottom: 14.5em; height: 14em; overflow: visible; }
+[data-tema=xbox] #c-elenco .trilho { left: 4.9em; bottom: 0; align-items: flex-end; gap: var(--pg-gap); transition: transform .3s ease; }
+[data-tema=xbox] #console .pg { width: var(--pg); height: var(--pg); transform: none; border-radius: .3em; overflow: hidden; background: #1d1d1d; transition: width .2s ease, height .2s ease, box-shadow .2s; }
+[data-tema=xbox] #console .pg img { left: 0; width: 100%; height: 100%; transform: none; filter: none; object-position: 50% 28%; }
+[data-tema=xbox] #console .pg img.marca { display: none; }
+[data-tema=xbox] #console .pg span { transform: none; font: 600 .9em/1.15 var(--fonte); padding: 0 .5em; }
+[data-tema=xbox] #console .pg:has(> img:not(.marca)) > span { display: none; }
+[data-tema=xbox] #console .pg.at { width: var(--pg-at); height: var(--pg-at); box-shadow: 0 0 0 .2em var(--xv), 0 0 1.6em rgb(63 179 63 / .45); }
+[data-tema=xbox] #console .pg.at img { height: 100%; filter: none; }
+[data-tema=xbox] #console .pg.at::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(transparent 55%, rgb(0 0 0 / .8)); }
+[data-tema=xbox] #console .pg.at > span { display: block !important; position: absolute; z-index: 2; left: .75em; right: .75em; bottom: .6em; font: 400 1.1em/1.15 var(--fonte); text-align: left; padding: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+[data-tema=xbox] #console .pg.mais { background: #262626; }
+[data-tema=xbox] #console .pg.mais span { font: 300 2.6em/1 var(--fonte); }
+[data-tema=xbox] #console .pg.mais.at { background: #303030; color: #fff; }
+[data-tema=xbox] #console .pg.grupo { background: #141414; }
+[data-tema=xbox] #console .pg.grupo .colunas { gap: .12em; }
+[data-tema=xbox] #console .pg.grupo.at .colunas { bottom: 0; }
+[data-tema=xbox] #console .pg.grupo.at::after { display: none; }
+[data-tema=xbox] #console .pg.grupo .col img { left: 0; width: 100%; transform: none; filter: brightness(.8); }
+[data-tema=xbox] #console .pg.grupo .col b { transform: none; font: 600 .45em/1 var(--fonte); text-transform: none; }
+[data-tema=xbox] #console .pg.grupo.at .col b { font-size: .55em; border: 0; }
+
+/* The game, high at the left: its logo, a line, the buttons; "Jogar" in green. */
+[data-tema=xbox] #c-bloco { left: 4.9em; right: 4.9em; top: 7.6em; bottom: 3.9em; }
+[data-tema=xbox] #console #c-titulo { font: 600 3.3em/1.05 var(--fonte); text-transform: none; max-width: 10em; letter-spacing: 0; text-shadow: 0 2px 14px rgb(0 0 0 / .55); }
+[data-tema=xbox] #console #c-titulo.longo { font-size: 2.6em; max-width: 13em; }
+[data-tema=xbox] #console #c-titulo.logo { font-size: 1em; }
+[data-tema=xbox] #c-titulo img { width: calc(var(--lg) * .5); max-width: 15em; max-height: 6.4em; object-fit: contain; object-position: left top; }
+[data-tema=xbox] #c-dados { font-size: 1.1em; gap: 1.3em; margin: .8em 0 1.2em; text-shadow: 0 1px 8px rgb(0 0 0 / .7); }
+[data-tema=xbox] #c-dados b { font-weight: 600; font-size: 1em; }
+[data-tema=xbox] #c-menu { position: absolute; left: 0; bottom: 0; display: flex; gap: 1em; }
+[data-tema=xbox] #c-menu .lasca, [data-tema=xbox] #c-modos .lasca { display: none; }
+[data-tema=xbox] #console #c-menu .it { position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; box-sizing: border-box; width: 12.4em; height: 8.33em; padding: .9em 1em; font: 400 1.08em/1.15 var(--fonte); text-transform: none; text-shadow: none; white-space: nowrap; border-radius: .22em; background: rgb(30 30 30 / .78); backdrop-filter: blur(18px); transition: background .12s, box-shadow .12s; }
+[data-tema=xbox] #console #c-menu .it:first-of-type { background: var(--xv-esc); }
+[data-tema=xbox] #console #c-menu .it small { position: absolute; top: 1em; right: 1em; margin: 0; font-size: .85em; font-weight: 400; opacity: .8; }
+[data-tema=xbox] #console #c-menu .it::before { content: ""; position: absolute; left: 1em; top: .95em; width: 2em; height: 2em; background: #fff; -webkit-mask: var(--ic) center / contain no-repeat; mask: var(--ic) center / contain no-repeat; }
+[data-tema=xbox] #console #c-menu .it:is([data-k=Jogar], [data-k=Abrir]) { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 5v14l11-7Z'/%3E%3C/svg%3E"); }
+[data-tema=xbox] #console #c-menu .it[data-k=Versão] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3 3 8l9 5 9-5ZM3 12.5l9 5 9-5M3 17l9 5 9-5'/%3E%3C/svg%3E"); }
+[data-tema=xbox] #console #c-menu .it[data-k=Configurações] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 8.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7ZM12 2l1.6 2.6 3-.6.6 3 2.6 1.6-1.2 2.8 1.2 2.8-2.6 1.6-.6 3-3-.6L12 22l-1.6-2.6-3 .6-.6-3-2.6-1.6 1.2-2.8L4.2 9.8l2.6-1.6.6-3 3 .6Z'/%3E%3C/svg%3E"); }
+[data-tema=xbox] #console #c-menu .it[data-k=Conquistas] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 3h10v4a5 5 0 0 1-10 0ZM7 5H4v1a3 3 0 0 0 3 3M17 5h3v1a3 3 0 0 1-3 3M12 12v5M8 21h8M9 17h6'/%3E%3C/svg%3E"); }
+[data-tema=xbox] #console #c-menu .it[data-k=Fotos] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 5h18v14H3ZM3 16l5-5 4 4 3-3 6 6M15.5 8.5h.01'/%3E%3C/svg%3E"); }
+[data-tema=xbox] #console #c-menu .it[data-k=Mais] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h.01M12 12h.01M19 12h.01'/%3E%3C/svg%3E"); }
+/* Any other card: an arrow; the two of the empty tile: a plus and a magnifier. */
+[data-tema=xbox] #c-menu .it { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E"); }
+[data-tema=xbox] #console #c-menu .it[data-k='Escolher um programa'] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E"); }
+[data-tema=xbox] #console #c-menu .it[data-k='Procurar jogos instalados'] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.5 3a7.5 7.5 0 1 1 0 15 7.5 7.5 0 0 1 0-15ZM16 16l5 5'/%3E%3C/svg%3E"); }
+[data-tema=xbox] #console #c-menu .it.at { color: #fff; padding-left: 1em; background: rgb(60 60 60 / .88); box-shadow: 0 0 0 .2em var(--xv), 0 0 1.4em rgb(63 179 63 / .4); }
+/* On the cards, the chosen game keeps its size but lets go of its frame. */
+[data-tema=xbox] #console[data-zona=menu] .pg.at { box-shadow: none; }
+[data-tema=xbox] #console #c-menu .it:first-of-type.at { background: #148414; }
+
+/* Cards at the right: points, hours, version. */
+[data-tema=xbox] #c-cartoes { display: none; }
+[data-tema=xbox] #console[data-tela=lista] #c-cartoes, [data-tema=xbox] #console[data-tela=fotos] #c-cartoes { opacity: 0; transform: translateX(3em); }
+[data-tema=xbox] .cartao { display: grid; gap: .3em; padding: .9em 1.1em; border-radius: .3em; background: rgb(28 28 28 / .84); backdrop-filter: blur(18px); font-size: 1em; }
+[data-tema=xbox] .cartao small { font-size: .85em; opacity: .72; }
+[data-tema=xbox] .cartao b { font-size: 1.35em; font-weight: 600; }
+[data-tema=xbox] .cartao .barra { height: .28em; margin: .2em 0; border-radius: 1em; background: rgb(255 255 255 / .16); overflow: hidden; }
+[data-tema=xbox] .cartao .barra i { display: block; height: 100%; background: var(--xv); }
+
+/* The buttons at the foot: Xbox's round ones, each letter in its colour. */
+[data-tema=xbox] #c-pe { display: none; }
+[data-tema=xbox] #c-pe span { font: 400 .95em/1 var(--fonte); text-transform: none; letter-spacing: 0; text-shadow: 0 1px 8px rgb(0 0 0 / .8); }
+[data-tema=xbox] #console kbd { clip-path: none; box-sizing: border-box; width: 1.65em; min-width: 0; height: 1.65em; padding: 0; border-radius: 50%; background: #1b1b1b; border: .07em solid rgb(255 255 255 / .3); color: #fff; font: 700 .8em/1 var(--fonte); }
+[data-tema=xbox] #console kbd.a, [data-tema=xbox] #console kbd.b-a { background: #1b1b1b; color: #73dd43; }
+[data-tema=xbox] #console kbd.b-b { color: #ff5c4d; } [data-tema=xbox] #console kbd.b-x { color: #45a1ff; } [data-tema=xbox] #console kbd.b-y { color: #ffd23f; }
+[data-tema=xbox] #console kbd svg { height: .85em; }
+
+/* Lists: settings in dark grey, rows that light up framed in white. */
+[data-tema=xbox] #c-fundo { background: radial-gradient(ellipse 60% 55% at 0% 105%, rgb(16 124 16 / .2), transparent 62%), linear-gradient(135deg, #1c1c1c, #0d0d0d 60%, #070707); }
+[data-tema=xbox] #c-fundo > :is(.padrao, .sobe, i, .caixa-marca) { display: none; }
+[data-tema=xbox] #c-lista { left: 4em; right: 4em; width: auto; padding-top: 4em; }
+[data-tema=xbox] #c-lista h2 { font: 600 2.2em/1.1 var(--fonte); text-transform: none; margin-bottom: 1em !important; }
+[data-tema=xbox] #c-lista .corpo { margin-left: 0; padding: .3em .5em; max-height: 32em; }
+[data-tema=xbox] #c-lista .lasca { display: none; }
+[data-tema=xbox] #console .ln { width: 31em; font: 400 1.25em/2.35 var(--fonte); text-transform: none; padding: 0 1em; border-bottom: .28em solid transparent; background: rgb(255 255 255 / .05) padding-box; border-radius: .25em; transition: background .12s, box-shadow .12s; }
+[data-tema=xbox] #console .ln.at { color: #fff; padding-left: 1em; background-color: rgb(255 255 255 / .14); box-shadow: inset 0 0 0 .12em #fff; }
+[data-tema=xbox] #console .ln em { font-weight: 400; opacity: .72; }
+[data-tema=xbox] #console .ln.at em { opacity: 1; }
+[data-tema=xbox] #console .ln.com-d { line-height: 1.3; padding-top: .5em; padding-bottom: .55em; }
+[data-tema=xbox] #console .ln small.d { font-size: .76em; opacity: .7; }
+[data-tema=xbox] #c-lista .sobre { position: absolute; left: 36.5em; top: 6.6em; width: 20em; margin: 0; font: 400 1.15em/1.45 var(--fonte); opacity: .9; }
+[data-tema=xbox] #c-lista .medida { height: .3em; clip-path: none; border-radius: 1em; background: rgb(255 255 255 / .18); }
+[data-tema=xbox] #c-lista .medida i { background: var(--xv); border-radius: inherit; }
+[data-tema=xbox] #c-lista .painel span { border-left-color: var(--xv); }
+[data-tema=xbox] #c-lista .painel small { text-transform: none; letter-spacing: 0; }
+[data-tema=xbox] #c-lista .grafico i { background: var(--xv); transform: none; border-radius: .15em .15em 0 0; }
+/* Achievements: a cup before each, white once unlocked; the points in green. */
+[data-tema=xbox] #console .ln.xc > span { position: relative; padding-left: 2em; }
+[data-tema=xbox] #console .ln.xc > span::before { content: ""; position: absolute; left: 0; top: 50%; translate: 0 -50%; width: 1.3em; height: 1.3em; background: #fff; opacity: .28; -webkit-mask: var(--taca) center / contain no-repeat; mask: var(--taca) center / contain no-repeat; }
+[data-tema=xbox] #console .ln.xc.feita > span::before { opacity: 1; background: var(--xv); }
+[data-tema=xbox] #console .ln.xc.feita em { color: var(--xv); opacity: 1; font-weight: 600; }
+
+/* The opening: rounded squares to choose how to play, over a green glow. */
+[data-tema=xbox] #console[data-tela=titulo] #c-cena { filter: blur(34px) brightness(.28); transform: scale(1.15); }
+[data-tema=xbox] #console[data-tela=titulo] #c-sombra { background: radial-gradient(ellipse 80% 60% at 50% 118%, rgb(16 124 16 / .6), transparent 62%), rgb(0 0 0 / .5); }
+[data-tema=xbox] #c-abre { left: 0; right: 0; top: 0; bottom: 0; display: grid; align-content: center; justify-items: center; gap: 3.2em; }
+[data-tema=xbox] #c-abre h1 { display: none; }
+[data-tema=xbox] #c-abre .ola { display: grid; justify-items: center; gap: .6em; text-align: center; }
+[data-tema=xbox] #c-abre .ola b { font: 600 2.6em/1.1 var(--fonte); }
+[data-tema=xbox] #c-abre .ola span { font: 400 1.35em/1 var(--fonte); opacity: .8; }
+[data-tema=xbox] #c-modos { display: flex; align-items: flex-start; gap: 2.2em; }
+[data-tema=xbox] #console .perfil { display: grid; justify-items: center; gap: .45em; width: 10em; text-align: center; color: #fff; background: none; border: 0; padding: 0; }
+[data-tema=xbox] .perfil .av { display: grid; place-items: center; width: 8em; height: 8em; border-radius: .35em; overflow: hidden; background: linear-gradient(145deg, #2c2c2c, #161616); transition: transform .2s ease, box-shadow .2s ease; }
+[data-tema=xbox] .perfil .av img { width: 100%; height: 100%; object-fit: cover; }
+[data-tema=xbox] .perfil .av svg { width: 3.3em; height: 3.3em; fill: none; stroke: #fff; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+[data-tema=xbox] .perfil b { margin-top: .6em; font: 600 1.3em/1.1 var(--fonte); }
+[data-tema=xbox] .perfil small { font: 400 .95em/1.2 var(--fonte); opacity: .7; }
+[data-tema=xbox] .perfil.at .av { transform: scale(1.1); box-shadow: 0 0 0 .2em var(--xv), 0 0 2.2em rgb(63 179 63 / .45); }
+
+/* A game opening: dark, its logo, three dots going by. */
+[data-tema=xbox] #console .lamina { display: none; }
+[data-tema=xbox] #c-abrindo { background: #0b0b0b; }
+[data-tema=xbox] #console.fechado #c-abrindo { transition: opacity .35s; }
+[data-tema=xbox] #c-abrindo b { font: 600 3.6em/1.1 var(--fonte); text-transform: none; }
+[data-tema=xbox] #c-abrindo img { width: calc(var(--lg) * .8); }
+[data-tema=xbox] #c-abrindo i { position: relative; width: 4.8em; height: .55em; margin-top: 3em; transform: none; overflow: hidden; background: none; }
+[data-tema=xbox] #c-abrindo i::before { width: .55em; height: .55em; border-radius: 50%; background: #fff; box-shadow: 1.1em 0 0 rgb(255 255 255 / .7), 2.2em 0 0 rgb(255 255 255 / .4); animation: xb-pontos 1.3s ease-in-out infinite; }
+@keyframes xb-pontos { from { translate: -2.4em 0; } to { translate: 4.8em 0; } }
+[data-tema=xbox] #c-abrindo p { max-width: 46em; text-align: center; font: 400 1.25em/1.4 var(--fonte); opacity: .8; }
+[data-tema=xbox] #c-conta { font: 600 1.4em/1 var(--fonte); }
+
+/* QG's own notices, as Xbox's: a dark pill at the foot, in the middle. */
+[data-tema=xbox] body:not(.pc) #aviso { inset: auto auto 6vh 50%; transform: translateX(-50%); max-width: 60vw; padding: 1.3vh 3vh; border-radius: 5vh; background: #1e1e1e; color: #fff; border: 1px solid rgb(255 255 255 / .12); font: 400 max(14px, 1.7vh)/1.3 var(--fonte); box-shadow: 0 .8vh 3vh rgb(0 0 0 / .55); }
+
+@media (prefers-reduced-motion: reduce) { [data-tema=xbox] #c-abrindo i::before { animation: none; } }
+
+/* The apps' tile: their four logos whole, two by two, as the console shows a folder. */
+[data-tema=xbox] #console .pg.grupo .colunas { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: .12em; }
+[data-tema=xbox] #console .pg.grupo .col { background: #000; }
+[data-tema=xbox] #console .pg.grupo .col img { object-fit: contain; filter: none; }
+[data-tema=xbox] #console .pg.grupo .col::after, [data-tema=xbox] #console .pg.grupo .col b { display: none; }
+/* The list's box as wide as its rows, so the words at its right stand beside it. */
+[data-tema=xbox] #c-lista .corpo { width: fit-content; }
+/* The "+" tile keeps its sign in its middle, chosen or not: it is no name. */
+[data-tema=xbox] #console .pg.mais.at > span { position: static; inset: auto; font: 300 2.6em/1 var(--fonte); text-align: center; text-shadow: none; }
+[data-tema=xbox] #console .pg.mais::after { display: none; }

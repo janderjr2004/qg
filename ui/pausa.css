@@ -1,0 +1,122 @@
+/* The quick menu: a panel at the left, over the game, which shows blurred and dimmed at the right. */
+@font-face { font-family: Jogo; src: url(fontes/BarlowCondensed-Medium.ttf); font-weight: 500; }
+@font-face { font-family: Jogo; src: url(fontes/BarlowCondensed-Bold.ttf); font-weight: 700; }
+@font-face { font-family: Titulo; src: url(fontes/BarlowCondensed-ExtraBoldItalic.ttf); }
+:root { --ac: #d77bff; --sa: #0a0610; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: transparent; overflow: hidden; cursor: none; }
+/* Behind: the game as it was when the menu opened, blurred and dimmed, still. Dark, when Windows gave no picture. */
+#fundo { position: fixed; inset: -3em; background: rgb(8 5 12 / .82) center / cover no-repeat; animation: some .3s ease-out; }
+#fundo.foto { filter: blur(1.4em) brightness(.62) saturate(1.15); }
+@keyframes some { from { opacity: 0; } }
+body { color: #fff; font: 500 max(10px, min(1.85vh, 1.06vw))/1.2 Jogo, sans-serif; }
+#p { position: fixed; left: 0; top: 0; bottom: 0; width: 30em; display: flex; flex-direction: column; background: linear-gradient(180deg, rgb(16 9 24 / .94), rgb(10 6 16 / .96)); border-right: .18em solid var(--ac); box-shadow: 1em 0 4em rgb(0 0 0 / .45); animation: entra .26s cubic-bezier(.15, .9, .2, 1); }
+@keyframes entra { from { transform: translateX(-100%); } }
+header { display: flex; align-items: center; gap: .45em; padding: 2.2em 1.8em 1.2em; }
+.marca { width: 2.6em; height: 2.6em; fill: var(--ac); flex: none; }
+h1 { font: normal 2.5em/1 Titulo, sans-serif; text-transform: uppercase; }
+#lista { list-style: none; padding: 0 1.1em; }
+#lista li { position: relative; display: flex; align-items: center; gap: .75em; height: 2.55em; padding: 0 .8em; font-size: 1.32em; font-weight: 700; white-space: nowrap; }
+#lista li > svg { width: 1.25em; height: 1.25em; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: .9; }
+#lista li .nome { overflow: hidden; text-overflow: ellipsis; }
+#lista li .v { margin-left: auto; font-weight: 500; font-size: .88em; opacity: .72; overflow: hidden; text-overflow: ellipsis; max-width: 55%; }
+#lista li.linha { height: auto; padding: .55em 0 .5em; margin: 0 .8em; border-top: .08em solid rgb(255 255 255 / .1); }
+#lista li.at { background: var(--ac); color: var(--sa); clip-path: polygon(0 0, 100% 0, calc(100% - .45em) 100%, 0 100%); }
+#lista li.at .v { opacity: 1; }
+#lista li.at.gira .v::before { content: '◂  '; } #lista li.at.gira .v::after { content: '  ▸'; }
+#lista li.perigo.at { background: #ff6b6b; }
+#lista li.musica { height: 3.6em; }
+#lista li.musica .nome { display: grid; line-height: 1.1; }
+#lista li.musica small { font-size: .7em; font-weight: 500; opacity: .75; overflow: hidden; text-overflow: ellipsis; }
+#painel { margin: auto 1.9em 0; padding: 1em 0 .6em; display: grid; grid-template-columns: repeat(3, 1fr); gap: .7em .8em; border-top: .08em solid rgb(255 255 255 / .1); }
+#painel div em { display: block; font-style: normal; font-size: .78em; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ac); }
+#painel div b { font-size: 1.35em; font-variant-numeric: tabular-nums; }
+#painel div.quente b { color: #ff7b7b; }
+footer { display: flex; align-items: center; justify-content: space-between; gap: 1em; padding: .9em 1.8em 1.3em; background: rgb(0 0 0 / .25); }
+#hora { font-weight: 700; font-size: 1.3em; font-variant-numeric: tabular-nums; }
+#pe { display: flex; gap: 1.1em; margin-left: auto; }
+/* The controller and its battery, drawn: four bars, red when low, a question mark when the controller does not tell it. */
+#ctrl { display: inline-flex; align-items: center; gap: .45em; }
+#ctrl[hidden] { display: none; }
+#ctrl .pad { width: 1.9em; height: 1.4em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+#ctrl .bat { width: 2.3em; height: 1.15em; }
+#ctrl .bat .casca { fill: none; stroke: currentColor; stroke-width: 1.6; }
+#ctrl .bat .ponta { fill: currentColor; }
+#ctrl .bat .barra { fill: currentColor; opacity: .18; }
+#ctrl .bat .barra.cheia { opacity: 1; }
+#ctrl.baixa .bat { color: #ff6b6b; }
+#ctrl .bat text { fill: currentColor; font: 700 9px Jogo, sans-serif; }
+#pe span { display: inline-flex; gap: .4em; align-items: center; font-weight: 700; font-size: .95em; text-transform: uppercase; letter-spacing: .05em; }
+kbd { display: inline-flex; align-items: center; justify-content: center; height: 1.45em; min-width: 1.85em; padding: 0 .42em; background: rgb(255 255 255 / .14); color: #fff; font: normal 1.12em/1 Titulo, sans-serif; clip-path: polygon(.32em 0, 100% 0, calc(100% - .32em) 100%, 0 100%); }
+kbd.a { background: var(--ac); color: var(--sa); }
+kbd svg { height: .95em; width: auto; fill: currentColor; }
+kbd svg .apagado { opacity: .32; }
+#painel:empty { border: 0; padding: 0; }
+
+/* Only in the consoles' looks. */
+.abas { display: none; }
+
+/* PlayStation 5: the Control Center. The game stays in sight; at the foot a row of round icons, the
+   chosen one ringed in white with its name over it; above them, cards with the PC's numbers. */
+[data-tema=ps5] { --fonte: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; }
+[data-tema=ps5] body { font-family: var(--fonte); font-weight: 400; }
+[data-tema=ps5] #fundo { background-color: rgb(0 0 0 / .3); }
+[data-tema=ps5] #fundo.foto { filter: brightness(.8); }
+[data-tema=ps5] #p { left: 0; right: 0; top: auto; bottom: 0; width: auto; height: 18em; display: block; background: linear-gradient(transparent, rgb(0 0 0 / .78) 40%, rgb(0 0 0 / .93)); border: 0; box-shadow: none; animation: ps-sobe .3s ease-out; }
+@keyframes ps-sobe { from { transform: translateY(35%); opacity: 0; } }
+[data-tema=ps5] header { display: none; }
+[data-tema=ps5] #lista { position: absolute; left: 0; right: 0; bottom: 2.8em; display: flex; justify-content: center; align-items: center; gap: 1.1em; padding: 0; }
+[data-tema=ps5] #lista li { position: relative; width: 3.3em; height: 3.3em; padding: 0; gap: 0; justify-content: center; border-radius: 50%; font-size: 1.2em; font-weight: 400; clip-path: none; background: none; color: #fff; }
+[data-tema=ps5] #lista li > svg { width: 1.35em; height: 1.35em; stroke-width: 1.7; }
+[data-tema=ps5] #lista li .nome, [data-tema=ps5] #lista li .v { display: none; }
+[data-tema=ps5] #lista li.at { background: rgb(255 255 255 / .06); color: #fff; box-shadow: inset 0 0 0 .12em #fff, 0 0 1em rgb(255 255 255 / .2); }
+[data-tema=ps5] #lista li.at .nome { display: grid; justify-items: center; position: absolute; bottom: calc(100% + .55em); left: 50%; translate: -50% 0; white-space: nowrap; font-size: .95em; text-align: center; }
+[data-tema=ps5] #lista li.at .v { display: block; position: absolute; top: calc(100% + .45em); left: 50%; translate: -50% 0; max-width: none; margin: 0; white-space: nowrap; font-size: .8em; font-weight: 400; opacity: .8; }
+[data-tema=ps5] #lista li.at.gira .v::before { content: '▾  '; } [data-tema=ps5] #lista li.at.gira .v::after { content: '  ▴'; }
+[data-tema=ps5] #lista li.linha { width: .08em; height: 1.8em; margin: 0 .35em; padding: 0; border: 0; border-radius: 0; background: rgb(255 255 255 / .25); }
+[data-tema=ps5] #lista li.musica { height: 3.3em; }
+[data-tema=ps5] #lista li.musica small { font-size: .78em; }
+[data-tema=ps5] #lista li.perigo.at { background: rgb(255 80 80 / .12); box-shadow: inset 0 0 0 .12em #ff7b7b; }
+[data-tema=ps5] #painel { position: absolute; left: 50%; translate: -50% 0; bottom: 9.6em; margin: 0; padding: 0; border: 0; display: flex; gap: .7em; }
+[data-tema=ps5] #painel div { min-width: 7.2em; padding: .75em 1em; border-radius: .5em; background: rgb(40 42 54 / .9); }
+[data-tema=ps5] #painel div em { color: rgb(255 255 255 / .65); font-weight: 400; letter-spacing: 0; text-transform: none; }
+[data-tema=ps5] #painel div b { font-size: 1.55em; font-weight: 400; }
+[data-tema=ps5] footer { position: fixed; top: 2em; right: 3.2em; padding: 0; background: none; }
+[data-tema=ps5] #hora { font-size: 1.45em; font-weight: 400; }
+[data-tema=ps5] #pe { position: fixed; right: 3.2em; bottom: .9em; }
+[data-tema=ps5] #pe span { font-weight: 400; text-transform: none; letter-spacing: 0; }
+[data-tema=ps5] kbd { clip-path: none; box-sizing: border-box; width: 1.7em; min-width: 0; height: 1.7em; padding: 0; border-radius: 50%; background: none; border: .09em solid rgb(255 255 255 / .85); font: 600 .8em/1 var(--fonte); }
+[data-tema=ps5] kbd.a, [data-tema=ps5] kbd.forma { background: none; color: #fff; }
+[data-tema=ps5] kbd svg { height: .85em; }
+
+/* Xbox: the Guide. A rounded dark grey panel floating at the left, tabs as icons on its top, the chosen
+   row framed in green; the time large in the top right corner. */
+[data-tema=xbox] { --fonte: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; --xv: #3fb33f; }
+[data-tema=xbox] body { font-family: var(--fonte); font-weight: 400; }
+[data-tema=xbox] #fundo.foto { filter: blur(.5em) brightness(.55); }
+[data-tema=xbox] #p { left: 2.6em; top: 2.6em; bottom: 2.6em; width: 27em; border-radius: .55em; overflow: hidden; background: rgb(34 34 34 / .97); border: 0; box-shadow: 0 1em 3em rgb(0 0 0 / .6); animation: xb-entra .22s ease-out; }
+@keyframes xb-entra { from { transform: translateX(-1.5em); opacity: 0; } }
+[data-tema=xbox] header { flex-direction: column; align-items: stretch; gap: 0; padding: 1.2em 1.7em .3em; }
+[data-tema=xbox] .abas { display: flex; gap: 1.6em; padding-bottom: .6em; border-bottom: .08em solid rgb(255 255 255 / .1); }
+[data-tema=xbox] .abas svg { width: 1.45em; height: 1.45em; padding-bottom: .35em; fill: none; stroke: #fff; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; opacity: .7; }
+[data-tema=xbox] .abas svg:first-child { opacity: 1; border-bottom: .16em solid var(--xv); }
+[data-tema=xbox] header .marca { display: none; }
+[data-tema=xbox] h1 { margin-top: .75em; font: 600 1.45em/1.1 var(--fonte); text-transform: none; }
+[data-tema=xbox] #lista { padding: .3em .8em; }
+[data-tema=xbox] #lista li { height: 2.4em; font-size: 1.12em; font-weight: 400; border-radius: .25em; }
+[data-tema=xbox] #lista li.at { clip-path: none; background: rgb(255 255 255 / .1); color: #fff; box-shadow: inset 0 0 0 .13em var(--xv); }
+[data-tema=xbox] #lista li.perigo.at { background: rgb(255 80 80 / .16); box-shadow: inset 0 0 0 .13em #ff6b6b; }
+[data-tema=xbox] #lista li.musica { height: 3.3em; }
+[data-tema=xbox] #painel div em { color: var(--xv); font-weight: 600; letter-spacing: .02em; text-transform: none; }
+[data-tema=xbox] #painel div b { font-weight: 600; }
+[data-tema=xbox] footer { background: rgb(0 0 0 / .22); }
+[data-tema=xbox] #hora { position: fixed; top: .9em; right: 1.6em; font: 600 2.6em/1 var(--fonte); text-shadow: 0 2px 10px rgb(0 0 0 / .6); }
+[data-tema=xbox] #pe span { font-weight: 400; text-transform: none; letter-spacing: 0; }
+[data-tema=xbox] kbd { clip-path: none; box-sizing: border-box; width: 1.65em; min-width: 0; height: 1.65em; padding: 0; border-radius: 50%; background: #1b1b1b; border: .07em solid rgb(255 255 255 / .3); font: 700 .8em/1 var(--fonte); }
+[data-tema=xbox] kbd.a { background: #1b1b1b; color: #73dd43; }
+[data-tema=xbox] kbd.b { background: #1b1b1b; color: #ff5a5a; }
+[data-tema=xbox] kbd svg { height: .85em; }
+[data-tema=xbox] #lista li.linha { height: auto; }
+/* One left edge for the whole guide: the list's icons, 1.7em in from the panel (title, tabs, numbers, footer). */
+[data-tema=xbox] #painel { margin: auto 1.7em 0; }
+[data-tema=xbox] footer { padding-left: 1.7em; padding-right: 1.7em; }

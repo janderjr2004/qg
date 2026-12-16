@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>QG</title>
+<style>
+/* A line over the game: no window, no focus, gone in a few seconds. */
+@font-face { font-family: Titulo; src: url(fontes/BarlowCondensed-ExtraBoldItalic.ttf); }
+html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; }
+body { display: flex; justify-content: flex-end; align-items: flex-start; }
+div { display: flex; align-items: center; gap: 14px; margin: 8px 18px 0 0; padding: 10px 40px 10px 22px; background: #0a0610; color: #fff; font: 34px/1 Titulo, sans-serif; text-transform: uppercase; clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%); animation: entra .35s cubic-bezier(.15, .9, .2, 1), sai .4s ease-in 4.6s forwards; }
+svg { width: 40px; height: 40px; flex: none; fill: #d77bff; }
+/* An achievement: a small line over the name, and a cup in place of the mark. */
+div.dupla { padding: 12px 44px 14px 22px; }
+span small { display: block; margin-bottom: 6px; color: #d77bff; font-size: 20px; letter-spacing: .04em; }
+.taca { display: none; }
+.dupla .taca { display: block; }
+.dupla .marca { display: none; }
+/* PlayStation 5: a dark rounded card coming down in the top right corner; for a trophy, the cup in its metal. */
+[data-tema=ps5] div { margin: 10px 14px 0 0; padding: 14px 30px 14px 16px; gap: 16px; clip-path: none; border-radius: 14px; background: rgb(34 36 46 / .97); font: 400 22px/1.25 "Segoe UI Variable Display", "Segoe UI", sans-serif; text-transform: none; box-shadow: 0 8px 24px rgb(0 0 0 / .45); animation: ps-entra .35s ease-out, ps-sai .35s ease-in 4.6s forwards; }
+[data-tema=ps5] div.dupla { padding: 14px 32px 16px 16px; }
+[data-tema=ps5] .dupla span { font-weight: 600; }
+[data-tema=ps5] span small { margin-bottom: 4px; color: rgb(255 255 255 / .7); font: 400 16px/1.2 "Segoe UI Variable Display", "Segoe UI", sans-serif; letter-spacing: 0; }
+[data-tema=ps5] svg { width: 52px; height: 52px; padding: 9px; box-sizing: border-box; border-radius: 12px; background: rgb(255 255 255 / .08); fill: #fff; }
+[data-tema=ps5] .dupla .taca { fill: var(--metal, #fff); }
+[data-grau=bronze] { --metal: #cf8d5c; } [data-grau=prata] { --metal: #cdd5de; } [data-grau=ouro] { --metal: #eac35a; } [data-grau=platina] { --metal: #a7cbf2; }
+@keyframes ps-entra { from { transform: translateY(-120%); opacity: 0; } }
+@keyframes ps-sai { to { transform: translateY(-30%); opacity: 0; } }
+/* Xbox: the pill at the foot, in the middle. The green circle comes first, then the pill opens out of it. */
+[data-tema=xbox] body { justify-content: center; align-items: flex-end; }
+[data-tema=xbox] div { margin: 0 0 10px; padding: 10px 36px 10px 10px; gap: 16px; clip-path: none; border-radius: 60px; background: #1b1b1b; border: 1px solid rgb(255 255 255 / .12); font: 600 24px/1.2 "Segoe UI Variable Display", "Segoe UI", sans-serif; text-transform: none; box-shadow: 0 8px 28px rgb(0 0 0 / .55); animation: xb-abre .6s cubic-bezier(.2, .8, .2, 1), xb-fecha .4s ease-in 4.6s forwards; }
+[data-tema=xbox] span small { margin-bottom: 3px; color: rgb(255 255 255 / .75); font: 400 17px/1.2 "Segoe UI Variable Display", "Segoe UI", sans-serif; letter-spacing: 0; }
+[data-tema=xbox] svg { width: 70px; height: 70px; padding: 16px; box-sizing: border-box; border-radius: 50%; background: #107c10; fill: #fff; }
+@keyframes xb-abre { 0%, 35% { clip-path: circle(36px at 46px 50%); } 100% { clip-path: circle(150% at 46px 50%); } }
+@keyframes xb-fecha { to { transform: translateY(25%); opacity: 0; } }
+@keyframes entra { from { transform: translateX(110%); } }
+@keyframes sai { to { transform: translateX(110%); } }
+</style>
+</head>
+<body>
+<div><svg class="taca" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v2h4v3a5 5 0 0 1-4.6 5A6 6 0 0 1 13 16.9V19h3v2H8v-2h3v-2.1A6 6 0 0 1 7.6 13 5 5 0 0 1 3 8V5h4Zm0 4H5v1a3 3 0 0 0 2 2.8Zm10 0v3.8A3 3 0 0 0 19 8V7Z"/></svg><svg class="marca" viewBox="0 0 100 100" aria-hidden="true"><g transform="skewX(-12) translate(12 0)"><path d="M14 36 L50 12 L86 36 L86 48 L50 24 L14 48 Z"/><path d="M14 56 L50 32 L86 56 L86 68 L50 44 L14 68 Z" opacity=".6"/><path d="M14 76 L50 52 L86 76 L86 88 L50 64 L14 88 Z" opacity=".3"/></g></svg><span id="t"></span></div>
+<script src="aviso.js"></script>
+</body>
+</html>
