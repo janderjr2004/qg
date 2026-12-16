@@ -41,7 +41,7 @@ App:
 - [x] Sincroniza horas e conquistas ao abrir, ao fechar um jogo e a cada conquista nova.
 - [x] Funciona sem internet: tudo local continua; sincroniza quando voltar.
 
-Pendente fora do código: servidor de e-mail (SMTP, ex.: Resend) para voltar a confirmação de e-mail e o "esqueci a senha" funcionar para qualquer pessoa. Hoje a confirmação está desligada no painel.
+Decisão (2026-12-16): o QG não manda e-mails. A confirmação de conta fica desligada no Supabase e não existe "esqueci a senha"; quem está logado troca a senha em "Sua conta".
 
 ## Etapa 2 — Amigos
 
@@ -63,7 +63,6 @@ Pendente fora do código: servidor de e-mail (SMTP, ex.: Resend) para voltar a c
 
 ## Depois
 
-- Servidor de e-mail (Resend) para voltar a confirmação de e-mail e o "esqueci a senha".
 - Teclado na tela para escrever mensagens com o controle.
 - Conversas em grupo.
 

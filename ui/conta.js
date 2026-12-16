@@ -16,6 +16,7 @@ function erroConta(e) {
   if (/Invalid login credentials/i.test(m)) return 'E-mail ou senha errados.'
   if (/Email not confirmed/i.test(m)) return 'Falta confirmar o e-mail: abra o link que chegou na sua caixa de entrada.'
   if (/User already registered/i.test(m)) return 'Já existe uma conta com esse e-mail. Use "Entrar".'
+  if (/same_password|should be different/i.test(m)) return 'A senha nova precisa ser diferente da atual.'
   if (/Password should be at least|weak_password/i.test(m)) return 'A senha precisa de pelo menos 6 caracteres.'
   if (/not authorized/i.test(m)) return 'O servidor de e-mail do QG ainda não manda para esse endereço. Tente mais tarde.'
   if (/rate limit|too many/i.test(m)) return 'Muitas tentativas. Espere alguns minutos e tente de novo.'
@@ -108,22 +109,17 @@ function contaJanela(modo = 'entrar', msg = '') {
   const entrar = vai(async () => { await contaEntrar(email.i.value.trim(), senha.i.value); $('#janela').close(); avisar(`Olá, ${eu.perfil?.nome ?? ''}!`) })
   const criar = vai(async () => {
     const r = await contaCriar(email.i.value.trim(), senha.i.value, nome.i.value.trim())
-    if (r === 'confirmar') return contaJanela('entrar', 'Conta criada. Abra o link que chegou no seu e-mail e depois entre aqui.')
+    if (r === 'confirmar') return contaJanela('entrar', 'Conta criada. Entre com o seu e-mail e a senha.')
     $('#janela').close(); avisar(`Conta criada. Bem-vindo, ${eu.perfil?.nome ?? ''}!`)
-  })
-  const esqueci = vai(async () => {
-    if (!email.i.value.trim()) throw new Error('Escreva o seu e-mail primeiro.')
-    const { error } = await sb.auth.resetPasswordForEmail(email.i.value.trim())
-    if (error) throw error
-    erro.textContent = 'Mandamos um e-mail para trocar a senha.'
   })
   const d = janela(
     h('h2', {}, modo === 'criar' ? 'Criar conta' : 'Entrar na sua conta'),
     h('p', { class: 'nota' }, modo === 'criar' ? 'Com a conta, seu perfil mostra suas horas e conquistas. Depois vêm amigos e chat.' : 'Entre para mostrar suas horas e conquistas no seu perfil.'),
-    modo === 'criar' && nome.l, email.l, senha.l, erro,
+    modo === 'criar' && nome.l, email.l, senha.l,
+    modo === 'criar' && h('p', { class: 'nota' }, 'O QG não manda e-mails nem recupera senha: guarde a sua. Dá para trocá-la depois, em "Sua conta".'),
+    erro,
     h('footer', {},
       h('button', { class: 'ligacao esq', type: 'button', onclick: () => contaJanela(modo === 'criar' ? 'entrar' : 'criar') }, modo === 'criar' ? 'Já tenho conta' : 'Criar conta'),
-      modo !== 'criar' && h('button', { class: 'ligacao', type: 'button', onclick: esqueci }, 'Esqueci a senha'),
       h('button', { class: 'ligacao', type: 'button', onclick: () => d.close() }, 'Cancelar'),
       h('button', { class: 'jogar', type: 'button', onclick: modo === 'criar' ? criar : entrar }, modo === 'criar' ? 'Criar conta' : 'Entrar')))
   d.onkeydown = e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); (modo === 'criar' ? criar : entrar)() } }
@@ -163,6 +159,27 @@ function contaPerfilJanela(msg = '') {
     eu.perfil = data
     contaPerfilJanela('Foto trocada.'); contaMudou()
   })
+  const trocarSenha = () => {
+    const atual = senhaCampo('Senha atual'), nova = senhaCampo('Senha nova'), outra = senhaCampo('Senha nova, de novo')
+    nova.i.autocomplete = outra.i.autocomplete = 'new-password'
+    const e2 = h('p', { class: 'nota conta-erro', role: 'alert' })
+    const salvarSenha = async () => {
+      e2.textContent = ''
+      try {
+        if (nova.i.value.length < 6) throw new Error('A senha nova precisa de pelo menos 6 caracteres.')
+        if (nova.i.value !== outra.i.value) throw new Error('As duas senhas novas não são iguais.')
+        // The current one first: a wrong one stops here.
+        const { error: e0 } = await sb.auth.signInWithPassword({ email: eu.email, password: atual.i.value })
+        if (e0) throw new Error('A senha atual está errada.')
+        const { error } = await sb.auth.updateUser({ password: nova.i.value })
+        if (error) throw error
+        contaPerfilJanela('Senha trocada.')
+      } catch (e) { e2.textContent = erroConta(e) }
+    }
+    janela(h('h2', {}, 'Trocar senha'), h('p', { class: 'nota' }, 'O QG não recupera senha por e-mail: guarde a nova.'), atual.l, nova.l, outra.l, e2,
+      h('footer', {}, h('button', { class: 'ligacao', type: 'button', onclick: () => contaPerfilJanela() }, 'Voltar'), h('button', { class: 'jogar', type: 'button', onclick: salvarSenha }, 'Trocar senha')))
+    atual.i.focus()
+  }
   const sincAgora = vai(async () => { await sincronizar(true); if (sinc.erro) throw new Error(sinc.erro); contaPerfilJanela('Enviado agora.') })
   const sair = vai(async () => { await contaSair(); $('#janela').close(); avisar('Você saiu da conta.') })
   const apagar = vai(async () => {
@@ -187,6 +204,7 @@ function contaPerfilJanela(msg = '') {
     erro,
     h('footer', {},
       h('button', { class: 'ligacao esq perigo', type: 'button', onclick: apagar }, 'Apagar conta'),
+      h('button', { class: 'ligacao', type: 'button', onclick: trocarSenha }, 'Trocar senha'),
       h('button', { class: 'ligacao', type: 'button', onclick: sair }, 'Sair'),
       h('button', { class: 'ligacao', type: 'button', onclick: () => d.close() }, 'Fechar'),
       h('button', { class: 'jogar', type: 'button', onclick: salvar }, 'Salvar')))

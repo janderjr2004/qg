@@ -1,17 +1,17 @@
 # Graph Report - Central  (2026-12-16)
 
 ## Corpus Check
-- 40 files · ~77,735 words
+- 40 files · ~77,912 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 8 file(s) not represented in the graph (top: (none) 3, .ttf 3, .ico 1)
 
 ## Summary
-- 1270 nodes · 3208 edges · 61 communities (49 shown, 12 thin omitted)
+- 1270 nodes · 3209 edges · 61 communities (49 shown, 12 thin omitted)
 - Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 69 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `a9552769`
+- Built from commit: `06bab40b`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -86,15 +86,15 @@
 7. `constructor()` - 35 edges
 8. `_useSession()` - 33 edges
 9. `desenhar()` - 27 edges
-10. `Build` - 25 edges
+10. `_debug()` - 25 edges
 
 ## Surprising Connections (you probably didn't know these)
+- `dir()` --references--> `App`  [EXTRACTED]
+  src/conquistas.rs → src/main.rs
 - `fechar_app()` --references--> `Res`  [EXTRACTED]
   src/extras.rs → src/main.rs
 - `desligar_em()` --references--> `Res`  [EXTRACTED]
   src/pc.rs → src/main.rs
-- `dir()` --references--> `App`  [EXTRACTED]
-  src/conquistas.rs → src/main.rs
 - `write()` --calls--> `write_whole()`  [INFERRED]
   src/config.rs → src/main.rs
 - `save()` --calls--> `write_whole()`  [INFERRED]
@@ -234,7 +234,7 @@ Cohesion: 0.07
 Nodes (39): createBucket(), createIndex(), createSignedUploadUrl(), createSignedUrl(), createSignedUrls(), deleteBucket(), deleteIndex(), deleteVectors() (+31 more)
 
 ### Community 37 - "conta.js"
-Cohesion: 0.31
+Cohesion: 0.32
 Nodes (15): avatar(), contaCriar(), contaEntrar(), contaIniciar(), contaJanela(), contaMudou(), contaPerfil(), contaPerfilJanela() (+7 more)
 
 ### Community 38 - "n"
@@ -310,16 +310,16 @@ Nodes (3): detectEnvironment(), getWebSocketConstructor(), isWebSocketSupported(
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `at()` connect `pausa.js` to `constructor`, `supabase.js`?**
-  _High betweenness centrality (0.019) - this node is a cross-community bridge._
+  _High betweenness centrality (0.030) - this node is a cross-community bridge._
 - **What connects `central`, `Map` to the rest of the system?**
   _2 weakly-connected nodes found - possible missing edges._
 - **Should `main.rs` be split into smaller, more focused modules?**
   _Cohesion score 0.10194805194805195 - nodes in this community are weakly interconnected._
 - **Why does `Res` connect `main.rs` to `extras.rs`, `atualiza.rs`, `sessoes.rs`, `AppHandle`, `pc.rs`, `Res`, `config.rs`, `cleanable`, `keep`, `lojas.rs`?**
-  _High betweenness centrality (0.018) - this node is a cross-community bridge._
+  _High betweenness centrality (0.016) - this node is a cross-community bridge._
 - **Should `extras.rs` be split into smaller, more focused modules?**
   _Cohesion score 0.025974025974025976 - nodes in this community are weakly interconnected._
-- **Why does `App` connect `main.rs` to `extras.rs`, `atualiza.rs`, `sessoes.rs`, `AppHandle`, `Res`, `cleanable`, `conquistas.rs`, `lojas.rs`?**
-  _High betweenness centrality (0.012) - this node is a cross-community bridge._
 - **Should `app.js` be split into smaller, more focused modules?**
   _Cohesion score 0.09941829719725014 - nodes in this community are weakly interconnected._
+- **Should `central.py` be split into smaller, more focused modules?**
+  _Cohesion score 0.06886338393187708 - nodes in this community are weakly interconnected._
