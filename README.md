@@ -9,7 +9,7 @@ Sua biblioteca de jogos do Windows com cara de console. Abre em tela cheia, anda
 - **Uma biblioteca só**: acha sozinho os jogos da Steam e do app Xbox, e você adiciona qualquer outro `.exe`.
 - **Modo console**: tela cheia, tudo pelo controle, com banner, logo, vídeo e música de cada jogo.
 - **Três temas**: o QG, um inspirado no PlayStation 5 e outro no Xbox (menu rápido, avisos e contador acompanham).
-- **Menu rápido por cima do jogo** (botão Guia): voltar, salvar replay, fechar o jogo, música, volume, saída de som, microfone, plano de energia, desligar o PC depois.
+- **Menu rápido por cima do jogo** (botão Guia; no tema Xbox, LB/RB trocam entre Início, Amigos, Mensagens, Controle e PC, e Conquistas): voltar, salvar replay, fechar o jogo, música, volume, saída de som, microfone, plano de energia, desligar o PC depois.
 - **Salvar replay**: guarda os últimos 30 segundos pela Xbox Game Bar ou pelo Instant Replay da NVIDIA.
 - **Bateria do controle**, **contador de FPS, placa, CPU e RAM** e **conquistas** (para emuladores que gravam o progresso).
 - **Horas jogadas, histórico e retrospectiva** de cada jogo.

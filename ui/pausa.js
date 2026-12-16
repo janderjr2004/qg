@@ -25,6 +25,7 @@ const ICONE = {
   replay: 'M12 2a10 10 0 1 0 .01 0ZM12 8.5a3.5 3.5 0 1 1-.01 0ZM4 4l2.5 2.5',
   mensagem: 'M3 4h18v12H8l-5 4Z',
   foto: 'M3 5h18v14H3ZM3 15l5-5 5 5 3-3 5 5M15.5 9.5h.01',
+  trofeu: 'M7 3h10v4a5 5 0 0 1-10 0ZM7 5H4v1a3 3 0 0 0 3 3M17 5h3v1a3 3 0 0 1-3 3M12 12v5M8 21h8M9 17h6',
   amigos: 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM2 21c0-4 3-6.5 7-6.5s7 2.5 7 6.5M17 11a3.4 3.4 0 1 0 0-6.8M19 14.6c2 .8 3 2.8 3 6.4h-3.2',
 }
 // Over a streaming app the menu speaks of the app, and its way out goes back to QG.
@@ -78,6 +79,11 @@ let itens = SOLTO ? [
   { t: 'Ao fechar o jogo', i: 'energia', v: () => DEPOIS.find(x => x[0] === dep)[1], gira: async d => { const i = DEPOIS.findIndex(x => x[0] === dep); dep = DEPOIS[(i + d + 3) % 3][0]; pinta(); dep = await chamar('depois', { acao: dep }); pinta() } },
   { t: 'Abrir o QG', i: 'qg', a: () => chamar('pausa_qg') },
 ]
+// The Xbox look's tabs (LB / RB): home, friends, messages, controller and PC, achievements.
+const inicio = itens
+const TEM_ABAS = TEMA === 'xbox'
+const TITULOS = ['Menu rápido', 'Amigos', 'Mensagens', 'Controle e PC', 'Conquistas']
+let aba = 0, trofeus = null
 // The PC, in a list of its own: where the sound goes, the microphone, the power plan, a time to turn off.
 let saidas = [], mic = '', planos = [], desl = 0, tIdx = 0
 const TIMER = [0, 30, 60, 120]
@@ -94,6 +100,9 @@ const doPC = [
 let principal = null
 function abrePC() {
   abreSub(doPC); at = 2; pinta()
+  carregaPC()
+}
+function carregaPC() {
   chamar('saidas', { usar: null }).then(l => { saidas = l; pinta() }).catch(() => {})
   chamar('microfone', { trocar: false }).then(m => { mic = m; pinta() }).catch(() => {})
   chamar('plano', { usar: null }).then(l => { planos = l; pinta() }).catch(() => {})
@@ -112,6 +121,34 @@ function abreAmigo(x) {
     { linha: true },
     { t: 'Mandar último print', i: 'foto', v: () => enviado[x.id + 'p'] ? 'Enviado' : `Para ${x.nome}`, a: () => pedeEnvio(x, { acao: 'captura', tipo: 'print' }, x.id + 'p') },
     { t: 'Mandar último replay', i: 'replay', v: () => enviado[x.id + 'r'] ? 'Enviado' : `Para ${x.nome}`, a: () => pedeEnvio(x, { acao: 'captura', tipo: 'replay' }, x.id + 'r') }])
+}
+const semConta = () => [{ t: 'Sem conta', i: 'amigos', v: () => 'Entre no QG, no modo PC' }]
+const ninguem = () => [{ t: 'Nenhum amigo ainda', i: 'amigos', v: () => 'Adicione no QG' }]
+function listaDaAba(k) {
+  if (k === 1) return !turma ? semConta() : turma.length ? turma.map(x => ({ t: x.nome, i: 'amigos', v: () => x.status, a: () => abreAmigo(x) })) : ninguem()
+  if (k === 2) return !turma ? semConta() : turma.length ? turma.map(x => ({ t: x.nome, i: 'mensagem', v: () => x.msgs ? `${x.msgs} nova${x.msgs > 1 ? 's' : ''}` : 'Responder', a: () => abreAmigo(x) })) : ninguem()
+  if (k === 3) { carregaPC(); return doPC.slice(2) }
+  if (k === 4) {
+    if (!trofeus) { chamar('conquistas_resumo').then(l => { trofeus = l; if (aba === 4) { itens = listaDaAba(4); pinta() } }).catch(() => { trofeus = [] }); return [{ t: 'Carregando…', i: 'trofeu' }] }
+    if (!trofeus.length) return [{ t: 'Nenhum jogo com conquistas', i: 'trofeu', v: () => 'Ainda' }]
+    return trofeus.flatMap(j => {
+      const feitas = j.lista.filter(a => a.pct >= 100).sort((a, b) => (b.quando ?? 0) - (a.quando ?? 0)).slice(0, 3)
+      const quase = j.lista.filter(a => a.pct > 0 && a.pct < 100).sort((a, b) => b.pct - a.pct).slice(0, 3)
+      return [{ t: j.nome, i: 'trofeu', v: () => `${j.feitas}/${j.total} · ${j.pontos} G` },
+        ...feitas.map(a => ({ t: a.nome, i: 'trofeu', v: () => `${a.pontos} G` })),
+        ...quase.map(a => ({ t: a.nome, i: 'relogio', v: () => `${a.pct}%` })), { linha: true }]
+    }).slice(0, -1)
+  }
+  return inicio
+}
+function trocaAba(d) {
+  if (!TEM_ABAS) return
+  pilhaMenu.length = 0; principal = null; certeza = false
+  aba = (aba + d + TITULOS.length) % TITULOS.length
+  itens = listaDaAba(aba); at = usaveis()[0] ?? 0
+  document.querySelector('h1').textContent = TITULOS[aba]
+  document.querySelectorAll('.abas svg').forEach((s, i) => s.classList.toggle('on', i === aba))
+  pinta()
 }
 function abreAmigos() {
   abreSub([{ t: 'Voltar', i: 'voltar', a: () => fechaPC() }, { linha: true },
@@ -141,7 +178,7 @@ function pinta() {
   const it = itens[at]
   const muda = FILA ? 'cima' : 'lados'
   const pe = it.musica ? [['A', 'Tocar'], [muda, 'Faixa']] : it.gira ? [[muda, 'Mudar']] : [['A', 'Escolher']]
-  $('pe').replaceChildren(...[...pe, ['B', 'Voltar']].map(([k, t]) => { const s = el('span'); s.append(tecla(k), t); return s }))
+  $('pe').replaceChildren(...[...(TEM_ABAS ? [['LB RB', 'Abas']] : []), ...pe, ['B', 'Voltar']].map(([k, t]) => { const s = el('span'); s.append(tecla(k), t); return s }))
 }
 function tecla(k) {
   const e = document.createElement('kbd'), ns = 'http://www.w3.org/2000/svg'
@@ -151,6 +188,7 @@ function tecla(k) {
   else if (k === 'A' && TEMA === 'ps5') { e.className = 'forma'; e.append(svg('0 0 24 24', [['M5.2 3.8 12 10.6l6.8-6.8 1.4 1.4-6.8 6.8 6.8 6.8-1.4 1.4-6.8-6.8-6.8 6.8-1.4-1.4 6.8-6.8-6.8-6.8Z']])) }
   else if (k === 'B' && TEMA === 'ps5') { e.className = 'forma'; e.append(svg('0 0 24 24', [['M12 3a9 9 0 1 0 .01 0Zm0 2.2a6.8 6.8 0 1 1-.01 0Z']])) }
   else if (k === 'guia') e.append(svg('0 0 24 24', [['M12 1a11 11 0 1 0 .01 0Zm0 3a8 8 0 1 1-.01 0Z'], ['M10.5 0h3v11h-3Z']]))
+  else if (k === 'LB RB') { e.className = 'ombro'; e.textContent = 'LB  RB' }
   else { e.textContent = k; if (k === 'A') e.className = 'a'; if (k === 'B') e.className = 'b' }
   return e
 }
@@ -172,20 +210,21 @@ function pad() {
   const agora = new Set()
   for (const p of navigator.getGamepads?.() ?? []) {
     if (!p) continue
-    for (const [n, c] of [[0, 'a'], [1, 'b'], [12, 'cima'], [13, 'baixo'], [14, 'esq'], [15, 'dir']]) if (p.buttons[n]?.pressed) agora.add(c)
+    for (const [n, c] of [[0, 'a'], [1, 'b'], [4, 'lb'], [5, 'rb'], [12, 'cima'], [13, 'baixo'], [14, 'esq'], [15, 'dir']]) if (p.buttons[n]?.pressed) agora.add(c)
     if (p.axes[1] < -.6) agora.add('cima'); if (p.axes[1] > .6) agora.add('baixo')
     if (p.axes[0] < -.6) agora.add('esq'); if (p.axes[0] > .6) agora.add('dir')
   }
-  for (const c of agora) if (!antes.has(c) || (c !== 'a' && c !== 'b' && performance.now() > repete)) {
+  for (const c of agora) if (!antes.has(c) || (!['a', 'b', 'lb', 'rb'].includes(c) && performance.now() > repete)) {
     if (!antes.has(c)) repete = performance.now() + 420; else repete = performance.now() + 110
     if (c === 'b') { volta(); continue }
+    if (c === 'lb' || c === 'rb') { trocaAba(c === 'rb' ? 1 : -1); continue }
     ;(FILA ? { a: escolhe, esq: () => move(-1), dir: () => move(1), cima: () => lado(1), baixo: () => lado(-1) } : { a: escolhe, cima: () => move(-1), baixo: () => move(1), esq: () => lado(-1), dir: () => lado(1) })[c]()
   }
   antes.clear(); agora.forEach(c => antes.add(c))
   requestAnimationFrame(pad)
 }
 addEventListener('keydown', e => {
-  const f = (FILA ? { ArrowLeft: () => move(-1), ArrowRight: () => move(1), ArrowUp: () => lado(1), ArrowDown: () => lado(-1) } : { ArrowUp: () => move(-1), ArrowDown: () => move(1), ArrowLeft: () => lado(-1), ArrowRight: () => lado(1) })[e.key] ?? { Enter: escolhe, Escape: volta, Backspace: volta }[e.key]
+  const f = (FILA ? { ArrowLeft: () => move(-1), ArrowRight: () => move(1), ArrowUp: () => lado(1), ArrowDown: () => lado(-1) } : { ArrowUp: () => move(-1), ArrowDown: () => move(1), ArrowLeft: () => lado(-1), ArrowRight: () => lado(1) })[e.key] ?? { Enter: escolhe, Escape: volta, Backspace: volta, PageUp: () => trocaAba(-1), PageDown: () => trocaAba(1), q: () => trocaAba(-1), e: () => trocaAba(1) }[e.key]
   if (f) { e.preventDefault(); f() }
 })
 
@@ -212,7 +251,7 @@ function bateria(c) {
   const n = { vazia: 0, baixa: 1, 'média': 3, cheia: 4 }[c.bateria]
   x.classList.toggle('baixa', n != null && n <= 1)
   x.title = n == null ? 'O controle não informa a bateria' : `Bateria ${c.bateria}`
-  x.innerHTML = `<svg class="pad" viewBox="0 0 30 22" aria-hidden="true"><path d="M8 3h14c4 0 6 3 7 8s1 9-2 9c-2 0-3-2-5-4H8c-2 2-3 4-5 4-3 0-3-4-2-9S4 3 8 3Z"/><path d="M8 8v5M5.5 10.5h5"/></svg>`
+  x.innerHTML = `<svg class="pad" viewBox="-1.5 0 33 22" aria-hidden="true"><path d="M8 3h14c4 0 6 3 7 8s1 9-2 9c-2 0-3-2-5-4H8c-2 2-3 4-5 4-3 0-3-4-2-9S4 3 8 3Z"/><path d="M8 8v5M5.5 10.5h5"/></svg>`
     + `<svg class="bat" viewBox="0 0 34 16" aria-hidden="true"><rect class="casca" x="1" y="1" width="28" height="14" rx="2.5"/><rect class="ponta" x="30" y="5" width="3" height="6" rx="1"/>`
     + (n == null ? `<text x="15" y="12" text-anchor="middle">?</text>` : [0, 1, 2, 3].map(k => `<rect class="barra${k < n ? ' cheia' : ''}" x="${4 + k * 6.25}" y="4" width="4.6" height="8" rx="1"/>`).join(''))
     + `</svg>`
@@ -220,7 +259,8 @@ function bateria(c) {
 function hora() { $('hora').textContent = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) }
 chamar('depois', { acao: null }).then(d => { dep = d; pinta() }).catch(() => {})
 chamar('replay_estado').then(r => { rep = r; pinta() }).catch(() => { rep = { por: null } })
-chamar('amigos_lidos').then(l => { turma = Array.isArray(l) ? l : null; pinta() }).catch(() => {})
+chamar('amigos_lidos').then(l => { turma = Array.isArray(l) ? l : null; if (aba === 1 || aba === 2) itens = listaDaAba(aba); pinta() }).catch(() => {})
+if (TEM_ABAS) document.querySelector('.abas svg')?.classList.add('on')
 chamar('pausa_fundo').then(b => {
   if (!b || !b.byteLength) return
   $('fundo').style.backgroundImage = `url(${URL.createObjectURL(new Blob([b], { type: 'image/bmp' }))})`

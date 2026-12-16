@@ -38,7 +38,7 @@ footer { display: flex; align-items: center; justify-content: space-between; gap
 /* The controller and its battery, drawn: four bars, red when low, a question mark when the controller does not tell it. */
 #ctrl { display: inline-flex; align-items: center; gap: .45em; }
 #ctrl[hidden] { display: none; }
-#ctrl .pad { width: 1.9em; height: 1.4em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+#ctrl .pad { overflow: visible; width: 1.9em; height: 1.4em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
 #ctrl .bat { width: 2.3em; height: 1.15em; }
 #ctrl .bat .casca { fill: none; stroke: currentColor; stroke-width: 1.6; }
 #ctrl .bat .ponta { fill: currentColor; }
@@ -99,7 +99,8 @@ kbd svg .apagado { opacity: .32; }
 [data-tema=xbox] header { flex-direction: column; align-items: stretch; gap: 0; padding: 1.2em 1.7em .3em; }
 [data-tema=xbox] .abas { display: flex; gap: 1.6em; padding-bottom: .6em; border-bottom: .08em solid rgb(255 255 255 / .1); }
 [data-tema=xbox] .abas svg { width: 1.45em; height: 1.45em; padding-bottom: .35em; fill: none; stroke: #fff; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; opacity: .7; }
-[data-tema=xbox] .abas svg:first-child { opacity: 1; border-bottom: .16em solid var(--xv); }
+[data-tema=xbox] .abas svg.on { opacity: 1; border-bottom: .16em solid var(--xv); }
+[data-tema=xbox] .abas svg { border-bottom: .16em solid transparent; }
 [data-tema=xbox] header .marca { display: none; }
 [data-tema=xbox] h1 { margin-top: .75em; font: 600 1.45em/1.1 var(--fonte); text-transform: none; }
 [data-tema=xbox] #lista { padding: .3em .8em; }
@@ -120,3 +121,4 @@ kbd svg .apagado { opacity: .32; }
 /* One left edge for the whole guide: the list's icons, 1.7em in from the panel (title, tabs, numbers, footer). */
 [data-tema=xbox] #painel { margin: auto 1.7em 0; }
 [data-tema=xbox] footer { padding-left: 1.7em; padding-right: 1.7em; }
+[data-tema=xbox] kbd.ombro { width: auto; padding: 0 .55em; border-radius: .9em; letter-spacing: .02em; white-space: pre; }

@@ -48,7 +48,7 @@ async function amigosCarregar() {
   amigos = novo
   lidoUmaVez = true
   // The quick menu has no account: it gets the list from here.
-  chamar('amigos_guardar', { lista: emOrdem(amigos.lista).map(id => ({ id, nome: nomeDe(id), status: statusDe(id), online: estaOnline(id), jogando: estaOnline(id) ? amigos.pres[id]?.jogando ?? null : null })) }).catch(() => {})
+  chamar('amigos_guardar', { lista: emOrdem(amigos.lista).map(id => ({ id, msgs: typeof conversa === 'function' ? conversa(id).naoLidas ?? 0 : 0, nome: nomeDe(id), status: statusDe(id), online: estaOnline(id), jogando: estaOnline(id) ? amigos.pres[id]?.jogando ?? null : null })) }).catch(() => {})
 }
 async function presencaAvisar() {
   if (!sb || !eu) return
