@@ -564,6 +564,9 @@ const tv = (() => {
           { t: 'Editar perfil', sobre: () => 'Nome, foto e o texto sobre você. Abre no modo PC.', usa: async () => { await mudarModo('pc'); contaJanela() } },
           { t: 'Sair da conta', sobre: () => 'O que está no seu PC continua.', usa: tentar(async () => { await contaSair(); est.pilha = []; est.tela = 'menu'; pintar(); avisar('Você saiu da conta.') }) },
         ] }) : (async () => { await mudarModo('pc'); contaJanela() })() },
+      { t: 'Amigos', v: () => !p ? '' : (amigos.recebidos.length ? `${amigos.recebidos.length} pedido${amigos.recebidos.length > 1 ? 's' : ''} · ` : '') + (onlineAgora().length ? `${onlineAgora().length} online` : String(amigos.lista.length)),
+        sobre: () => p ? (onlineAgora().map(id => `${nomeDe(id)}: ${statusDe(id).toLowerCase()}.`).join(' ') || 'Ninguém online agora.') : 'Entre na sua conta para ter amigos.',
+        usa: () => p ? amigosConsole() : (async () => { await mudarModo('pc'); contaJanela('entrar', 'Entre na sua conta para ter amigos.') })() },
       { t: 'Ajustes', sobre: () => 'Tema, cor, sons, vídeo, avisos, gravação, saves no OneDrive e abrir sozinho.', usa: () => ajustes() },
       { t: 'Atualizações', v: () => obra ? 'Em andamento' : '', sobre: () => 'As versões novas dos emuladores.', usa: () => atualizacoes() },
       { t: 'Espaço em disco', sobre: () => 'O que ocupa, e o que dá para apagar com segurança.', usa: () => espaco() },
@@ -579,6 +582,28 @@ const tv = (() => {
     ].filter(Boolean) })
   }
 
+  // Friends with the controller: requests to answer, who is on, each friend's games and achievements.
+  // Looking someone up by name needs a keyboard, so it opens in the PC look.
+  const feito = f => tentar(async () => { await f(); som.ok(); est.pilha = []; est.tela = 'menu'; pintar(); sistema(); amigosConsole() })
+  function amigosConsole() {
+    abre({ titulo: 'Amigos', ls: [
+      ...amigos.recebidos.map(id => ({ t: nomeDe(id), v: () => 'Quer ser seu amigo', sobre: () => amigos.perfis[id]?.bio ?? '', usa: () => abre({ titulo: nomeDe(id), ls: [
+        { t: 'Aceitar', sobre: () => 'Vocês passam a ver quem está online e jogando o quê.', usa: feito(() => aceitar(id)) },
+        { t: 'Recusar', sobre: () => '', usa: feito(() => desfazer(id)) },
+        { t: 'Bloquear', sobre: () => 'Não te acha mais nem manda pedidos.', usa: feito(() => bloquear(id)) }] }) })),
+      ...emOrdem(amigos.lista).map(id => ({ t: nomeDe(id), v: () => statusDe(id), sobre: () => amigos.perfis[id]?.bio ?? '', usa: () => perfilConsole(id) })),
+      { t: 'Adicionar amigos', sobre: () => 'Procurar pelo nome de jogador. Abre no modo PC, porque precisa de teclado.', usa: async () => { await mudarModo('pc'); amigosJanela('buscar') } },
+    ] })
+  }
+  const perfilConsole = tentar(async id => {
+    const r = await perfilDe(id)
+    abre({ titulo: r.p?.nome ?? nomeDe(id), ls: [
+      ...(r.fechado ? [{ t: 'Perfil só para amigos', sobre: () => 'Este perfil mostra horas e conquistas só para amigos.' }] : [
+        ...r.jogos.map(j => ({ t: j.nome, v: () => tempo(j.minutos * 60), sobre: () => j.ultima_vez ? `Última vez: ${quando(Date.parse(j.ultima_vez) / 1000).toLowerCase()}.` : '' })),
+        ...r.conquistas.map(c => ({ t: c.nome, v: () => `${c.pontos} G`, sobre: () => 'Conquista desbloqueada.' }))]),
+      { t: 'Desfazer amizade', sobre: () => 'Aperte A para desfazer.', usa: feito(() => desfazer(id)) },
+    ] })
+  })
   function irParaLetra() {
     const todos = naFila(), ini = x => x.name.trim()[0]?.toUpperCase() ?? '#', ls = [...new Set(todos.map(ini))].sort((a, b) => a.localeCompare(b, 'pt-BR'))
     abre({ titulo: 'Ir para', ls: ls.map(L => {

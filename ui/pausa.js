@@ -23,9 +23,13 @@ const ICONE = {
   raio: 'M13 2 4 14h7l-1 8 9-12h-7Z',
   relogio: 'M12 2a10 10 0 1 0 .01 0ZM12 6v6l4 2',
   replay: 'M12 2a10 10 0 1 0 .01 0ZM12 8.5a3.5 3.5 0 1 1-.01 0ZM4 4l2.5 2.5',
+  amigos: 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM2 21c0-4 3-6.5 7-6.5s7 2.5 7 6.5M17 11a3.4 3.4 0 1 0 0-6.8M19 14.6c2 .8 3 2.8 3 6.4h-3.2',
 }
 // Over a streaming app the menu speaks of the app, and its way out goes back to QG.
 // The last moments on screen, as the consoles keep them: the Game Bar's (or NVIDIA's) recorder must be on.
+// Friends, as the main window last saw them (no account here): who is on and playing.
+let turma = null
+const AMIGOS = { t: 'Amigos', i: 'amigos', v: () => !turma ? 'Sem conta' : turma.filter(x => x.online).length ? `${turma.filter(x => x.online).length} online` : 'Ninguém online', a: () => turma && abreAmigos() }
 const REPLAY = { t: 'Salvar replay', i: 'replay', v: () => !rep ? '…' : rep.por === 'windows' ? `Últimos ${rep.segundos} s` : rep.por === 'nvidia' ? 'Instant Replay' : repPedido ? 'Ligue "Gravar o que aconteceu" no Windows' : 'Gravação desligada', a: async () => { if (!(await chamar('replay').catch(() => false))) { repPedido = true; pinta() } } }
 const APP = new URLSearchParams(location.search).get('app')
 const NOMES = { netflix: 'Netflix', youtube: 'YouTube', prime: 'Prime Video', disney: 'Disney+', hbo: 'HBO Max', globoplay: 'Globoplay', crunchyroll: 'Crunchyroll', appletv: 'Apple TV', paramount: 'Paramount+', pluto: 'Pluto TV', twitch: 'Twitch', spotify: 'Spotify' }
@@ -42,6 +46,7 @@ let itens = SOLTO ? [
   { t: 'Música', i: 'musica', musica: true, gira: d => midia(d > 0 ? 'proxima' : 'anterior'), a: () => midia('tocar') },
   { t: 'Volume', i: 'volume', v: () => 'Menos · Mais', gira: d => chamar('midia', { acao: d > 0 ? 'mais' : 'menos' }) },
   { t: 'Abrir o Spotify', i: 'spotify', a: () => chamar('midia', { acao: 'spotify' }) },
+  AMIGOS,
   { t: 'PC', i: 'pc', v: () => 'Som, microfone, energia', a: () => abrePC() },
   { linha: true },
   { t: 'Abrir o QG', i: 'qg', a: () => chamar('pausa_qg') },
@@ -52,6 +57,7 @@ let itens = SOLTO ? [
   { linha: true },
   { t: 'Música', i: 'musica', musica: true, gira: d => midia(d > 0 ? 'proxima' : 'anterior'), a: () => midia('tocar') },
   { t: 'Volume', i: 'volume', v: () => 'Menos · Mais', gira: d => chamar('midia', { acao: d > 0 ? 'mais' : 'menos' }) },
+  AMIGOS,
   { t: 'PC', i: 'pc', v: () => 'Som, microfone, energia', a: () => abrePC() },
   { linha: true },
   { t: 'Abrir o QG', i: 'qg', v: () => `${NOMES[APP] ?? 'O app'} continua aberto`, a: () => chamar('pausa_qg') },
@@ -64,6 +70,7 @@ let itens = SOLTO ? [
   { t: 'Música', i: 'musica', musica: true, gira: d => midia(d > 0 ? 'proxima' : 'anterior'), a: () => midia('tocar') },
   { t: 'Volume', i: 'volume', v: () => 'Menos · Mais', gira: d => chamar('midia', { acao: d > 0 ? 'mais' : 'menos' }) },
   { t: 'Abrir o Spotify', i: 'spotify', a: () => chamar('midia', { acao: 'spotify' }) },
+  AMIGOS,
   { t: 'PC', i: 'pc', v: () => 'Som, microfone, energia', a: () => abrePC() },
   { linha: true },
   { t: 'Ao fechar o jogo', i: 'energia', v: () => DEPOIS.find(x => x[0] === dep)[1], gira: async d => { const i = DEPOIS.findIndex(x => x[0] === dep); dep = DEPOIS[(i + d + 3) % 3][0]; pinta(); dep = await chamar('depois', { acao: dep }); pinta() } },
@@ -90,7 +97,14 @@ function abrePC() {
   chamar('plano', { usar: null }).then(l => { planos = l; pinta() }).catch(() => {})
   chamar('desligar_em', { minutos: null }).then(m => { desl = m; if (!m) tIdx = 0; pinta() }).catch(() => {})
 }
-function fechaPC() { itens = principal; at = itens.findIndex(x => x.i === 'pc'); principal = null; pinta() }
+let voltaPara = 'pc'
+function fechaPC() { itens = principal; at = itens.findIndex(x => x.i === voltaPara); principal = null; voltaPara = 'pc'; pinta() }
+function abreAmigos() {
+  principal = itens; voltaPara = 'amigos'
+  itens = [{ t: 'Voltar', i: 'voltar', a: () => fechaPC() }, { linha: true },
+    ...(turma.length ? turma.map(x => ({ t: FILA ? `${x.nome} · ${x.status}` : x.nome, i: 'amigos', v: () => x.status })) : [{ t: 'Nenhum amigo ainda', i: 'amigos', v: () => 'Adicione no QG' }])]
+  at = 0; pinta()
+}
 const usaveis = () => itens.map((x, i) => x.linha ? -1 : i).filter(i => i >= 0)
 at = usaveis()[0]
 async function midia(acao) { await chamar('midia', { acao }); setTimeout(musica, 700) }
@@ -194,6 +208,7 @@ function bateria(c) {
 function hora() { $('hora').textContent = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) }
 chamar('depois', { acao: null }).then(d => { dep = d; pinta() }).catch(() => {})
 chamar('replay_estado').then(r => { rep = r; pinta() }).catch(() => { rep = { por: null } })
+chamar('amigos_lidos').then(l => { turma = Array.isArray(l) ? l : null; pinta() }).catch(() => {})
 chamar('pausa_fundo').then(b => {
   if (!b || !b.byteLength) return
   $('fundo').style.backgroundImage = `url(${URL.createObjectURL(new Blob([b], { type: 'image/bmp' }))})`

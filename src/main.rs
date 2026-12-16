@@ -648,7 +648,7 @@ fn main() {
             extras::saves, extras::guardar_saves, extras::restaurar_saves, extras::preparo, extras::fechar_app, extras::fechar_jogo, extras::voltar_jogo,
             extras::inicio, extras::abriu_console, extras::energia, extras::abrir_app, extras::album, extras::perfis, extras::espaco, extras::limpar,
             extras::controle, extras::gravacao, extras::depois, extras::cancelar_depois, extras::painel, extras::nuvem, extras::aviso_teste, extras::contador_teste, extras::pausa_voltar, extras::pausa_fundo, extras::pausa_sair_app, extras::pausa_sair_pc, pc::saidas, pc::microfone, pc::plano, pc::desligar_em, extras::pausa_app_teste, extras::pausa_qg, extras::pausa_teste, extras::midia, extras::tocando,
-            extras::tema_qg, extras::replay, extras::replay_estado, extras::ler_imagem, atualiza::novidades, atualiza::atualizar, atualiza::versoes_antigas, atualiza::usar_versao
+            extras::tema_qg, extras::replay, extras::replay_estado, extras::ler_imagem, extras::avisar, extras::amigos_guardar, extras::amigos_lidos, atualiza::novidades, atualiza::atualizar, atualiza::versoes_antigas, atualiza::usar_versao
         ])
         .run(tauri::generate_context!())
         .expect("central");

@@ -91,7 +91,7 @@ const contaCriar = async (email, senha, nome) => {
   sincronizar(true)
   return 'ok'
 }
-const contaSair = async () => { await sb.auth.signOut(); eu = null; contaMudou() }
+let contaSair = async () => { await sb.auth.signOut(); eu = null; contaMudou() }
 
 // ---- The account window, in the PC look ----
 function senhaCampo(nome) {
@@ -137,12 +137,14 @@ function avatar(p, cls = 'avatar') {
 function contaPerfilJanela(msg = '') {
   const p = eu.perfil ?? {}
   const nome = campo('Nome de jogador', p.nome), bio = campo('Sobre você', p.bio, 2)
+  const visSel = h('select', {}, h('option', { value: 'todos', selected: p.visibilidade !== 'amigos' }, 'Todo mundo no QG'), h('option', { value: 'amigos', selected: p.visibilidade === 'amigos' }, 'Só meus amigos'))
+  const vis = { i: visSel, l: h('label', {}, 'Quem vê suas horas e conquistas', visSel) }
   const erro = h('p', { class: 'nota conta-erro', role: 'alert' }, msg)
   const vai = f => async () => { erro.textContent = ''; try { await f() } catch (e) { erro.textContent = erroConta(e) } }
   const salvar = vai(async () => {
     const n = nome.i.value.trim(), b = bio.i.value.trim().slice(0, 160)
     if (!NOME_OK.test(n)) throw new Error('O nome precisa de 3 a 24 letras, números, ponto, traço ou _ (sem espaço).')
-    const { data, error } = await sb.from('perfis').update({ nome: n, bio: b || null }).eq('id', eu.id).select().single()
+    const { data, error } = await sb.from('perfis').update({ nome: n, bio: b || null, visibilidade: visSel.value }).eq('id', eu.id).select().single()
     if (error) throw error
     eu.perfil = data
     $('#janela').close(); avisar('Perfil salvo.'); contaMudou()
@@ -177,7 +179,7 @@ function contaPerfilJanela(msg = '') {
     h('h2', {}, 'Sua conta'),
     h('div', { class: 'conta-topo' }, avatar(p), h('div', {}, h('b', {}, p.nome ?? ''), h('small', {}, eu.email)),
       h('button', { class: 'ligacao', type: 'button', onclick: foto }, 'Trocar foto')),
-    nome.l, bio.l,
+    nome.l, bio.l, vis.l,
     h('p', { class: 'nota' }, estado, ' ', h('button', { class: 'ligacao', type: 'button', onclick: sincAgora }, 'Enviar agora')),
     erro,
     h('footer', {},

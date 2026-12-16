@@ -45,12 +45,12 @@ Pendente fora do código: servidor de e-mail (SMTP, ex.: Resend) para voltar a c
 
 ## Etapa 2 — Amigos
 
-- [ ] `amizades` (de, para, `estado`: pedido / aceito / bloqueado, `criado_em`).
-- [ ] Buscar pessoas pelo nome; mandar, aceitar, recusar pedido; desfazer; bloquear.
-- [ ] Presença em tempo real (Realtime Presence): online, ausente, jogando X.
-- [ ] Lista de amigos no QG (console e PC) e no menu rápido; perfil do amigo com conquistas e horas.
-- [ ] Aviso por cima do jogo: "Fulano entrou", "Fulano quer ser seu amigo".
-- [ ] Privacidade: perfil visível para todos / só amigos.
+- [x] `amizades` (de, para, `estado`: pedido / aceito, `criado_em`, `aceito_em`) e `bloqueios` à parte.
+- [x] Buscar pessoas pelo nome; mandar, aceitar, recusar pedido; desfazer; bloquear.
+- [x] Presença: tabela `presenca` atualizada a cada minuto e lida a cada 30 s (só amigos a veem). O Realtime fica para o chat.
+- [x] Lista de amigos no QG (console e PC) e no menu rápido; perfil do amigo com conquistas e horas.
+- [x] Aviso por cima do jogo: "Fulano entrou", "Fulano quer ser seu amigo".
+- [x] Privacidade: perfil visível para todos / só amigos.
 
 ## Etapa 3 — Chat e prints
 

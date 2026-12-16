@@ -1652,3 +1652,28 @@ pub fn ler_imagem(caminho: String) -> Res<tauri::ipc::Response> {
     }
     Ok(tauri::ipc::Response::new(fs::read(p).map_err(err)?))
 }
+
+/// A notice from the online part (friends, messages), over the game. `ic` picks its little drawing.
+/// Async: a window made from a plain (main-thread) command locks up on Windows.
+#[tauri::command]
+pub async fn avisar(handle: tauri::AppHandle, texto: String, ic: Option<String>) {
+    let ic = match ic.as_deref() {
+        Some(i @ ("amigo" | "mensagem")) => format!("&ic={i}"),
+        _ => String::new(),
+    };
+    let t: String = texto.chars().take(140).collect();
+    aviso_com(&handle, &t, &ic);
+}
+
+/// The friends as the main window last saw them, for the quick menu (which has no account of its own).
+static AMIGOS: std::sync::Mutex<Value> = std::sync::Mutex::new(Value::Null);
+
+#[tauri::command]
+pub fn amigos_guardar(lista: Value) {
+    *AMIGOS.lock().unwrap() = lista;
+}
+
+#[tauri::command]
+pub fn amigos_lidos() -> Value {
+    AMIGOS.lock().unwrap().clone()
+}

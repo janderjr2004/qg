@@ -122,3 +122,25 @@ table.conquistas tr:not(.feita) b { opacity: .75; }
 .conta-erro { color: var(--texto); margin: 0 0 14px; }
 dialog .perigo { color: var(--alerta); }
 dialog h2 + .nota { margin: 0 0 18px; }
+
+/* Friends: the list of people, the little badge for new requests, the friend's page. */
+#lado .amigos-pc { display: flex; align-items: center; gap: 6px; }
+#lado .amigos-pc small { color: #3fb950; font-size: 12px; }
+.selo { margin-left: auto; min-width: 18px; padding: 1px 6px; border-radius: 999px; background: var(--alerta); color: #fff; font: 700 11px/16px system-ui; text-align: center; font-style: normal; }
+.amigos-corpo { min-height: 260px; max-height: 52vh; overflow: auto; margin: 6px 0 4px; }
+.amigos-corpo h3 { font-size: 13px; color: var(--suave); margin: 16px 0 6px; }
+.amigos-corpo label input { width: 100%; }
+.pessoas { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 2px; }
+.pessoas li.pessoa { display: flex; align-items: center; gap: 12px; padding: 8px 6px; border-radius: 8px; }
+.pessoas li.pessoa:hover { background: var(--campo); }
+.pessoas .quem { display: grid; gap: 1px; margin-right: auto; text-align: left; min-width: 0; }
+.pessoas .quem small, .conta-topo small.on, .pessoas .quem small { color: var(--suave); }
+.pessoas .quem small.on, .conta-topo small.on { color: #3fb950; }
+.avatar.mini2 { width: 36px; height: 36px; font-size: 13px; }
+.jogar.pequeno { font-size: 13px; padding: 6px 16px; }
+.perfil-amigo { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 8px; }
+.perfil-amigo h3 { font-size: 13px; color: var(--suave); margin: 0 0 8px; }
+.mini-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 14px; }
+.mini-lista li { display: flex; justify-content: space-between; gap: 12px; }
+.mini-lista span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mini-lista b { flex: none; font-variant-numeric: tabular-nums; }
