@@ -216,6 +216,17 @@ const tv = (() => {
   const filaDe = k => k === APPS_ABA ? daAba(k) : [...daAba(k), GRUPO, null]
   const COLUNAS = ['netflix', 'hbo', 'prime', 'disney']
   const SIGLA = { netflix: 'N', youtube: 'YT', prime: 'PV', disney: 'D+', hbo: 'HBO', globoplay: 'G', crunchyroll: 'CR', appletv: 'TV', paramount: 'P+', pluto: 'PL', twitch: 'TW', spotify: 'S' }
+  // LB / RB: the next tab that has something in it (QG: all four; PlayStation: Games and Media).
+  function trocaAba(d) {
+    const t = temaAtual()
+    const ks = (t === 'ps5' ? [1, APPS_ABA] : t === 'xbox' ? [] : ABAS.map((_, k) => k)).filter(k => daAba(k).length)
+    if (ks.length < 2) return
+    const p = ks.indexOf(est.aba)
+    est.aba = ks[volta((p < 0 ? 0 : p) + d, ks.length)]
+    est.m = 0; est.zona = 'fila'
+    som.item()
+    refaz(d)
+  }
   function lasca(caixa, alvo) {
     let l = caixa.querySelector('.lasca')
     if (!l) { l = h('div', { class: 'lasca' }); caixa.prepend(l) }
@@ -1025,6 +1036,7 @@ const tv = (() => {
     }
     if (est.tela === 'menu' && temaAtual() !== 'padrao') {
       const bs = botoes()
+      if (c === 'lb' || c === 'rb') return trocaAba(c === 'rb' ? 1 : -1)
       if (c === 'menu' || c === 'x') return sistema()
       if (est.zona !== 'menu') {
         if (c === 'esq' || c === 'dir') return irPara(est.i + (c === 'dir' ? 1 : -1))
@@ -1040,6 +1052,7 @@ const tv = (() => {
     }
     if (est.tela === 'menu') {
       const it = itens()
+      if (c === 'lb' || c === 'rb') return trocaAba(c === 'rb' ? 1 : -1)
       if (c === 'esq' || c === 'dir') return irPara(est.i + (c === 'dir' ? 1 : -1))
       if (c === 'cima' || c === 'baixo') { est.m = volta(est.m + (c === 'baixo' ? 1 : -1), it.length); som.item(); return pintar() }
       // From the apps, B goes back to the games, on the Apps tile.

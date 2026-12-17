@@ -1,7 +1,7 @@
 # Graph Report - Central  (2026-12-16)
 
 ## Corpus Check
-- 45 files · ~89,277 words
+- 45 files · ~89,387 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 8 file(s) not represented in the graph (top: (none) 3, .ttf 3, .ico 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `07efee06`
+- Built from commit: `6e796bbe`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -355,13 +355,13 @@ Nodes (12): aplicarVisual(), completarTodos(), contraste(), coresDe(), hexa(), h
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `at()` connect `pausa.js` to `constructor`, `supabase.js`?**
-  _High betweenness centrality (0.029) - this node is a cross-community bridge._
+  _High betweenness centrality (0.033) - this node is a cross-community bridge._
 - **What connects `central`, `Map` to the rest of the system?**
   _2 weakly-connected nodes found - possible missing edges._
 - **Should `main.rs` be split into smaller, more focused modules?**
   _Cohesion score 0.09427609427609428 - nodes in this community are weakly interconnected._
 - **Why does `Res` connect `atualiza.rs` to `main.rs`, `extras.rs`, `sessoes.rs`, `AppHandle`, `pc.rs`, `State`, `config.rs`, `cleanable`, `keep`, `visual.rs`, `lojas.rs`?**
-  _High betweenness centrality (0.019) - this node is a cross-community bridge._
+  _High betweenness centrality (0.018) - this node is a cross-community bridge._
 - **Should `extras.rs` be split into smaller, more focused modules?**
   _Cohesion score 0.026875699888017916 - nodes in this community are weakly interconnected._
 - **Should `app.js` be split into smaller, more focused modules?**
